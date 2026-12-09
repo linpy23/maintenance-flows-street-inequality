@@ -1,0 +1,44 @@
+========================================================================
+STRETCH-CONSTRAINED DOLLAR MACHINE (adjacency pull, K=2)
+========================================================================
+budget series: mean $175.7M (base dollar machine)
+stock: n=13027 (alignment with E init_pci verified)
+stock segments with geometry: 13027/13027 (100.0%)
+adjacency built; mean degree over stock = 5.37
+index-keyed adjacency ready; mean degree = 5.37
+
+--- 2025 outcomes, stretch-constrained vs base dollar machine ---
+
+[K = 1]
+     rule  Gini(str) mean(str) Gini(base) mean(base) ntr/yr(str) $ per tr(str)
+  current     0.1539     77.81     0.1555      75.35        1812        112628
+empirical     0.1151     81.79     0.1212      78.59        1579        129275
+    worst     0.2990     53.91     0.3277      48.45         440        463817
+     best     0.3817     58.39     0.4595      52.64        4115         49632
+   random     0.1191     83.08     0.1018      83.86        2253         90600
+
+[K = 2]
+     rule  Gini(str) mean(str) Gini(base) mean(base) ntr/yr(str) $ per tr(str)
+  current     0.1493     79.23     0.1555      75.35        2040        100036
+empirical     0.1116     83.35     0.1212      78.59        1871        109045
+    worst     0.2782     57.16     0.3277      48.45         517        394346
+     best     0.3384     62.18     0.4595      52.64        3678         55536
+   random     0.1206     83.39     0.1018      83.86        2419         84398
+
+--- verdict (K = 2, main) ---
+  random in base:  Gini 0.1018 / mean 83.86
+  random stretch:  Gini 0.1206 / mean 83.39
+  empirical stretch: Gini 0.1116 / mean 83.35  (observed allocation propensities)
+  current stretch: Gini 0.1493 / mean 79.23
+  worst stretch:   Gini 0.2782 / mean 57.16
+  best stretch:    Gini 0.3384 / mean 62.18
+  read: does the random optimum survive spatial coherence? recorded
+  in analysis/16 (section 12).
+
+[K = 3]
+     rule  Gini(str) mean(str) Gini(base) mean(base) ntr/yr(str) $ per tr(str)
+  current     0.1396     80.21     0.1555      75.35        1970        103647
+empirical     0.1045     84.12     0.1212      78.59        1819        112226
+    worst     0.2630     58.72     0.3277      48.45         537        379836
+     best     0.3199     63.95     0.4595      52.64        3601         56724
+   random     0.1116     84.32     0.1018      83.86        2293         89036

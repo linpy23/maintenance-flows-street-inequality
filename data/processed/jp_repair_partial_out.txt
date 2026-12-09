@@ -1,0 +1,16 @@
+======================================================================
+JAPAN REPAIR-FLOW PARTIAL CORRELATIONS
+======================================================================
+n = 47 prefectures (expect 47)
+
+[a] simple Spearmans (reproduce published):
+  comm(2巡目_BA) x income (r05): rho=-0.142, p=0.342  (published -0.144, p=0.334)
+  comm(2巡目_BA) x poor_share (r05): rho=-0.314, p=0.032  (published -0.310, p=0.034)
+
+[b] partial Spearmans (rank-based):
+  comm x income | poor_share: partial rho=-0.267, p=0.070
+  comm x poor_share | income: partial rho=-0.377, p=0.009
+
+[c] mechanical channel:
+  Spearman(second-round inspected count, poor_share): rho=-0.074, p=0.621  (inspection intensity vs need)
+  Spearman(judged total, poor_share): rho=-0.074, p=0.623  (the mechanical denominator overlap)

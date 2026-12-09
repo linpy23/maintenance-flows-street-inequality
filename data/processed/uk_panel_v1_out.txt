@@ -1,0 +1,36 @@
+[RDC] total cols=523 FYE cols=19 rows=160
+[RDC] LAs with recent data: 151
+[IMD] files=['File_7_-_All_IoD2019_Scores__Ranks__Deciles_and_Population_Denominators.csv']
+[IMD] cols sample=['LSOA code (2011)', 'LSOA name (2011)', 'Local Authority District code (2019)', 'Local Authority District name (2019)', 'Index of Multiple Deprivation (IMD) Score', 'Index of Multiple Deprivation (IMD) Rank (where 1 is most deprived)', 'Index of Multiple Deprivation (IMD) Decile (where 1 is most deprived 10% of LSOAs)', 'Income Score (rate)']
+[IMD] aggregated to 317 LADs
+[join] LAs matched: 121
+[RQ1-UK] Spearman(%red FYE2025, income deprivation score) rho=-0.020 p=8.31e-01 n=120
+[RQ1-UK] %red by income-deprivation decile (1=least deprived):
+             n  mean
+inc_decile          
+1           13   4.6
+2           11   4.6
+3           12   4.4
+4           12   4.8
+5           12   8.0
+6           12   4.9
+7           12   5.1
+8           12   5.5
+9           12   6.3
+10          12   3.6
+--- cross-LA Gini of %red (A roads, FYE2008-2026) ---
+FYE 2008: Gini=0.2995 n=115
+FYE 2010: Gini=0.3109 n=119
+FYE 2012: Gini=0.2921 n=117
+FYE 2014: Gini=0.4189 n=119
+FYE 2016: Gini=0.3155 n=119
+FYE 2018: Gini=0.3624 n=118
+FYE 2020: Gini=0.4949 n=100
+FYE 2022: Gini=0.4181 n=93
+FYE 2024: Gini=0.3586 n=120
+FYE 2026: Gini=0.3550 n=119
+>> cross-LA Gini trend = +4.234e-3/yr
+--- %red trajectory by deprivation decile (top vs bottom) ---
+least-deprived D1: 2008=6.4 2014=6.5 2020=3.9 2025=4.6
+most-deprived D10: 2008=4.5 2014=4.8 2020=3.4 2025=3.6
+>> gap (D10-D1) trend = +0.068 pp/yr; gap 2008=-1.9 -> 2025=-1.4

@@ -1,0 +1,103 @@
+[ACS] BGs=11872 with income=10317
+[ACS race] BGs with B02001 total=11872 with B03002 whiteNH=11872
+[ACS race] BGs with nonwhite_share=11426
+[TIGER] BG geometries joined=11872
+[SF] centroid repro rho=+0.0946 (p=1.86e-02) | stored rho=+0.0946 (p=1.86e-02) | segs=14266 joined=12755 BGs=619
+[SF] LENGTH-weighted rho=+0.0385 (p=3.38e-01) | pairs=19483 seg_eff=12742 BGs=621 | d_rho=-0.0561
+[NYC] centroid repro rho=-0.0123 (p=3.64e-01) | stored rho=-0.0124 (p=3.58e-01) | segs=69959 joined=61193 BGs=5468
+[NYC] LENGTH-weighted rho=-0.0180 (p=1.82e-01) | pairs=99481 seg_eff=61145 BGs=5529 | d_rho=-0.0057
+[Pittsburgh] centroid repro rho=+0.1221 (p=3.18e-02) | stored rho=+0.1221 (p=3.18e-02) | segs=17724 joined=16088 BGs=309
+[Pittsburgh] LENGTH-weighted rho=+0.1390 (p=1.19e-02) | pairs=19450 seg_eff=16081 BGs=327 | d_rho=+0.0168
+[Seattle] centroid repro rho=+0.0381 (p=3.81e-01) | stored rho=+0.0381 (p=3.81e-01) | segs=19463 joined=18948 BGs=529
+[Denver] centroid repro rho=+0.0818 (p=6.16e-02) | stored rho=+0.0818 (p=6.16e-02) | segs=23904 joined=21940 BGs=523
+[Austin] centroid repro rho=+0.0298 (p=4.67e-01) | stored rho=+0.0298 (p=4.67e-01) | segs=28032 joined=26488 BGs=598
+
+====================================================================================================
+A1. 长度加权 vs 质心法（SF/NYC/Pittsburgh）：BG 级 ρ 对比
+====================================================================================================
+      city  rho_stored  rho_centroid  rho_length  d_rho_vs_stored  p_stored  p_centroid  p_length  n_bg_c  n_bg_l  n_seg_c  n_seg_l
+        SF      0.0946        0.0946      0.0385          -0.0561    0.0186      0.0186    0.3382     619     621    12755  12742.0
+       NYC     -0.0124       -0.0123     -0.0180          -0.0056    0.3581      0.3638    0.1818    5468    5529    61193  61145.0
+Pittsburgh      0.1221        0.1221      0.1390           0.0168    0.0318      0.0318    0.0119     309     327    16088  16081.0
+
+[SF] 长度加权法十分位表（mean_pct 为 BG 间未加权均值）:
+        n_bg   n_seg  mean_pct  mean_raw  mean_inc
+decile                                            
+1         63  1113.7      50.4      75.7   41534.7
+2         62  1217.0      51.6      76.2   85542.4
+3         62  1318.1      53.1      77.4  107988.3
+4         62  1328.8      51.8      76.2  125579.6
+5         62  1428.3      49.0      74.8  142368.1
+6         62  1175.8      54.8      78.1  156681.3
+7         62  1331.5      51.7      76.3  174096.2
+8         62  1174.9      52.5      76.7  194891.5
+9         62  1270.2      52.3      76.7  226626.6
+10        62  1383.8      53.0      77.2  249706.0
+[SF] 长度加权 D1=50.4 D10=53.0 差=+2.6 百分位点
+[NYC] 长度加权法十分位表（mean_pct 为 BG 间未加权均值）:
+        n_bg   n_seg  mean_pct  mean_raw  mean_inc
+decile                                            
+1        553  3322.5      49.2       7.7   26159.9
+2        553  4545.5      50.3       7.8   45523.0
+3        553  4751.7      50.1       7.7   58159.3
+4        553  5735.9      49.2       7.7   68406.6
+5        553  6763.5      49.1       7.7   78486.0
+6        552  6993.9      49.7       7.7   88601.8
+7        553  7724.0      47.9       7.6   99911.0
+8        553  8164.9      49.1       7.7  116183.2
+9        553  7659.8      48.6       7.6  142394.9
+10       553  5483.6      49.7       7.8  206343.4
+[NYC] 长度加权 D1=49.2 D10=49.7 差=+0.5 百分位点
+[Pittsburgh] 长度加权法十分位表（mean_pct 为 BG 间未加权均值）:
+        n_bg   n_seg  mean_pct  mean_raw  mean_inc
+decile                                            
+1         33  1725.0      49.2      50.1   21801.6
+2         33  1911.5      49.2      50.0   35352.8
+3         32  1603.8      52.5      53.5   46145.9
+4         33  2136.4      52.1      52.9   54674.4
+5         33  1456.9      46.4      47.2   60319.8
+6         32  1160.1      50.5      51.5   67143.8
+7         33  1252.0      47.5      48.2   73125.8
+8         32  1702.3      51.4      52.3   81075.0
+9         33  1651.6      52.7      53.8   94459.5
+10        33  1481.1      54.0      54.6  143489.3
+[Pittsburgh] 长度加权 D1=49.2 D10=54.0 差=+4.8 百分位点
+
+====================================================================================================
+A2. tract 层聚合（BG GEOID 前 11 位，TIGER 无 tract 文件）
+====================================================================================================
+      city   method  n_tract  rho_tract  p_tract  rho_bg_same_method  d_rho_tract_minus_bg
+        SF centroid      237     0.1269   0.0511              0.0946                0.0323
+        SF   length      237     0.0723   0.2676              0.0385                0.0338
+       NYC centroid     2201    -0.0167   0.4340             -0.0123               -0.0044
+       NYC   length     2203    -0.0297   0.1629             -0.0180               -0.0118
+Pittsburgh centroid      137     0.1002   0.2439              0.1221               -0.0219
+Pittsburgh   length      143     0.1966   0.0186              0.1390                0.0577
+   Seattle centroid      187     0.0352   0.6328              0.0381               -0.0030
+    Denver centroid      175     0.1640   0.0301              0.0818                0.0822
+    Austin centroid      244     0.0942   0.1422              0.0298                0.0644
+
+====================================================================================================
+A3. 族裔替代收入：BG 非白人占比（1-白人占比）与 BG 平均状况百分位 Spearman
+====================================================================================================
+      city   method                  race_measure  n_bg  rho_race  p_race  rho_income_same_n  d_rho_race_minus_income
+        SF centroid nonwhite(1-white_alone/total)   619   -0.0537  0.1820             0.0946                  -0.1483
+        SF centroid     minority(1-whiteNH/total)   619   -0.0574  0.1540             0.0946                  -0.1520
+        SF   length nonwhite(1-white_alone/total)   621   -0.0163  0.6844             0.0385                  -0.0548
+        SF   length     minority(1-whiteNH/total)   621   -0.0184  0.6465             0.0385                  -0.0569
+       NYC centroid nonwhite(1-white_alone/total)  5468   -0.0221  0.1027            -0.0123                  -0.0098
+       NYC centroid     minority(1-whiteNH/total)  5468   -0.0296  0.0288            -0.0123                  -0.0173
+       NYC   length nonwhite(1-white_alone/total)  5529   -0.0122  0.3630            -0.0180                   0.0057
+       NYC   length     minority(1-whiteNH/total)  5529   -0.0238  0.0771            -0.0180                  -0.0058
+Pittsburgh centroid nonwhite(1-white_alone/total)   309   -0.0057  0.9205             0.1221                  -0.1278
+Pittsburgh centroid     minority(1-whiteNH/total)   309   -0.0212  0.7108             0.1221                  -0.1433
+Pittsburgh   length nonwhite(1-white_alone/total)   327   -0.0271  0.6251             0.1390                  -0.1661
+Pittsburgh   length     minority(1-whiteNH/total)   327   -0.0352  0.5263             0.1390                  -0.1741
+   Seattle centroid nonwhite(1-white_alone/total)   529    0.0342  0.4325             0.0381                  -0.0039
+   Seattle centroid     minority(1-whiteNH/total)   529    0.0377  0.3870             0.0381                  -0.0004
+    Denver centroid nonwhite(1-white_alone/total)   523    0.0796  0.0688             0.0818                  -0.0022
+    Denver centroid     minority(1-whiteNH/total)   523    0.0848  0.0526             0.0818                   0.0030
+    Austin centroid nonwhite(1-white_alone/total)   598    0.1113  0.0064             0.0298                   0.0816
+    Austin centroid     minority(1-whiteNH/total)   598    0.0605  0.1396             0.0298                   0.0307
+
+saved BG-level tables -> data/processed/robustness_bg_{city}_{method}.csv

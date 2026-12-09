@@ -1,0 +1,160 @@
+﻿ONS Area Code,Local Authority,FYE 2008,FYE 2009,FYE 2010,FYE 2011,FYE 2012,FYE 2013,FYE 2014,FYE 2015,FYE 2016,FYE 2017,FYE 2018,FYE 2019,FYE 2020,FYE 2021,FYE 2022,FYE 2023,FYE 2024,FYE 2025,FYE 2026,ruc6,ruc3,from_pred,n_recent
+E06000047,County Durham UA,14.0,10.0,,9.0,10.0,9.0,8.0,6.0,4.0,3.0,4.0,4.0,3.0,3.0,3.0,2.0,3.0,3.0,3.0,Largely Rural,Predominantly Rural,False,3
+E06000005,Darlington UA [note 8],16.0,15.0,13.0,11.0,11.0,12.0,14.0,11.0,9.0,6.0,6.0,7.0,6.0,6.0,5.0,5.0,5.0,3.0,3.0,Urban with City and Town,Predominantly Urban,False,3
+E08000037,Gateshead,5.0,4.0,4.0,7.0,8.0,5.0,4.0,4.0,4.0,3.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000001,Hartlepool UA,4.0,11.0,11.0,11.0,13.0,9.0,8.0,8.0,4.0,2.0,2.0,1.0,1.0,3.0,5.0,2.0,3.0,3.0,3.0,Urban with City and Town,Predominantly Urban,False,3
+E06000002,Middlesbrough UA,6.0,2.0,2.0,2.0,3.0,2.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,Urban with City and Town,Predominantly Urban,False,3
+E08000021,Newcastle upon Tyne [note 8],4.0,3.0,3.0,3.0,4.0,5.0,5.0,4.0,3.0,2.0,2.0,1.0,1.0,1.0,1.0,1.0,10.0,10.0,9.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000022,"North Tyneside [note 8, 9]",11.0,4.0,5.0,,6.0,5.0,6.0,6.0,3.0,3.0,3.0,2.0,2.0,2.0,3.0,6.0,5.0,4.0,6.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000057,Northumberland UA,7.0,7.0,7.0,11.0,12.0,9.0,10.0,10.0,8.0,7.0,7.0,7.0,6.0,6.0,5.0,5.0,5.0,4.0,5.0,Largely Rural,Predominantly Rural,False,3
+E06000003,Redcar and Cleveland UA [note 8],2.0,2.0,2.0,4.0,3.0,3.0,2.0,2.0,1.0,2.0,1.0,1.0,,1.0,1.0,0.0,6.0,3.0,1.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E08000023,South Tyneside,6.0,5.0,6.0,7.0,9.0,10.0,10.0,9.0,10.0,8.0,4.0,4.0,3.0,3.0,4.0,3.0,3.0,3.0,4.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000004,Stockton-on-Tees UA,4.0,3.0,3.0,4.0,4.0,3.0,3.0,2.0,2.0,2.0,1.0,3.0,3.0,1.0,1.0,1.0,1.0,1.0,1.0,Urban with City and Town,Predominantly Urban,False,3
+E08000024,Sunderland,3.0,2.0,2.0,3.0,3.0,3.0,3.0,3.0,2.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000008,Blackburn with Darwen UA [note 8],13.0,10.0,11.0,10.0,11.0,11.0,10.0,8.0,6.0,4.0,,5.0,7.0,9.0,9.0,9.0,16.0,12.0,13.0,Urban with City and Town,Predominantly Urban,False,3
+E06000009,Blackpool UA [note 8],4.0,7.0,4.0,5.0,7.0,5.0,3.0,4.0,6.0,5.0,3.0,6.0,5.0,10.0,9.0,9.0,5.0,6.0,4.0,Urban with City and Town,Predominantly Urban,False,3
+E08000001,Bolton,8.0,6.0,6.0,5.0,5.0,3.0,3.0,4.0,3.0,2.0,3.0,2.0,2.0,2.0,2.0,4.0,3.0,2.0,2.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000002,Bury,9.0,6.0,7.0,8.0,8.0,3.0,4.0,4.0,4.0,6.0,4.0,4.0,4.0,4.0,3.0,7.0,8.0,7.0,6.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E10000004,Cheshire [note 10],6.0,6.0,,,,,,,,,,,,,,,,,,Urban with Significant Rural,Urban with Significant Rural,True,0
+E06000049,Cheshire East UA [note 10],,,9.0,11.0,11.0,11.0,7.0,5.0,5.0,4.0,4.0,4.0,4.0,5.0,5.0,5.0,5.0,5.0,5.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000050,"Cheshire West and Chester UA [note 8, 10]",,,5.0,12.0,10.0,10.0,9.0,7.0,2.0,4.0,3.0,2.0,3.0,4.0,5.0,5.0,5.0,4.0,4.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000063,Cumberland [note 11],,,,,,,,,,,,,,,,,7.0,6.0,5.0,Largely Rural,Predominantly Rural,True,3
+E10000006,Cumbria [note 11],9.0,12.0,13.0,14.0,17.0,16.0,14.0,12.0,9.0,9.0,10.0,9.0,10.0,10.0,7.0,8.0,,,,Largely Rural,Predominantly Rural,False,0
+E06000006,Halton UA,4.0,3.0,3.0,3.0,3.0,4.0,3.0,2.0,1.0,1.0,1.0,1.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,Urban with City and Town,Predominantly Urban,False,3
+E08000011,Knowsley [note 8],2.0,3.0,2.0,,4.0,,3.0,2.0,1.0,1.0,2.0,2.0,6.0,6.0,6.0,6.0,6.0,6.0,7.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E10000017,Lancashire,4.0,4.0,4.0,,6.0,11.0,8.0,7.0,5.0,4.0,5.0,4.0,5.0,4.0,4.0,5.0,5.0,5.0,6.0,Urban with City and Town,Predominantly Urban,False,3
+E08000012,Liverpool [note 8],13.0,7.0,6.0,7.0,6.0,5.0,3.0,6.0,4.0,4.0,1.0,1.0,12.0,15.0,17.0,16.0,,17.0,6.0,Urban with Major Conurbation,Predominantly Urban,False,2
+E08000003,Manchester [note 8],6.0,6.0,5.0,6.0,8.0,6.0,8.0,14.0,9.0,13.0,17.0,10.0,7.0,7.0,6.0,9.0,7.0,6.0,6.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000004,Oldham [note 8],12.0,7.0,7.0,7.0,6.0,6.0,7.0,6.0,3.0,4.0,3.0,4.0,13.0,4.0,1.0,2.0,3.0,2.0,3.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000005,Rochdale,11.0,8.0,6.0,,10.0,10.0,11.0,6.0,6.0,6.0,4.0,5.0,5.0,4.0,3.0,7.0,5.0,6.0,5.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000006,Salford [note 8],8.0,6.0,10.0,,8.0,6.0,3.0,4.0,4.0,4.0,4.0,3.0,3.0,3.0,3.0,5.0,6.0,6.0,15.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000014,Sefton [r],5.0,7.0,5.0,5.0,4.0,4.0,3.0,3.0,3.0,,4.0,3.0,,,2.0,2.0,3.0,3.0,2.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000013,St. Helens [note 8],14.0,6.0,5.0,,5.0,6.0,6.0,7.0,6.0,3.0,3.0,3.0,3.0,,8.0,9.0,11.0,11.0,9.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000007,Stockport [note 8],5.0,4.0,4.0,4.0,4.0,4.0,11.0,13.0,11.0,9.0,9.0,11.0,8.0,7.0,6.0,5.0,6.0,6.0,5.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000008,Tameside,7.0,7.0,6.0,6.0,7.0,6.0,4.0,4.0,4.0,4.0,4.0,3.0,3.0,3.0,2.0,3.0,3.0,2.0,,Urban with Major Conurbation,Predominantly Urban,False,2
+E08000009,Trafford,8.0,7.0,5.0,8.0,8.0,5.0,7.0,5.0,4.0,5.0,4.0,3.0,5.0,4.0,3.0,5.0,5.0,6.0,4.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000007,Warrington UA,12.0,6.0,7.0,8.0,9.0,8.0,5.0,2.0,2.0,2.0,2.0,2.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0,Urban with City and Town,Predominantly Urban,False,3
+E06000064,Westmorland and Furness [note 11],,,,,,,,,,,,,,,,,10.0,13.0,11.0,Largely Rural,Predominantly Rural,True,3
+E08000010,Wigan [note 8],4.0,3.0,3.0,3.0,,,3.0,3.0,2.0,3.0,2.0,2.0,2.0,1.0,1.0,2.0,2.0,2.0,7.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000015,Wirral [note 8],3.0,4.0,4.0,4.0,2.0,2.0,1.0,2.0,2.0,1.0,1.0,2.0,,5.0,7.0,8.0,7.0,7.0,6.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000038,Barnsley,8.0,9.0,10.0,14.0,9.0,7.0,6.0,5.0,5.0,5.0,6.0,6.0,5.0,3.0,,,5.0,4.0,4.0,Urban with Minor Conurbation,Predominantly Urban,True,3
+E08000032,Bradford [note 8],5.0,6.0,6.0,6.0,5.0,4.0,3.0,3.0,4.0,5.0,5.0,3.0,6.0,11.0,12.0,9.0,8.0,8.0,8.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000033,"Calderdale [note 8, 9]",11.0,11.0,7.0,1.0,12.0,10.0,9.0,8.0,7.0,7.0,6.0,7.0,6.0,6.0,7.0,6.0,9.0,15.0,14.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000017,Doncaster,4.0,5.0,7.0,8.0,8.0,6.0,5.0,4.0,3.0,3.0,3.0,4.0,3.0,2.0,2.0,4.0,4.0,3.0,3.0,Urban with Minor Conurbation,Predominantly Urban,False,3
+E06000011,East Riding of Yorkshire UA,12.0,15.0,15.0,10.0,10.0,7.0,7.0,8.0,7.0,6.0,5.0,4.0,4.0,4.0,2.0,3.0,4.0,4.0,4.0,Largely Rural,Predominantly Rural,False,3
+E06000010,"Kingston upon Hull, City of UA",8.0,6.0,4.0,4.0,3.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,1.0,2.0,2.0,1.0,2.0,1.0,Urban with City and Town,Predominantly Urban,False,3
+E08000034,Kirklees,7.0,9.0,8.0,9.0,7.0,7.0,8.0,9.0,8.0,5.0,4.0,4.0,3.0,2.0,3.0,3.0,6.0,5.0,5.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000035,Leeds [r],12.0,9.0,7.0,8.0,8.0,5.0,4.0,4.0,3.0,3.0,3.0,2.0,2.0,2.0,2.0,3.0,,2.0,2.0,Urban with Major Conurbation,Predominantly Urban,False,2
+E06000012,North East Lincolnshire UA,13.0,9.0,8.0,8.0,8.0,6.0,9.0,9.0,6.0,6.0,7.0,6.0,4.0,4.0,3.0,3.0,3.0,4.0,4.0,Urban with City and Town,Predominantly Urban,False,3
+E06000013,North Lincolnshire UA [note 8],14.0,13.0,11.0,18.0,14.0,9.0,9.0,8.0,7.0,6.0,7.0,8.0,9.0,8.0,6.0,5.0,5.0,10.0,10.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000065,North Yorkshire [note 8],12.0,12.0,11.0,9.0,12.0,9.0,7.0,7.0,5.0,5.0,5.0,5.0,5.0,3.0,3.0,3.0,3.0,4.0,4.0,Largely Rural,Predominantly Rural,True,3
+E08000018,Rotherham,14.0,8.0,7.0,9.0,10.0,8.0,7.0,6.0,6.0,7.0,5.0,4.0,3.0,2.0,3.0,3.0,2.0,3.0,2.0,Urban with Minor Conurbation,Predominantly Urban,False,3
+E08000039,Sheffield,13.0,15.0,15.0,,,,23.0,21.0,14.0,8.0,6.0,4.0,3.0,2.0,2.0,3.0,3.0,3.0,1.0,Urban with Minor Conurbation,Predominantly Urban,True,3
+E08000036,Wakefield,5.0,6.0,5.0,,7.0,5.0,4.0,4.0,2.0,3.0,3.0,3.0,2.0,2.0,2.0,3.0,3.0,3.0,2.0,Urban with City and Town,Predominantly Urban,False,3
+E06000014,York UA,10.0,9.0,6.0,5.0,6.0,5.0,4.0,7.0,5.0,18.0,22.0,25.0,,,,,4.0,4.0,3.0,Urban with City and Town,Predominantly Urban,False,3
+E06000015,"Derby UA [note 8, 9]",9.0,4.0,12.0,,10.0,10.0,12.0,16.0,16.0,15.0,3.0,19.0,17.0,15.0,14.0,16.0,17.0,17.0,15.0,Urban with City and Town,Predominantly Urban,False,3
+E10000007,"Derbyshire [note 8, 12]",12.0,11.0,10.0,10.0,10.0,11.0,9.0,6.0,5.0,,,10.0,14.0,24.0,24.0,35.0,38.0,43.0,5.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000016,Leicester UA,7.0,8.0,5.0,8.0,10.0,10.0,3.0,4.0,4.0,4.0,4.0,3.0,6.0,7.0,7.0,4.0,3.0,3.0,4.0,Urban with City and Town,Predominantly Urban,False,3
+E10000018,Leicestershire,3.0,4.0,4.0,5.0,6.0,6.0,4.0,3.0,2.0,2.0,2.0,2.0,3.0,4.0,3.0,4.0,4.0,4.0,4.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E10000019,Lincolnshire,5.0,8.0,8.0,7.0,9.0,12.0,13.0,9.0,6.0,5.0,5.0,5.0,6.0,6.0,6.0,6.0,6.0,6.0,5.0,Largely Rural,Predominantly Rural,False,3
+E06000061,"North Northamptonshire UA [note 8, 13]",,,,,,,,,,,,,,,,11.0,10.0,10.0,8.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E10000021,"Northamptonshire [note 8, 13]",6.0,7.0,7.0,6.0,8.0,7.0,7.0,7.0,6.0,6.0,5.0,6.0,4.0,11.0,,,,,,Urban with Significant Rural,Urban with Significant Rural,True,0
+E06000018,Nottingham UA [note 8],5.0,6.0,4.0,5.0,6.0,8.0,9.0,9.0,5.0,5.0,5.0,6.0,6.0,6.0,6.0,11.0,21.0,21.0,16.0,Urban with Minor Conurbation,Predominantly Urban,False,3
+E10000024,Nottinghamshire [note 8],7.0,8.0,8.0,8.0,7.0,10.0,8.0,4.0,3.0,3.0,4.0,4.0,4.0,3.0,3.0,4.0,4.0,12.0,14.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000017,Rutland UA,5.0,7.0,7.0,,,,,4.0,3.0,5.0,5.0,3.0,2.0,3.0,3.0,3.0,4.0,3.0,3.0,Mainly Rural,Predominantly Rural,False,3
+E06000062,"West Northamptonshire UA [note 8, 13]",,,,,,,,,,,,,,,,19.0,16.0,16.0,10.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E08000025,Birmingham [note 8],5.0,6.0,6.0,6.0,4.0,3.0,3.0,3.0,2.0,2.0,2.0,2.0,2.0,3.0,4.0,4.0,6.0,4.0,4.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E08000026,Coventry,19.0,6.0,8.0,8.0,10.0,8.0,5.0,5.0,2.0,2.0,2.0,2.0,4.0,2.0,2.0,3.0,3.0,3.0,3.0,Urban with City and Town,Predominantly Urban,False,3
+E08000027,Dudley,5.0,7.0,6.0,8.0,7.0,6.0,5.0,6.0,5.0,3.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000019,"Herefordshire, County of UA",11.0,11.0,9.0,9.0,9.0,10.0,8.0,8.0,7.0,7.0,8.0,6.0,7.0,7.0,6.0,6.0,8.0,11.0,9.0,Largely Rural,Predominantly Rural,False,3
+E08000028,Sandwell,4.0,5.0,5.0,6.0,7.0,10.0,8.0,8.0,6.0,4.0,2.0,2.0,2.0,3.0,3.0,2.0,2.0,2.0,2.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000051,Shropshire UA [note 8],12.0,8.0,8.0,12.0,12.0,11.0,10.0,10.0,9.0,11.0,9.0,12.0,13.0,14.0,14.0,,,,,Largely Rural,Predominantly Rural,False,0
+E08000029,Solihull [note 8],,6.0,4.0,5.0,,5.0,5.0,4.0,3.0,2.0,4.0,2.0,1.0,2.0,2.0,3.0,2.0,1.0,1.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E10000028,Staffordshire [note 8],6.0,8.0,8.0,11.0,14.0,10.0,9.0,9.0,6.0,8.0,8.0,8.0,7.0,6.0,5.0,6.0,8.0,9.0,9.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000021,Stoke-on-Trent UA [note 8] [r],5.0,6.0,4.0,11.0,11.0,,5.0,4.0,4.0,6.0,7.0,7.0,9.0,9.0,10.0,,,2.0,3.0,Urban with City and Town,Predominantly Urban,False,2
+E06000020,Telford and Wrekin UA [note 8],13.0,11.0,13.0,12.0,10.0,9.0,11.0,5.0,4.0,4.0,3.0,4.0,4.0,2.0,3.0,5.0,5.0,6.0,5.0,Urban with City and Town,Predominantly Urban,False,3
+E08000030,Walsall,5.0,5.0,4.0,,5.0,5.0,4.0,5.0,4.0,3.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E10000031,Warwickshire,3.0,5.0,5.0,5.0,4.0,4.0,4.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,4.0,4.0,4.0,4.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E08000031,Wolverhampton,2.0,5.0,5.0,,6.0,6.0,5.0,4.0,4.0,4.0,3.0,3.0,2.0,2.0,3.0,2.0,2.0,2.0,2.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E10000034,Worcestershire,11.0,8.0,8.0,7.0,9.0,10.0,6.0,4.0,3.0,4.0,4.0,4.0,4.0,5.0,4.0,3.0,3.0,,3.0,Urban with Significant Rural,Urban with Significant Rural,False,2
+E06000055,Bedford UA [note 10],,,5.0,5.0,2.0,2.0,4.0,4.0,3.0,2.0,2.0,2.0,2.0,3.0,3.0,3.0,5.0,5.0,4.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E10000001,Bedfordshire [note 10],5.0,5.0,,,,,,,,,,,,,,,,,,,,False,0
+E10000003,Cambridgeshire [note 8],4.0,5.0,7.0,7.0,7.0,5.0,5.0,6.0,6.0,6.0,6.0,6.0,7.0,7.0,,12.0,14.0,16.0,7.0,Largely Rural,Predominantly Rural,False,3
+E06000056,Central Bedfordshire UA [note 10],,,5.0,4.0,3.0,2.0,3.0,3.0,3.0,3.0,3.0,3.0,,,3.0,3.0,3.0,3.0,3.0,Largely Rural,Predominantly Rural,False,3
+E10000012,Essex,6.0,7.0,8.0,7.0,7.0,7.0,5.0,4.0,4.0,3.0,3.0,3.0,3.0,3.0,2.0,3.0,3.0,3.0,3.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E10000015,Hertfordshire,7.0,9.0,11.0,11.0,13.0,17.0,14.0,8.0,6.0,5.0,5.0,4.0,5.0,6.0,4.0,4.0,5.0,6.0,5.0,Urban with City and Town,Predominantly Urban,False,3
+E06000032,Luton UA [note 8],4.0,5.0,6.0,7.0,5.0,8.0,7.0,7.0,2.0,3.0,,2.0,2.0,2.0,4.0,4.0,7.0,9.0,9.0,Urban with City and Town,Predominantly Urban,False,3
+E10000020,Norfolk,7.0,10.0,11.0,12.0,12.0,8.0,11.0,11.0,6.0,8.0,8.0,6.0,5.0,6.0,6.0,6.0,6.0,7.0,7.0,Largely Rural,Predominantly Rural,False,3
+E06000031,Peterborough UA,4.0,5.0,6.0,7.0,8.0,8.0,8.0,7.0,6.0,5.0,5.0,5.0,6.0,5.0,4.0,3.0,4.0,5.0,5.0,Urban with City and Town,Predominantly Urban,False,3
+E06000033,Southend-on-Sea UA [note 8],5.0,6.0,7.0,,5.0,5.0,3.0,7.0,10.0,,36.0,,27.0,27.0,18.0,15.0,12.0,13.0,11.0,Urban with City and Town,Predominantly Urban,False,3
+E10000029,Suffolk,9.0,9.0,9.0,9.0,,,8.0,6.0,6.0,6.0,6.0,5.0,4.0,3.0,3.0,4.0,4.0,5.0,6.0,Largely Rural,Predominantly Rural,False,3
+E06000034,Thurrock UA,3.0,4.0,5.0,5.0,5.0,3.0,3.0,3.0,4.0,2.0,3.0,3.0,3.0,3.0,3.0,4.0,4.0,3.0,3.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000002,Barking and Dagenham [note 14] [r],2.0,4.0,5.0,7.0,9.0,8.0,14.0,9.0,3.0,3.0,3.0,2.0,3.0,,,,,8.0,8.0,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000003,"Barnet [note 8, 14]",9.0,6.0,6.0,5.0,3.0,3.0,16.0,10.0,5.0,5.0,8.0,7.0,,,,13.0,14.0,14.0,7.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000004,"Bexley [note 8, 14]",2.0,3.0,3.0,3.0,3.0,4.0,6.0,4.0,2.0,2.0,2.0,2.0,2.0,1.0,,1.0,,,3.0,Urban with Major Conurbation,Predominantly Urban,False,1
+E09000005,"Brent [note 8, 14]",10.0,9.0,9.0,7.0,6.0,10.0,16.0,10.0,5.0,5.0,7.0,7.0,10.0,,16.0,7.0,7.0,11.0,13.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000006,"Bromley [note 8, 14] [r]",3.0,5.0,5.0,5.0,6.0,5.0,5.0,3.0,2.0,2.0,2.0,2.0,,,,,,28.0,26.0,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000007,Camden [note 14],17.0,17.0,18.0,14.0,15.0,14.0,18.0,12.0,7.0,6.0,6.0,6.0,,,,,,,,Urban with Major Conurbation,Predominantly Urban,False,0
+E09000001,"City of London [note 8, 14]",,,,12.0,10.0,19.0,18.0,10.0,7.0,7.0,4.0,4.0,5.0,5.0,69.0,69.0,75.0,67.0,56.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000008,"Croydon [note 8, 14]",5.0,6.0,7.0,8.0,10.0,13.0,6.0,5.0,3.0,3.0,3.0,3.0,4.0,4.0,4.0,11.0,11.0,,35.0,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000009,"Ealing [note 8, 14]",22.0,11.0,18.0,13.0,10.0,17.0,27.0,16.0,7.0,7.0,8.0,7.0,,,,8.0,7.0,9.0,10.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000010,"Enfield [note 8, 14]",4.0,6.0,7.0,5.0,5.0,5.0,9.0,5.0,3.0,3.0,2.0,2.0,2.0,,2.0,,8.0,7.0,5.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000011,"Greenwich [note 8, 14] [r]",4.0,8.0,8.0,6.0,5.0,12.0,5.0,6.0,5.0,4.0,4.0,4.0,5.0,8.0,,,,,4.0,Urban with Major Conurbation,Predominantly Urban,False,1
+E09000012,"Hackney [note 8, 14]",7.0,11.0,15.0,15.0,11.0,16.0,19.0,17.0,10.0,8.0,10.0,7.0,10.0,,,15.0,16.0,,,Urban with Major Conurbation,Predominantly Urban,False,1
+E09000013,"Hammersmith and Fulham [note 8, 14]",8.0,11.0,11.0,9.0,9.0,11.0,13.0,8.0,4.0,5.0,3.0,2.0,,,40.0,,17.0,11.0,17.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000014,"Haringey [note 8, 14]",8.0,10.0,10.0,10.0,11.0,13.0,19.0,11.0,5.0,5.0,6.0,6.0,,,,,12.0,,27.0,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000015,"Harrow [note 8, 14] [r]",5.0,7.0,7.0,7.0,7.0,4.0,12.0,6.0,2.0,3.0,2.0,1.0,,,,,,,10.0,Urban with Major Conurbation,Predominantly Urban,False,1
+E09000016,"Havering [note 8, 14]",4.0,5.0,6.0,6.0,7.0,6.0,16.0,10.0,4.0,3.0,4.0,3.0,,,,26.0,,,7.0,Urban with Major Conurbation,Predominantly Urban,False,1
+E09000017,"Hillingdon [note 8, 14]",5.0,6.0,6.0,5.0,3.0,6.0,9.0,5.0,2.0,2.0,2.0,2.0,,,,2.0,2.0,2.0,,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000018,Hounslow [note 14],7.0,8.0,9.0,8.0,9.0,,4.0,,,,,,2.0,3.0,3.0,3.0,4.0,2.0,2.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000019,Islington [note 14],10.0,12.0,16.0,15.0,10.0,14.0,15.0,11.0,6.0,5.0,6.0,7.0,7.0,7.0,,5.0,10.0,10.0,,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000020,"Kensington and Chelsea [note 8, 14] [r]",5.0,5.0,6.0,7.0,6.0,8.0,6.0,4.0,3.0,2.0,2.0,1.0,,,,,,8.0,1.0,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000021,"Kingston upon Thames [note 8, 14] [r]",4.0,8.0,6.0,6.0,8.0,11.0,2.0,3.0,3.0,3.0,3.0,3.0,,,,,8.0,10.0,11.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000022,"Lambeth [note 8, 14]",5.0,8.0,12.0,12.0,7.0,19.0,4.0,5.0,5.0,4.0,3.0,3.0,15.0,,13.0,12.0,9.0,9.0,,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000023,"Lewisham [note 8, 14]",7.0,8.0,7.0,8.0,9.0,16.0,7.0,5.0,3.0,5.0,5.0,4.0,,,,4.0,4.0,8.0,8.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000024,"Merton [note 8, 14]",5.0,6.0,5.0,4.0,5.0,6.0,6.0,5.0,3.0,3.0,3.0,4.0,,8.0,,10.0,6.0,8.0,4.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000025,"Newham [note 8, 14] [r]",13.0,21.0,25.0,20.0,16.0,14.0,21.0,14.0,10.0,10.0,9.0,8.0,14.0,14.0,,12.0,9.0,9.0,9.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000026,"Redbridge [note 8, 14] [r]",4.0,6.0,7.0,6.0,7.0,8.0,9.0,5.0,3.0,3.0,3.0,2.0,,,,33.0,34.0,21.0,21.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000027,Richmond upon Thames [note 14] [r],12.0,14.0,13.0,10.0,10.0,11.0,15.0,10.0,5.0,4.0,4.0,3.0,,,,,,,,Urban with Major Conurbation,Predominantly Urban,False,0
+E09000028,"Southwark [note 8, 14]",8.0,12.0,17.0,16.0,8.0,16.0,3.0,3.0,4.0,4.0,4.0,4.0,8.0,6.0,6.0,11.0,9.0,10.0,10.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000029,"Sutton [note 8, 14] [r]",4.0,7.0,9.0,9.0,9.0,11.0,11.0,9.0,5.0,4.0,4.0,4.0,,,,,12.0,8.0,9.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000030,"Tower Hamlets [note 8, 14]",12.0,14.0,23.0,26.0,22.0,26.0,23.0,17.0,9.0,8.0,9.0,10.0,,10.0,9.0,9.0,,12.0,12.0,Urban with Major Conurbation,Predominantly Urban,False,2
+E09000031,"Waltham Forest [note 8, 14]",6.0,9.0,14.0,7.0,7.0,9.0,18.0,12.0,5.0,4.0,4.0,3.0,3.0,3.0,,,20.0,15.0,29.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E09000032,Wandsworth [note 14],12.0,15.0,14.0,11.0,9.0,14.0,6.0,5.0,4.0,4.0,4.0,4.0,,,,,,,,Urban with Major Conurbation,Predominantly Urban,False,0
+E09000033,"Westminster [note 8, 14] [r]",9.0,10.0,9.0,9.0,9.0,22.0,13.0,9.0,5.0,4.0,4.0,5.0,5.0,5.0,4.0,7.0,7.0,16.0,12.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000036,Bracknell Forest UA,11.0,8.0,8.0,6.0,8.0,7.0,6.0,7.0,4.0,3.0,2.0,2.0,2.0,2.0,3.0,3.0,4.0,3.0,3.0,Urban with City and Town,Predominantly Urban,False,3
+E06000043,Brighton and Hove UA [note 8],17.0,8.0,8.0,10.0,14.0,4.0,4.0,5.0,4.0,6.0,5.0,4.0,5.0,4.0,4.0,4.0,15.0,12.0,14.0,Urban with City and Town,Predominantly Urban,False,3
+E06000060,Buckinghamshire,7.0,10.0,10.0,10.0,11.0,11.0,8.0,8.0,5.0,5.0,5.0,5.0,4.0,4.0,5.0,6.0,6.0,5.0,5.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E10000011,East Sussex,15.0,13.0,10.0,10.0,13.0,10.0,9.0,9.0,6.0,6.0,7.0,7.0,5.0,4.0,6.0,6.0,5.0,6.0,6.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E10000014,Hampshire,9.0,10.0,11.0,10.0,9.0,10.0,8.0,4.0,3.0,3.0,5.0,4.0,3.0,5.0,4.0,3.0,4.0,5.0,5.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000046,Isle of Wight UA,10.0,15.0,20.0,17.0,15.0,15.0,8.0,12.0,11.0,5.0,4.0,0.0,0.0,1.0,1.0,2.0,2.0,1.0,1.0,Mainly Rural,Predominantly Rural,False,3
+E10000016,Kent [note 8],11.0,12.0,14.0,14.0,12.0,11.0,8.0,4.0,3.0,5.0,6.0,7.0,5.0,5.0,8.0,9.0,8.0,7.0,7.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000035,Medway UA,10.0,11.0,11.0,12.0,13.0,12.0,10.0,5.0,5.0,5.0,4.0,4.0,6.0,5.0,5.0,8.0,6.0,6.0,8.0,Urban with City and Town,Predominantly Urban,False,3
+E06000042,Milton Keynes UA,10.0,8.0,7.0,,4.0,10.0,3.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0,2.0,2.0,2.0,3.0,2.0,Urban with City and Town,Predominantly Urban,False,3
+E10000025,Oxfordshire,8.0,8.0,9.0,10.0,10.0,11.0,9.0,5.0,5.0,7.0,7.0,7.0,6.0,6.0,6.0,7.0,8.0,9.0,8.0,Largely Rural,Predominantly Rural,False,3
+E06000044,Portsmouth UA [note 8],8.0,5.0,5.0,3.0,,3.0,3.0,3.0,3.0,4.0,7.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,Urban with City and Town,Predominantly Urban,False,3
+E06000038,Reading UA,6.0,8.0,8.0,8.0,8.0,6.0,6.0,5.0,5.0,5.0,5.0,3.0,2.0,3.0,6.0,5.0,3.0,4.0,3.0,Urban with City and Town,Predominantly Urban,False,3
+E06000039,Slough UA,8.0,8.0,8.0,9.0,9.0,8.0,9.0,2.0,4.0,7.0,4.0,6.0,3.0,5.0,,8.0,8.0,8.0,9.0,Urban with City and Town,Predominantly Urban,False,3
+E06000045,Southampton UA [note 8],9.0,8.0,7.0,10.0,10.0,11.0,11.0,7.0,5.0,4.0,2.0,3.0,3.0,3.0,3.0,2.0,8.0,8.0,7.0,Urban with City and Town,Predominantly Urban,False,3
+E10000030,Surrey,6.0,8.0,9.0,9.0,10.0,8.0,6.0,6.0,5.0,5.0,5.0,5.0,6.0,7.0,7.0,6.0,5.0,5.0,5.0,Urban with Major Conurbation,Predominantly Urban,False,3
+E06000037,West Berkshire UA,7.0,9.0,9.0,9.0,9.0,6.0,7.0,6.0,3.0,3.0,4.0,3.0,3.0,2.0,2.0,3.0,3.0,3.0,4.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E10000032,West Sussex,8.0,7.0,7.0,7.0,7.0,8.0,10.0,7.0,4.0,4.0,4.0,4.0,4.0,6.0,6.0,6.0,6.0,5.0,4.0,Urban with City and Town,Predominantly Urban,False,3
+E06000040,Windsor and Maidenhead UA,19.0,11.0,11.0,,9.0,8.0,6.0,6.0,6.0,6.0,5.0,5.0,4.0,4.0,3.0,5.0,4.0,6.0,5.0,Urban with City and Town,Predominantly Urban,False,3
+E06000041,Wokingham UA,4.0,5.0,7.0,,7.0,6.0,6.0,7.0,5.0,5.0,4.0,3.0,4.0,2.0,4.0,4.0,3.0,4.0,3.0,Urban with City and Town,Predominantly Urban,False,3
+E06000022,Bath and North East Somerset UA [note 8],15.0,18.0,18.0,13.0,17.0,11.0,14.0,11.0,11.0,17.0,12.0,16.0,12.0,16.0,,17.0,17.0,17.0,17.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000028,Bournemouth UA [note 15],5.0,7.0,9.0,9.0,9.0,11.0,6.0,5.0,7.0,8.0,6.0,5.0,,,,,,,,Urban with City and Town,Predominantly Urban,True,0
+E06000058,"Bournemouth, Christchurch and Poole UA [note 15]",,,,,,,,,,,,,3.0,3.0,3.0,4.0,4.0,6.0,5.0,Urban with City and Town,Predominantly Urban,False,3
+E06000023,"Bristol, City of UA [note 8]",3.0,7.0,8.0,,7.0,6.0,5.0,6.0,5.0,4.0,5.0,8.0,8.0,10.0,10.0,11.0,11.0,11.0,11.0,Urban with City and Town,Predominantly Urban,False,3
+E06000052,Cornwall UA,4.0,4.0,9.0,11.0,9.0,7.0,5.0,5.0,5.0,6.0,6.0,8.0,8.0,8.0,8.0,7.0,7.0,6.0,5.0,Mainly Rural,Predominantly Rural,False,3
+E10000008,Devon,10.0,10.0,14.0,14.0,17.0,15.0,11.0,11.0,12.0,13.0,15.0,16.0,15.0,15.0,11.0,12.0,10.0,11.0,13.0,Largely Rural,Predominantly Rural,False,3
+E06000059,"Dorset UA [note 8, 15]",8.0,8.0,8.0,9.0,10.0,10.0,7.0,5.0,4.0,4.0,5.0,5.0,5.0,,,,,5.0,8.0,Largely Rural,Predominantly Rural,False,2
+E10000013,Gloucestershire,10.0,9.0,9.0,9.0,9.0,8.0,7.0,6.0,4.0,5.0,5.0,6.0,5.0,4.0,4.0,5.0,4.0,4.0,3.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000053,Isles of Scilly UA [note 16],,,,,,,,,,,,,,,,,,,,Mainly Rural,Predominantly Rural,False,0
+E06000024,North Somerset UA,7.0,9.0,12.0,12.0,10.0,7.0,6.0,5.0,3.0,4.0,5.0,5.0,6.0,6.0,5.0,5.0,7.0,7.0,6.0,Urban with Significant Rural,Urban with Significant Rural,False,3
+E06000026,Plymouth UA,3.0,5.0,7.0,8.0,7.0,6.0,5.0,4.0,2.0,2.0,2.0,2.0,2.0,2.0,4.0,4.0,3.0,4.0,4.0,Urban with City and Town,Predominantly Urban,False,3
+E06000029,Poole UA [note 15],4.0,4.0,4.0,5.0,5.0,7.0,6.0,3.0,2.0,2.0,3.0,2.0,,,,,,,,Urban with City and Town,Predominantly Urban,True,0
+E06000066,Somerset,6.0,10.0,12.0,,12.0,11.0,10.0,9.0,8.0,8.0,9.0,8.0,9.0,8.0,6.0,6.0,8.0,9.0,10.0,Largely Rural,Predominantly Rural,True,3
+E06000025,South Gloucestershire UA [note 8],8.0,10.0,10.0,10.0,10.0,12.0,9.0,6.0,5.0,6.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,8.0,8.0,Urban with City and Town,Predominantly Urban,False,3
+E06000030,Swindon UA,4.0,5.0,4.0,4.0,4.0,5.0,4.0,4.0,3.0,3.0,3.0,4.0,4.0,4.0,4.0,4.0,5.0,5.0,5.0,Urban with City and Town,Predominantly Urban,False,3
+E06000027,Torbay UA,7.0,9.0,13.0,13.0,12.0,5.0,7.0,9.0,4.0,4.0,4.0,5.0,5.0,5.0,5.0,5.0,5.0,9.0,7.0,Urban with City and Town,Predominantly Urban,False,3
+E06000054,Wiltshire UA,4.0,6.0,8.0,7.0,6.0,5.0,5.0,6.0,4.0,4.0,4.0,5.0,5.0,3.0,4.0,5.0,4.0,5.0,5.0,Largely Rural,Predominantly Rural,False,3

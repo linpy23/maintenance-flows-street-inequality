@@ -1,0 +1,30 @@
+[SF crashes] rows=66384 cols_with_injury=['number_killed', 'number_injured']
+[SF crashes] 2015-2025 with segment key: 13492
+[SF segments] n=19453 with geometry=14266
+[SF join] crashes matched to segment: 13829 (102.5%)
+--- crash rate by PCI decile (2015-2025, per mile per 11yr) ---
+            n_seg  total_mi  total_crash  mean_pci   rate
+pci_decile                                               
+1             571     52.84         1723     39.40  32.61
+2             509     43.41         1820     54.16  41.92
+3             576     49.31         1782     63.82  36.14
+4             502     40.81         1295     70.19  31.73
+5             465     37.59         1196     74.53  31.82
+6             651     55.83         1548     79.18  27.73
+7             474     41.58         1042     83.01  25.06
+8             450     35.49          984     86.36  27.73
+9             553     44.94         1215     92.10  27.04
+10            465     37.94         1224     99.44  32.26
+--- crash rate by income decile (per mile per 11yr) ---
+        total_mi  total_crash  n_seg   rate
+decile                                     
+1.0        41.61         1686    552  40.52
+2.0        40.40         1323    481  32.75
+3.0        45.10         1236    516  27.40
+4.0        44.55         1287    473  28.89
+5.0        41.20         1258    518  30.54
+6.0        34.62          968    400  27.96
+7.0        37.68         1175    477  31.19
+8.0        31.37          912    391  29.07
+9.0        30.15          871    363  28.89
+10.0       36.03         1169    409  32.45

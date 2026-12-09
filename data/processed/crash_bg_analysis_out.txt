@@ -1,0 +1,144 @@
+== SF ==
+  BGs(county-filtered)=681, income nonnull=621
+  net rows=19453
+  net rows after dedupe=19453, empty wkt=0
+  net parsed=14266
+  net segments matched to BG=14254/14266
+  crash rows=66384
+  crash in window 2015-2025 with valid coords=33456
+  kernel BGs (has network & income)=619, total network mi=943.5
+  crashes matched to BG=28805, window n=33450
+  decile table:
+        n_crash  network_mi   mean_inc  n_bg  rate_per_mi_per_year
+decile                                                            
+1          3757       74.34   41967.48    62                  4.59
+2          3257       89.01   85542.39    62                  3.33
+3          3220      101.94  107988.32    62                  2.87
+4          2951      105.95  125579.65    62                  2.53
+5          3562      103.24  142368.13    62                  3.14
+6          2231       87.45  156525.48    61                  2.32
+7          3079       94.82  173848.15    62                  2.95
+8          2414       89.50  194457.27    62                  2.45
+9          1946       93.96  226335.84    62                  1.88
+10         2388      103.33  249706.00    62                  2.10
+  Spearman(decile, rate) rho=-0.8303, p=0.0029
+== NYC ==
+  BGs(county-filtered)=6807, income nonnull=5547
+  net rows=519413
+  net rows after dedupe=97472, empty wkt=0
+  net parsed=97472
+  net segments matched to BG=97440/97472
+  crash rows=2269187
+  crash in window 2015-2026 with valid coords=1590534
+  kernel BGs (has network & income)=5504, total network mi=6679.8
+  crashes matched to BG=1290256, window n=1587434
+  decile table:
+        n_crash  network_mi   mean_inc  n_bg  rate_per_mi_per_year
+decile                                                            
+1        119743      405.73   26168.63   551                 25.66
+2        132868      500.21   45581.82   550                 23.10
+3        131825      522.06   58201.03   550                 21.96
+4        135028      638.77   68407.25   551                 18.38
+5        130691      707.74   78456.94   550                 16.06
+6        124501      751.19   88531.20   550                 14.41
+7        126786      831.63   99813.97   552                 13.26
+8        119107      875.63  116067.81   549                 11.83
+9        128186      847.23  142162.86   550                 13.16
+10       141521      599.66  206142.72   551                 20.52
+  Spearman(decile, rate) rho=-0.7333, p=0.0158
+== PGH ==
+  BGs(county-filtered)=1062, income nonnull=1003
+  net rows=19683
+  net rows after dedupe=19683, empty wkt=0
+  net parsed=19683
+  net segments matched to BG=19683/19683
+  crash rows=248810
+  crash in window 2015-2024 with valid coords=116264
+  kernel BGs (has network & income)=321, total network mi=1150.9
+  crashes matched to BG=36539, window n=116099
+  decile table:
+        n_crash  network_mi   mean_inc  n_bg  rate_per_mi_per_year
+decile                                                            
+1          3789      125.38   22265.39    33                  3.02
+2          3236      123.67   35711.31    32                  2.62
+3          3264      107.61   46255.28    32                  3.03
+4          4230      149.82   54675.72    32                  2.82
+5          2642       93.06   60294.34    32                  2.84
+6          2810       89.20   67144.69    32                  3.15
+7          2928       85.49   73196.38    32                  3.42
+8          5282      135.48   80870.88    32                  3.90
+9          3875      124.02   94038.03    32                  3.12
+10         4483      117.17  147971.19    32                  3.83
+  Spearman(decile, rate) rho=0.7697, p=0.0092
+== Seattle ==
+  BGs(county-filtered)=1545, income nonnull=1494
+  net rows=23888
+  net rows after dedupe=23888, empty wkt=0
+  net parsed=23888
+  net segments matched to BG=23888/23888
+  crash rows=262867
+  crash in window 2015-2026 with valid coords=106998
+  kernel BGs (has network & income)=532, total network mi=1860.6
+  crashes matched to BG=102518, window n=106998
+  decile table:
+        n_crash  network_mi   mean_inc  n_bg  rate_per_mi_per_year
+decile                                                            
+1         14721      116.26   44101.28    54                 11.51
+2         12219      145.96   75920.25    53                  7.61
+3         14781      220.55   92234.98    53                  6.09
+4          8718      161.95  106626.68    53                  4.89
+5         12003      190.43  119424.21    53                  5.73
+6         10516      183.77  129826.32    53                  5.20
+7         10572      197.43  143308.32    53                  4.87
+8          6773      192.88  161083.57    53                  3.19
+9          6880      218.43  183865.94    53                  2.86
+10         5335      232.97  225534.17    54                  2.08
+  Spearman(decile, rate) rho=-0.9636, p=0.0000
+== Denver ==
+  BGs(county-filtered)=571, income nonnull=525
+  net rows=29728
+  net rows after dedupe=29722, empty wkt=0
+  net parsed=29722
+  net segments matched to BG=29035/29722
+  crash rows=293334
+  crash in window 2015-2026 with valid coords=238639
+  kernel BGs (has network & income)=524, total network mi=2167.6
+  crashes matched to BG=204408, window n=234312
+  decile table:
+        n_crash  network_mi   mean_inc  n_bg  rate_per_mi_per_year
+decile                                                            
+1         26535      170.60   37011.06    53                 14.14
+2         24461      172.98   55942.60    52                 12.86
+3         23516      251.03   65655.12    52                  8.52
+4         22813      190.24   75878.06    53                 10.90
+5         13977      197.00   85235.24    54                  6.45
+6         17880      209.46   96540.12    50                  7.76
+7         20377      233.24  108243.43    53                  7.94
+8         16047      199.12  124567.31    52                  7.33
+9         18652      241.85  149192.94    52                  7.01
+10        20150      302.09  205333.98    53                  6.06
+  Spearman(decile, rate) rho=-0.8545, p=0.0016
+== Austin ==
+  BGs(county-filtered)=1206, income nonnull=1127
+  net rows=28032
+  net rows after dedupe=28032, empty wkt=0
+  net parsed=28032
+  net segments matched to BG=28032/28032
+  crash rows=234468
+  crash in window 2015-2026 with valid coords=166229
+  kernel BGs (has network & income)=598, total network mi=2425.7
+  crashes matched to BG=148918, window n=166199
+  decile table:
+        n_crash  network_mi   mean_inc  n_bg  rate_per_mi_per_year
+decile                                                            
+1         17640      120.84   33531.52    60                 13.27
+2         19413      170.49   55232.15    60                 10.35
+3         17340      234.37   66084.08    60                  6.73
+4         19342      185.56   75326.05    60                  9.48
+5         20956      241.74   84992.36    59                  7.88
+6         12412      249.13   96137.05    60                  4.53
+7         14739      286.65  107573.64    59                  4.67
+8         11700      322.55  125406.65    60                  3.30
+9          9201      331.17  156749.28    60                  2.53
+10         6175      283.18  216455.13    60                  1.98
+  Spearman(decile, rate) rho=-0.9515, p=0.0000

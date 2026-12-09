@@ -1,0 +1,265 @@
+====================================================================================
+DOLLAR-BUDGET COUNTERFACTUAL WITH DURABILITY + LIFE-CYCLE COSTING (SF)
+Paper 18 cost layer v2 — extends counterfactual_cost.py (equal-life machine)
+====================================================================================
+
+SERVICE LIVES (years; public literature, accessed 2026-10-25/26):
+  seal (chip/slurry)    3-6   SHRP2 R26 chip seal 3-7 (single)/5-10 (double);
+                            Abu Dhabi TR-513 chip seal 3-6; Noble Co. IN single chip 4-6;
+                            Royal Oak MI (Roadsoft) chip seal 4-5.
+                            http://pavetrack.com/20190910/2019.09.10%20-%2004%20-%20Vargas%20-%20Implementation.pdf
+                            https://jawdah.qcc.abudhabi.ae/en/Registration/QCCServices/Services/STD/ISGL/ISGL-LIST/TR-513.pdf
+                            https://www.in.gov/counties/noble/files/public-notices/2025-Road-Evaluation-Report.pdf
+                            https://pub-royaloak.escribemeetings.com/filestream.ashx?DocumentId=15476
+  thin overlay          5-10  SHRP2 R26 thin HMA overlay 5-12; Royal Oak overlay 5-10;
+                            Noble Co. 1.5in HMA overlay 8-12; Abu Dhabi thin (<50mm) 5-8.
+  mill & overlay        10-15 Abu Dhabi 50mm mill&overlay 10-15; Nevada DOT survey:
+                            mill&fill 12-15 (UT, MD); TDOT LCCA 2022 mill&overlay ~12-yr life.
+                            https://rosap.ntl.bts.gov/view/dot/80615/dot_80615_DS1.pdf
+                            https://homebuilding.tn.gov/content/dam/tn/tdot/aeronautics/engineering/TDOT%20LCCA%20Final%20Report_11-28-22.pdf
+  reconstruction        20-30 Abu Dhabi complete reconstruction 20+; Royal Oak reconstruction 30;
+                            Noble Co. full recon; TDOT 30-yr analysis period.
+
+TWO VALUE SETS (both inside published ranges):
+  CONS    = gap compressed (most favorable to the best-first orthodoxy):
+            seal 6, thin 10, mill 10, recon 20
+  LENIENT = gap maximized (least favorable to the orthodoxy):
+            seal 3, thin 5, mill 15, recon 30
+  CONTROL = equal life (L=0, f=1) = the original counterfactual_cost.py machine
+
+DURABILITY MODEL (assumptions; full list in script docstring):
+  A1 post-treatment PCI = 100 for ALL types (inherited; favorable to cheap treatments)
+  A2 while years-since-treatment <= L_type: deterioration = f x calibrated band rate;
+     after the window: full calibrated band rate resumes (step reversion)
+  A3 f = 0.5 base, same for all types; durability differences enter only through L_type
+     (sensitivity f = 0.25 / 0.75 at the CONS windows)
+  A4 re-treatment replaces the tag; 1994 stock starts with no active tag
+  A5 deterioration level c re-calibrated per scenario so the current-rule count sim
+     reproduces the observed 1994->2025 mean-PCI change (anchor preserved)
+  A6 PRIMARY budget: per-scenario B_y from that scenario's current-rule count
+     selection (self-consistency dollar==count preserved in every scenario);
+     ROBUSTNESS (Section I): fixed CONTROL budget applied to all durability scenarios
+  A7 condition-year = segment-year above reconstruction threshold max(PCI-40, 0);
+     $/condition-year = cumulative actual spend / cumulative condition-years;
+     headline on the 1994-2050 horizon; 1994-2025 window = right-censored check
+  A8 extension 2026-2050: B_y = mean(B_2016..2025) of the respective definition
+
+====================================================================================
+SECTION A  CALIBRATION AND BUDGETS
+====================================================================================
+CONTROL c = 0.4956  (counterfactual_cost.py: 0.4956; equal-life check);
+  achieved count-mode change +2.122 vs target +2.09 pts.
+CONTROL budget: mean $175.7M, min $60.1M, max $369.9M;  32-yr total $5624M
+  (counterfactual_cost.py: mean 175.7M / min 60.1M / max 369.9M; 32-yr total ~5,623M)
+CONTROL extension 2026-2050: B = $177.2M/yr (mean of 2016-2025)
+observed treatment counts: mean 1100.9/yr (1994-2004 fill = full-period mean)
+
+                CONTROL (equal life; L=0, f=1) c=0.4956  achieved change +2.122 (target +2.09)
+  scenario budget: mean $175.7M/yr;  extension B = $177.2M/yr
+CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5) c=0.8291  achieved change +2.187 (target +2.09)
+  scenario budget: mean $223.4M/yr;  extension B = $213.4M/yr
+LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5) c=0.7815  achieved change +2.153 (target +2.09)
+  scenario budget: mean $218.9M/yr;  extension B = $208.2M/yr
+  CONS f=0.25 (protected decay = quarter rate) c=1.8000  achieved change +3.693 (target +2.09)
+  scenario budget: mean $283.3M/yr;  extension B = $235.6M/yr [UNANCHORED: c clamped at search bound 1.80 — even maximal gross decay cannot offset f=0.25 protected decay; row is illustrative only]
+CONS f=0.75 (protected decay = three-quarter rate) c=0.6194  achieved change +2.000 (target +2.09)
+  scenario budget: mean $197.6M/yr;  extension B = $195.8M/yr
+
+====================================================================================
+SECTION B  VALIDATION (current rule)
+====================================================================================
+COUNT mode = the calibrated anchor (reproduces observed mean change by construction); DOLLAR mode = current rule capped at the scenario budget. r/MAD vs observed definitive series, 1994-2025.
+                                      scenario Gini r(cnt)     MAD mPCI r(cnt)     MAD Gini r(dol)     MAD mPCI r(dol)     MAD
+                CONTROL (equal life; L=0, f=1)       0.783  0.0294       0.476    5.49       0.780  0.0296       0.479    5.50
+CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5)       0.701  0.0877       0.551    3.43       0.704  0.0879       0.552    3.40
+LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5)       0.713  0.0808       0.547    3.46       0.700  0.0825       0.548    3.46
+  CONS f=0.25 (protected decay = quarter rate)       0.639  0.1622       0.492    8.11       0.639  0.1625       0.491    8.10
+CONS f=0.75 (protected decay = three-quarter rate)       0.723  0.0525       0.511    4.07       0.716  0.0532       0.513    4.02
+
+references: count machine (equal life) Gini r=0.777 MAD=0.0293, meanPCI r=0.473 MAD=5.46; cost script dollar-current: Gini r=0.780 MAD=0.0296, meanPCI r=0.479 MAD=5.50, dollar-vs-count self-consistency r=1.000.
+
+dollar-vs-count self-consistency of the current rule (per scenario, 1994-2025):
+                                      scenario   Gini r   GiniMAD   mPCI r   mPCIMAD trt/yr d/c
+                CONTROL (equal life; L=0, f=1)    1.000    0.0004    1.000      0.05   1103/1101
+CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5)    1.000    0.0007    1.000      0.08   1107/1101
+LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5)    1.000    0.0016    1.000      0.18   1097/1101
+  CONS f=0.25 (protected decay = quarter rate)    1.000    0.0012    1.000      0.10   1109/1101
+CONS f=0.75 (protected decay = three-quarter rate)    1.000    0.0007    1.000      0.09   1094/1101
+
+====================================================================================
+SECTION C  CONTROL REPRODUCTION CHECK (must equal counterfactual_cost_out.txt)
+====================================================================================
+      rule  Gini2025  meanPCI  refGini  refMean   max|d|
+   current    0.1555    75.35   0.1555    75.35   0.0003
+ empirical    0.1212    78.59   0.1212    78.59   0.0010
+     worst    0.3277    48.45   0.3277    48.45   0.0043
+      best    0.4595    52.64   0.4595    52.64   0.0037
+    random    0.1018    83.86   0.1018    83.86   0.0024
+
+====================================================================================
+SECTION D  2025 HEADLINE BY SCENARIO (PRIMARY: per-scenario budget B_y)
+====================================================================================
+-- CONTROL (equal life; L=0, f=1)  (c=0.4956, B mean $175.7M/yr)
+      rule  Gini2025  meanPCI   trt/yr  $/trt(k)  util%  selPct%   mix r/m/t/s %
+   current    0.1555    75.35   1103.0     159.1   99.9     52.4       13/16/19/52
+ empirical    0.1212    78.59    889.4     197.4   99.9     36.6       15/24/28/33
+     worst    0.3277    48.45    266.8     657.5   99.8      0.7         100/0/0/0
+      best    0.4595    52.64   5181.3      33.9   99.9     58.8          1/0/1/99
+    random    0.1018    83.86   1426.9     123.0   99.9     47.5        9/11/19/61
+
+-- CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5)  (c=0.8291, B mean $223.4M/yr)
+      rule  Gini2025  meanPCI   trt/yr  $/trt(k)  util%  selPct%   mix r/m/t/s %
+   current    0.1855    73.95   1107.0     201.6   99.9     53.0       22/12/14/53
+ empirical    0.1827    72.97    811.8     274.9   99.9     37.0       30/19/20/31
+     worst    0.3239    55.16    339.3     657.5   99.9      0.6         100/0/0/0
+      best    0.3752    61.71   6148.1      36.3   99.9     53.0          1/0/1/98
+    random    0.1068    84.73   1513.5     147.5   99.9     47.4       14/10/14/63
+
+-- LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5)  (c=0.7815, B mean $218.9M/yr)
+      rule  Gini2025  meanPCI   trt/yr  $/trt(k)  util%  selPct%   mix r/m/t/s %
+   current    0.1852    73.67   1097.0     199.3   99.9     52.9       21/12/15/52
+ empirical    0.1770    73.13    810.0     270.0   99.9     37.1       29/20/21/30
+     worst    0.2802    59.01    332.4     657.5   99.9      0.0         100/0/0/0
+      best    0.3834    60.65   6006.6      36.4   99.9     54.3          1/0/1/98
+    random    0.1352    80.52   1395.6     156.7   99.9     48.2       15/11/16/59
+
+-- CONS f=0.25 (protected decay = quarter rate)  (c=1.8000, B mean $283.3M/yr)
+      rule  Gini2025  meanPCI   trt/yr  $/trt(k)  util%  selPct%   mix r/m/t/s %
+   current    0.2194    70.81   1109.0     255.3   99.9     52.2        32/7/12/49
+ empirical    0.2501    66.39    776.0     364.8   99.9     36.3       48/10/16/26
+     worst    0.2924    58.09    430.5     657.5   99.9      0.7         100/0/0/0
+      best    0.2532    72.99   7165.7      39.5   99.9     49.0          1/0/1/98
+    random    0.2216    71.61   1258.0     225.0   99.9     47.8        27/7/13/52
+
+-- CONS f=0.75 (protected decay = three-quarter rate)  (c=0.6194, B mean $197.6M/yr)
+      rule  Gini2025  meanPCI   trt/yr  $/trt(k)  util%  selPct%   mix r/m/t/s %
+   current    0.1721    74.38   1093.8     180.5   99.9     53.2       17/14/16/53
+ empirical    0.1423    76.64    856.8     230.4   99.9     36.9       21/22/24/33
+     worst    0.3552    50.39    300.2     657.5   99.9      0.4         100/0/0/0
+      best    0.4327    56.05   5596.9      35.3  100.0     58.3          1/0/0/99
+    random    0.0954    85.44   1515.9     130.2   99.9     47.2       11/10/16/63
+
+mix r/m/t/s % = share of treatments by type (recon/mill/thin/seal), 1994-2025.
+====================================================================================
+SECTION E  LIFE-CYCLE COST-EFFECTIVENESS (cost per condition-year;
+PRIMARY: per-scenario budget)
+====================================================================================
+condition-year = segment-year at PCI-40 above reconstruction threshold.
+CY32/CY57 in millions of condition-years; $/CY in dollars per condition-year;
+CYext = 2026-2050 extension years only. mean2050/Gini2050 from the 57-yr run.
+-- CONTROL (equal life; L=0, f=1)
+      rule   $32(M)  CY32(M)   $/CY32  CY57(M)   $/CY57 CYext(M) mean2050 Gini2050      mix57 %
+   current     5616     14.5   387.42     28.0   359.10     13.5    86.69   0.0843   9/12/21/58
+ empirical     5617     14.8   379.03     30.9   325.38     16.0    97.34   0.0164    5/8/16/70
+     worst     5614      8.8   638.22     14.1   710.01      5.3    45.52   0.3808    100/0/0/0
+      best     5621     12.4   451.73     21.7   463.48      9.2    47.08   0.5271     0/0/0/99
+    random     5617     16.1   349.82     33.2   302.58     17.1    96.51   0.0229    3/4/10/83
+
+-- CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5)
+      rule   $32(M)  CY32(M)   $/CY32  CY57(M)   $/CY57 CYext(M) mean2050 Gini2050      mix57 %
+   current     7141     13.7   522.92     28.2   442.21     14.5    94.88   0.0363   12/8/13/67
+ empirical     7141     13.5   528.84     27.5   452.90     14.0    94.78   0.0354  17/12/20/51
+     worst     7138      9.1   787.81     16.3   763.24      7.3    52.46   0.3487    100/0/0/0
+      best     7145     14.1   506.50     25.1   497.77     11.0    55.01   0.4492     0/0/0/99
+    random     7142     15.7   455.14     33.6   371.08     17.9    97.98   0.0142     4/3/6/87
+
+-- LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5)
+      rule   $32(M)  CY32(M)   $/CY32  CY57(M)   $/CY57 CYext(M) mean2050 Gini2050      mix57 %
+   current     6997     13.7   510.22     27.8   438.16     14.1    91.58   0.0598  12/10/16/62
+ empirical     6998     13.6   514.06     27.7   440.80     14.1    94.54   0.0373  16/14/22/49
+     worst     6994      9.4   741.35     17.5   696.59      8.1    60.16   0.2373    100/0/0/0
+      best     7000     14.0   501.14     24.7   495.06     10.7    53.72   0.4619     0/0/0/99
+    random     6997     15.3   457.99     32.0   381.81     16.7    97.61   0.0172     6/5/9/80
+
+-- CONS f=0.25 (protected decay = quarter rate)
+      rule   $32(M)  CY32(M)   $/CY32  CY57(M)   $/CY57 CYext(M) mean2050 Gini2050      mix57 %
+   current     9059     12.4   728.90     23.2   642.72     10.8    61.61   0.3206   29/7/13/51
+ empirical     9058     11.8   768.63     21.3   701.15      9.5    55.46   0.3720  46/10/18/26
+     worst     9058      9.6   941.53     17.2   870.29      7.5    49.92   0.4077    100/0/0/0
+      best     9062     16.5   547.93     28.2   529.87     11.7    59.48   0.4052     1/0/0/99
+    random     9058     13.5   671.98     24.5   610.37     11.0    61.99   0.3236   25/7/14/53
+
+-- CONS f=0.75 (protected decay = three-quarter rate)
+      rule   $32(M)  CY32(M)   $/CY32  CY57(M)   $/CY57 CYext(M) mean2050 Gini2050      mix57 %
+   current     6317     14.1   447.80     28.0   400.57     13.9    90.08   0.0660  11/10/17/62
+ empirical     6317     14.3   440.84     30.1   372.95     15.7    97.88   0.0136    8/9/14/70
+     worst     6316      8.9   712.38     15.1   739.42      6.3    49.40   0.3564    100/0/0/0
+      best     6321     13.1   483.77     23.2   483.49     10.1    50.96   0.4893     0/0/0/99
+    random     6318     16.1   393.56     33.8   331.21     17.8    97.33   0.0181     3/3/7/87
+
+====================================================================================
+SECTION F  ORTHODOXY VERDICT PER SCENARIO (PRIMARY budgets; best vs worst)
+====================================================================================
+orthodoxy: "best-first wins per dollar because cheap seals on good roads beat
+expensive reconstruction of bad roads." Tests: (i) life-cycle $/condition-year
+(57-yr), (ii) 2025 mean PCI, (iii) 2025 Gini (equity).
+
+                                      scenario   $CY57 b/w  orth(LCC)?  mPCI b-w orth(2025)?  Gini w/b
+                CONTROL (equal life; L=0, f=1) 463.48/710.01         YES     +4.19         YES 0.3277/0.4595  
+CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5) 497.77/763.24         YES     +6.55         YES 0.3239/0.3752  
+LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5) 495.06/696.59         YES     +1.64         YES 0.2802/0.3834  
+  CONS f=0.25 (protected decay = quarter rate) 529.87/870.29         YES    +14.90         YES 0.2924/0.2532  
+CONS f=0.75 (protected decay = three-quarter rate) 483.49/739.42         YES     +5.66         YES 0.3552/0.4327  
+
+====================================================================================
+SECTION G  LENIENT 57-YR TRAJECTORIES (mean PCI every 5 yrs; primary budget)
+====================================================================================
+ year      current    empirical        worst         best       random
+ 1995        71.23        71.36        68.85        72.60        72.25
+ 2000        68.41        68.96        59.77        64.45        70.97
+ 2005        66.22        67.07        52.65        58.61        70.21
+ 2010        61.44        62.01        45.46        56.35        66.16
+ 2015        69.67        69.71        52.40        62.07        76.21
+ 2020        74.43        74.30        57.86        63.57        81.17
+ 2025        73.67        73.13        59.01        60.65        80.52
+ 2030        76.62        75.77        61.85        60.12        84.56
+ 2035        79.66        78.85        62.28        57.90        88.57
+ 2040        82.56        82.12        62.01        55.65        92.72
+ 2045        86.39        87.13        61.81        54.16        96.35
+ 2050        91.58        94.54        60.16        53.72        97.61
+
+====================================================================================
+SECTION H  ROBUSTNESS — FIXED CONTROL BUDGET APPLIED TO DURABILITY SCENARIOS
+====================================================================================
+B_y from the equal-life world ($175.7M/yr mean) held unchanged in the
+durability worlds ("observed-policy dollars under changed physics"). Under
+this definition the current rule's shifted cost mix buys fewer treatments
+than the calibrated count program (truncation diagnostic below), so its
+absolute level falls below the anchor — cross-rule comparisons remain the
+valid reading.
+
+2025 headline (fixed budget):
+                                      scenario                 Gini w/b/c                  meanPCI w/b/c
+CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5)   0.4729/0.4841  /0.3877       43.24/51.15    /53.22    
+LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5)   0.4195/0.4884  /0.3596       47.61/50.67    /55.77    
+  CONS f=0.25 (protected decay = quarter rate)   0.5509/0.4943  /0.5269       37.87/50.12    /41.43    
+CONS f=0.75 (protected decay = three-quarter rate)   0.4093/0.4815  /0.2687       45.27/51.35    /63.19    
+
+life-cycle $/condition-year (57-yr, fixed budget) and verdict:
+                                      scenario                $CY57 b/w/c  orth(LCC)? orth(2025)?
+CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5) 471.66/742.57  /535.24         YES         YES
+LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5) 473.10/680.90  /504.90         YES         YES
+  CONS f=0.25 (protected decay = quarter rate) 486.88/862.23  /718.95         YES         YES
+CONS f=0.75 (protected decay = three-quarter rate) 467.35/723.30  /458.78         YES         YES
+
+truncation diagnostic (fixed budget; current rule):
+                                      scenario trt/yr(dollar) count prog.  mean2025
+CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5)         693.0      1100.9     53.22
+LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5)         718.0      1100.9     55.77
+  CONS f=0.25 (protected decay = quarter rate)         490.5      1100.9     41.43
+CONS f=0.75 (protected decay = three-quarter rate)         846.1      1100.9     63.19
+
+verdict summary (orth(LCC)? = is best-first cheaper per condition-year than worst-first, 57-yr):
+                                      scenario PRIMARY budget  FIXED budget  ratio prim/fixed
+                CONTROL (equal life; L=0, f=1)            YES           YES    0.653/0.653   
+CONS (seal 6 / thin 10 / mill 10 / recon 20; f=0.5)            YES           YES    0.652/0.635   
+LENIENT (seal 3 / thin 5 / mill 15 / recon 30; f=0.5)            YES           YES    0.711/0.695   
+  CONS f=0.25 (protected decay = quarter rate)            YES           YES    0.609/0.565   
+CONS f=0.75 (protected decay = three-quarter rate)            YES           YES    0.654/0.646   
+
+NOTE: in every ANCHORED scenario (all except the unanchored f=0.25 row,
+where the c-clamping artifact reverses it), best-first keeps the HIGHEST
+2025 Gini (equity verdict unchanged from counterfactual_cost.py);
+worst-first Gini remains above the current rule in all durability
+scenarios (durable re-treatments hold the repaired ~2% at PCI~100 while
+the untreated mass decays -> bimodal).

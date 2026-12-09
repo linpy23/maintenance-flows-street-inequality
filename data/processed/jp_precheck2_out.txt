@@ -1,0 +1,44 @@
+====================================================================================================
+JP PRECHECK ADD-ON: Gini dynamics / deciles / repair-flow / validation
+====================================================================================================
+
+[1] GINI of poor_share across 47 prefectures (local bridges), by snapshot:
+  r01: n=47 Gini=0.2273 mean=9.26% sd=3.98pp
+  r02: n=47 Gini=0.2410 mean=8.64% sd=3.88pp
+  r03: n=47 Gini=0.2403 mean=8.41% sd=3.67pp
+  r04: n=47 Gini=0.2490 mean=8.07% sd=3.60pp
+  r05: n=47 Gini=0.2527 mean=7.72% sd=3.48pp
+  r06: n=47 Gini=0.2507 mean=7.27% sd=3.25pp
+  r07: n=47 Gini=0.2501 mean=6.90% sd=3.07pp
+  Gini trend: slope=+0.00358/snapshot p=0.0129 r2=0.741
+
+[2] poor_share by income decile (local bridges):
+  r01: D1(poorest)=12.38% ... D5=13.79% ... D10(richest)=6.94% (n per dec ~5)
+      spearman(poor_share, income level)=-0.317 p=0.030 n=47
+  r05: D1(poorest)=9.06% ... D5=12.64% ... D10(richest)=5.30% (n per dec ~5)
+      spearman(poor_share, income level)=-0.315 p=0.031 n=47
+  r07: D1(poorest)=7.82% ... D5=10.90% ... D10(richest)=4.96% (n per dec ~5)
+      spearman(poor_share, income level)=-0.295 p=0.044 n=47
+
+[3] beta-convergence, local bridges, r01->r07:
+  n=47 slope=-0.3540 p=0.0000 r2=0.414; mean delta=-2.35pp
+  delta x income: spearman=+0.138 p=0.356 n=47
+
+[4] inspection rate (cumulative 実施数/対象) x income, local bridges:
+  r01: n=47 rho=+0.134 p=0.370 mean=16.5%
+  r05: n=47 rho=-0.242 p=0.102 mean=99.3%
+  r07: n=47 rho=-0.192 p=0.195 mean=38.6%
+
+[5] repair commencement rate (2巡目, local bridges) x income / x initial poor level:
+  r05 1巡目: n=47 BA mean=85.6%  rho(income)=+0.095 p=0.526
+  r05 2巡目: n=47 BA mean=50.3%  rho(income)=-0.144 p=0.334
+  r06 2巡目: n=47 BA mean=60.5%  rho(income)=-0.095 p=0.525
+  r07 2巡目: n=47 BA mean=70.9%  rho(income)=-0.085 p=0.570
+  r05 1巡目_BA vs poor_share(r05): rho=-0.570 p=0.000 n=47  (need-based allocation test)
+  r05 2巡目_BA vs poor_share(r05): rho=-0.310 p=0.034 n=47  (need-based allocation test)
+  r05 1巡目_BA vs d(poor_share) r05->r07: rho=+0.292 p=0.047 n=47
+  r05 2巡目_BA vs d(poor_share) r05->r07: rho=+0.069 p=0.645 n=47
+
+[6] validation of ken national block vs main report (r05 bridges, 地方):
+  main report: 1巡目 B/A=83% C/A=66% (A=60,482); 2巡目 B/A=47% C/A=21% (A=49,315)
+  (national values embedded in each ken PDF; spot-checked on 東京都 r05: 1巡目 A=60,482 B=50,129(83%) C=39,688(66%); 2巡目 A=49,315 B=23,342(47%) C=10,367(21%) -> MATCH)

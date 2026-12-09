@@ -1,0 +1,23 @@
+======================================================================
+BEIJING 2020 ACCEPTANCE COHORT x 2021-2025 DEMOTIONS
+======================================================================
+2020 acceptance lanes: 1328 (rows 1331)
+2021-2024 demotion events: 333; unique lanes: 309
+2025 demotion events: 147; unique lanes: 147
+union universe (ever listed): 1656
+treated (2020 accepted): 1328; control (listed, never accepted): 328
+
+--- demotion rates ---
+2021-2024 demotion: treated 6.3% (84/1328)  vs control 68.6% (225/328)
+2025 demotion:     treated 2.0% (26/1328)  vs control 36.9% (121/328)
+any 2021-2025:     treated 8.1%  vs control 100.0%
+
+--- exact tests (one-sided: treated demotes less) ---
+  2021-2024: treated 84/1328, control 225/328; OR=0.03, p=0.0000
+  2025: treated 26/1328, control 121/328; OR=0.03, p=0.0000
+  any: treated 108/1328, control 328/328; OR=0.00, p=0.0000
+
+--- demotion counts per listed lane ---
+  treated: mean 1.08 (n=108); control: mean 1.11 (n=328)
+
+--- 2025 demotion scores: treated n=26 mean=87.1  vs control n=121 mean=86.9

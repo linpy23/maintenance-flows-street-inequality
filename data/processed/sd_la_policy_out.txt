@@ -1,0 +1,132 @@
+LA inventory geojson: data/raw/la/la_streets_inventory.geojson
+segments loaded: 69261 | crs: EPSG:4326
+PCI_STATUS counts:
+PCI_STATUS
+Good    43320
+Fair    13117
+Poor    12812
+NaN        12
+PPP rows: 2179
+ACS LA County BG rows: 6591
+==============================================================================
+B1. LA ALLOCATION FUNCTION: FY25-26 program uptake by condition
+==============================================================================
+PPP by status: completed=2129, not-completed=50
+PPP WORKTYPE: {'SLURRY': np.int64(1938), 'RESURFACING': np.int64(234)}
+PPP FUNDING: {'PPP': np.int64(1938), 'PAVEMENT PRESERVATION': np.int64(234)}
+PPP rows joined to inventory on SECT_ID: 2179/2179 (100.0%); unmatched 0
+unmatched SECT_IDs (sample): []
+
+Population condition shares (all 69,261 segments):
+PCI_STATUS
+Good    62.56
+Fair    18.94
+Poor    18.50
+
+--- ALL 2,179 PPP rows ---
+         n  share_pct  uptake_rate_pct
+Good  1901      87.24             4.39
+Fair   183       8.40             1.40
+Poor    95       4.36             0.74
+chi2 (Good/Fair/Poor vs population, df=2): chi2=575.7, p=9.93e-126
+
+--- COMPLETED only (post-treatment PCI_STATUS caveat) ---
+         n  share_pct  uptake_rate_pct
+Good  1896      89.06             4.38
+Fair   167       7.84             1.27
+Poor    66       3.10             0.52
+chi2 (Good/Fair/Poor vs population, df=2): chi2=650.4, p=5.97e-142
+
+--- NOT-COMPLETED (scheduled; pre-treatment) ---
+       n  share_pct  uptake_rate_pct
+Poor  29       58.0             0.23
+Fair  16       32.0             0.12
+Good   5       10.0             0.01
+chi2 (Good/Fair/Poor vs population, df=2): chi2=68.7, p=1.18e-15
+
+AGE (years since construction) PPP vs population:
+  all segments              n= 69249 median=  18.0 mean=  22.9
+  PPP (matched)             n=  2179 median=  16.0 mean=  19.0
+  PPP not-completed         n=    50 median=  24.0 mean=  31.0
+==============================================================================
+SPATIAL JOIN: segments -> TIGER 2022 BG (LA County 037) -> ACS income
+==============================================================================
+TIGER BGs in 06037: 6591
+segments with NULL geometry (dropped from spatial join): 0
+segments assigned to a BG: 69261/69261 (100.00%)
+segments with income sentinel -666666666: 4181; topcode 250001 kept (n=1484)
+segments for income analysis (income + PCI_STATUS): 65069
+==============================================================================
+B2a. LA CONDITION X INCOME DECILE (1 = poorest, segment-count deciles)
+==============================================================================
+        n_segments  income_min  income_mean  income_max  pct_poor  pct_good  pct_fair  age_median  ppp_rate
+decile                                                                                                     
+1             6519        9704   36050.5777       46750    0.2066    0.6099    0.1835        17.0    0.0242
+2             6497       46786   53016.0311       58869    0.1905    0.6181    0.1913        17.0    0.0277
+3             6519       58894   64962.5257       71399    0.1729    0.6254    0.2017        17.0    0.0295
+4             6520       71402   76200.4998       81500    0.1946    0.6213    0.1840        18.0    0.0313
+5             6515       81537   87538.8958       93654    0.1866    0.6180    0.1954        18.0    0.0319
+6             6474       93716   99401.2539      104818    0.1622    0.6492    0.1886        17.0    0.0323
+7             6515      105060  111752.2864      118184    0.1736    0.6591    0.1673        18.0    0.0408
+8             6534      118241  127974.3026      138750    0.1858    0.6276    0.1866        18.0    0.0435
+9             6481      138846  155560.4427      173250    0.1645    0.6323    0.2032        19.0    0.0364
+10            6495      173375  212365.2487      250001    0.1928    0.6080    0.1992        18.0    0.0202
+Spearman decile# x pct_poor: rho=-0.3818, p=0.276
+Spearman decile# x pct_good: rho=+0.2727, p=0.446
+Spearman decile# x PPP rate: rho=+0.4182, p=0.229
+Spearman segment-level income x poor(0/1): rho=-0.0148, p=0.000153, n=65069
+Spearman segment-level income x in_ppp(0/1): rho=+0.0126, p=0.00131, n=65069
+
+BG-level: BGs with >=1 seg 2584; >=10 seg 2148
+  all BGs        n= 2584 income x pct_poor: rho=-0.0283 p=0.15 | income x pct_good: rho=+0.0374 p=0.0575 | income x ppp_rate: rho=+0.1177 p=1.98e-09
+  BGs >=10 segs  n= 2148 income x pct_poor: rho=-0.0538 p=0.0127 | income x pct_good: rho=+0.0549 p=0.0109 | income x ppp_rate: rho=+0.0942 p=1.23e-05
+==============================================================================
+B1x. LA PPP UPTAKE RATE BY PCI_STATUS X INCOME DECILE (analogue of SD funded rate x decile x PCI23 tercile)
+==============================================================================
+PCI_STATUS  Fair  Good  Poor   all
+decile                            
+1           1.51  3.52  0.00  2.42
+2           1.13  3.86  0.89  2.77
+3           1.37  4.17  0.35  2.95
+4           0.92  4.67  0.32  3.13
+5           0.86  4.64  0.82  3.19
+6           1.23  4.45  0.67  3.23
+7           1.65  5.64  0.53  4.08
+8           1.89  6.17  0.66  4.35
+9           2.05  4.66  1.69  3.64
+10          1.62  2.38  1.28  2.02
+overall PPP uptake rate (income-analysis set): 3.18%
+==============================================================================
+SD-SIDE PARALLEL (computed here from data/raw/sandiego/street_paving_plan_datasd.csv)
+==============================================================================
+SD plan rows: 32746; with 2023 PCI: 31460; funded (among PCI rows): 1960
+          n  funded_n  funded_rate_pct  pci_mean
+terc                                            
+poor  10487       349             3.33     35.35
+mid   10494       759             7.23     72.61
+good  10479       852             8.13     90.74
+SD overall funded rate (PCI rows): 6.23%
+SD funded PCI mean 73.1 vs unfunded 65.8
+SD funded rate by 2023-PCI decile:
+     funded_rate_pct
+dec                 
+1               3.30
+2               3.82
+3               2.80
+4               3.50
+5               6.45
+6               8.30
+7              10.25
+8              13.81
+9               7.64
+10              2.42
+==============================================================================
+REFERENCE: SAN DIEGO (from analysis/09 + sandiego_income_v2_out.txt)
+==============================================================================
+SD funded rate x 2023-PCI decile (FY2024-28 plan): d1=3.7% d5=6.5% d8=13.8%(peak) d10=2.4%; overall 6.4%; funded PCI mean 72.1 vs unfunded 65.8
+SD funded rate x income decile: 4.4-7.9%, peak d5 7.86%; decile Spearman rho=-0.103 p=0.78 (flat)
+SD pci23_mean x income decile: 60.32 (d1) -> 75.07 (d10); dPCI16->23: -9.07 (d1) vs -5.04 (d10); decile x dPCI Spearman rho=+0.709 p=0.022
+SD BG-level (n=917): income x mean dPCI rho=+0.161 p=1.0e-06
+==============================================================================
+DONE
+==============================================================================

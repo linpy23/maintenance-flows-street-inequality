@@ -1,0 +1,143 @@
+
+============================================================================
+STEP 0  LOAD
+============================================================================
+ratings rows: 519413  | rating==0: 73089
+rating==0 reasons: {'Duplicate': 29938, 'Construction': 11744, 'Multi-pass': 9906, 'Road Identification': 9110, 'Other': 3270, 'Private': 1987}
+valid (rating>0) rows: 446324  | unique segments (oftcode): 84451  | all-row unique: 103721
+valid rating year dist: {2018: 47460, 2019: 58619, 2020: 28904, 2021: 54050, 2022: 66431, 2023: 60362, 2024: 52573, 2025: 45764, 2026: 32161}
+resurfacing rows: 330090  | PAVING: 171199
+PAVING year dist: {2019: 3161, 2020: 27640, 2021: 31649, 2022: 23926, 2023: 22363, 2024: 23168, 2025: 21696, 2026: 17596}
+PAVING wkt non-empty: 170911 / 171199
+cscl rows: 122311  | rw_type dist: {1: 99359, 6: 5989, 2: 4127, 10: 3836, 9: 3570, 3: 3367, 8: 809, 14: 425}
+
+============================================================================
+STEP 1  RATING SEGMENT TABLE (dedup by oftcode, EPSG:2263)
+============================================================================
+rating segments: 103721  | geom null: 0
+segment length ft: median 304  p10 145  p90 783
+cscl (borough,street) pairs: 12031  | with >1 rw_type: 939 (mode taken)
+segments with rw_type via street name: 84.2%
+rw dist (segments): {1: 85890, 0: 16408, 2: 1115, 9: 142, 6: 131, 3: 26, 5: 4, 7: 3}
+
+============================================================================
+STEP 2  PAVING EVENTS (PAVING rows -> (oftcode, year) events)
+============================================================================
+paving rows with WKT: 170911  | parse failures: 0
+paving events (oftcode x year dedup): 50754  | with geometry: 50612
+
+============================================================================
+STEP 3  MATCHING (spatial 30 m primary / oftcode ID secondary)
+============================================================================
+ID caliber: 32207 / 50754 events (63.5%) have oftcode in rating segments
+matched events: 50656 / 50754 (99.8%)
+match route: {'spatial_id_pref': 32128, 'spatial_nearest': 18449, 'id_only': 79}
+match distance (ft): median 0.0  p90 0.0  max 92.6  (30 m = 98.4 ft)
+among spatial matches with an ID candidate (n=32128): chosen segment == ID segment for 100.0%
+events with ID match but NO spatial match within 30 m: 79
+
+============================================================================
+STEP 4  PRE-RATING (last valid rating before event) + percentile
+============================================================================
+matched events with pre-rating: 44585 / 50656 (88.0%)
+pre-rating -> event gap (days): median 296  IQR [156, 444]  share <= 365 d: 63.8%
+pre-rating value: mean 6.65  median 6.58  (citywide valid-rating mean 7.95)
+pre-rating percentile (inspection-year dist): mean 30.42  median 24.97  IQR [11.3, 43.7]
+pre-rating percentile by event year:
+  2019: n=  619  mean  30.9  median  25.9
+  2020: n= 5613  mean  32.0  median  26.7
+  2021: n= 6521  mean  31.8  median  25.9
+  2022: n= 6413  mean  31.6  median  26.0
+  2023: n= 6496  mean  29.4  median  23.8
+  2024: n= 7159  mean  30.3  median  25.0
+  2025: n= 6568  mean  28.4  median  22.7
+  2026: n= 5196  mean  29.5  median  24.2
+pre-rating percentile by gap bucket (days):
+  0-90: n= 5971  pre_pct mean 30.5  median 24.9  pre_rating mean 6.64
+  90-250: n=12493  pre_pct mean 29.2  median 24.0  pre_rating mean 6.59
+  250-430: n=14327  pre_pct mean 29.8  median 24.6  pre_rating mean 6.64
+  430+: n=11794  pre_pct mean 32.4  median 26.7  pre_rating mean 6.74
+pre-rating percentile by rw_type (matched events):
+  rw=0: n= 7078  pre_pct mean 33.7  median 29.3
+  rw=1: n=37318  pre_pct mean 29.8  median 24.2
+  rw=2: n=  184  pre_pct mean 29.8  median 17.1
+  rw=3: n=    3  pre_pct mean 4.3  median 1.8
+  rw=7: n=    2  pre_pct mean 3.3  median 3.3
+treated pre-rating value distribution:
+  share with pre-rating <= 4.0: 7.1%  (citywide valid: 2.9%)
+  share with pre-rating <= 5.0: 17.8%  (citywide valid: 7.6%)
+  share with pre-rating <= 6.0: 37.1%  (citywide valid: 17.4%)
+  share with pre-rating <= 7.0: 60.9%  (citywide valid: 32.2%)
+  share with pre-rating <= 8.0: 76.8%  (citywide valid: 45.9%)
+unique matched segments (any year): 38311
+events per year (matched, all years): {2019: 879, 2020: 7312, 2021: 8156, 2022: 7060, 2023: 7024, 2024: 7690, 2025: 6996, 2026: 5539}
+event table saved: nyc_treatment_preevent.csv (n=50656)
+
+============================================================================
+STEP 5  POOL 2020-2025 + DECILE PROPENSITY + LOGIT
+============================================================================
+pool rows (segment-year, 2020-2025): 300831  | treated: 32301
+treated with pre-rating: 32009 / 32301 (99.1%)
+repair rate by pre-rating percentile decile (pooled 2020-2025, decile 1 = worst):
+  decile  1: n= 32614  rate=21.85%
+  decile  2: n= 31262  rate=19.04%
+  decile  3: n= 31186  rate=16.06%
+  decile  4: n= 31430  rate=13.63%
+  decile  5: n= 30374  rate=10.84%
+  decile  6: n= 21061  rate= 8.44%
+  decile  7: n= 36529  rate= 4.77%
+  decile  8: n= 23222  rate= 5.62%
+  decile  9: n= 30020  rate= 2.71%
+  decile 10: n= 33133  rate= 3.02%
+by-year repair rate by decile (%):
+year   2020   2021   2022   2023   2024   2025
+pdec                                          
+0     28.19  21.80  17.39  20.09  20.87  26.93
+1     27.94  19.01  15.46  17.49  19.02  20.26
+2     22.11  14.43  13.89  14.71  17.25  17.21
+3     21.23  12.03  12.29  11.64  15.92  12.44
+4     17.27   9.57   9.31   8.56  13.17  10.88
+5     12.51   6.60   6.53   6.15  10.17   8.27
+6      7.92   4.11   4.48   3.94   5.63   4.84
+7      8.56   4.82   3.76   5.33   6.21   5.38
+8      5.63   2.81   1.99   2.65   2.55   3.04
+9      8.81   3.56   1.92   1.63   2.24   2.24
+worst-decile / best-decile rate ratio: 7.25
+U-shape check: d1 21.85% vs middle d2-d8 10.14% vs d10 3.02%
+Spearman(decile index, rate): -0.980
+pooled condition (rating 1-10) decile boundaries:
+  p10=5.21  p20=6.16  p30=6.85  p40=7.62  p50=8.31  p60=9.10  p70=9.26  p80=9.93  p90=10.00
+2025 snapshot repair rate by decile: {0: 26.93, 1: 20.26, 2: 17.21, 3: 12.44, 4: 10.88, 5: 8.27, 6: 4.84, 7: 5.38, 8: 3.04, 9: 2.24}
+2025 overall repair rate: 11.53%
+logit(pct only): n=300831 treated=32301  coef(pct, per pp)=-0.02527  se=0.00023  p=0  OR per 10 pp=0.777  pseudo-R2=0.0692
+    mean treated rate: 10.737%
+logit(pct + rw_type): n=300831 treated=32301  coef(pct, per pp)=-0.02536  se=0.00023  p=0  OR per 10 pp=0.776  pseudo-R2=0.0696
+    rw_0: OR=1.155  p=1.21e-18
+    rw_2: OR=0.920  p=0.405
+    rw_3: OR=2.370  p=0.22
+    rw_6: OR=0.000  p=0.986
+    rw_7: OR=1.704  p=0.52
+    rw_9: OR=0.000  p=0.987
+    mean treated rate: 10.737%
+
+============================================================================
+STEP 6  CAPITAL-RECONSTRUCTION CALIBER (actual projects, REC)
+============================================================================
+capital reconstruction rows: 7888
+projecttyp: {'REC': 2908, 'SEW': 2434, 'WAT': 1563, 'PED': 561, 'CRS': 162, 'BUS': 79, 'SDW': 63, 'FCI': 26}
+REC rows with 4-digit construction year: 2889  | 2018+: 428  | 2020+: 113
+REC events (2018+) matched to a rated segment with pre-rating: 286 / 428 (66.8%)
+REC pre-rating percentile: mean 38.35  median 34.26  n=286
+REC pre-rating value: mean 7.08 vs citywide 7.95
+
+============================================================================
+STEP 7  HONEST-CALIBER LEDGER
+============================================================================
+1. Schedule vs actual: nyc_resurfacing.csv is the DOT Street Resurfacing SCHEDULE (dataset note: subject to change). Rows are planned work, not confirmed execution; multi-row duplication per segment-year (crew shifts) deduped to one event per (oftcode, year). No local dataset audits actual paving execution.
+2. 'Actual projects' caliber: nyc_capital_reconstruction_intersection.csv is the capital-reconstruction program (REC/SEW/WAT/PED), NOT the resurfacing program: 0% oftcode overlap with ratings, geometry is MULTIPOINT at corridor intersections, construction years are mostly pre-2018 (before ratings coverage). Usable subset is REC 2018+ only — a different treatment (full reconstruction) and a thin, coarse sample. Treated as feasibility evidence, not as an execution audit.
+3. Spatial tolerance: 30 m buffer (98.4 ft); rating segments are block-length; nearest-candidate rule with ID preference where available. Opposite-direction duplicate segments of the same stretch are distinct oftcodes; the nearest is taken.
+4. Scale incomparability: NYC systemrating is 1-10 (two decimals), NOT 0-100 PCI. Levels are not comparable across cities; only the percentile SHAPE of allocation is comparable (same discipline as the LA/SD panel in Fig. 5).
+5. Ratings exclusions: rating=0 rows (73,089) dropped — reasons are Duplicate / Construction / Multi-pass / Road Identification / Other / Private / Intersection / Not-a-Multi-pass.
+6. rw_type join: borough + normalized street name (suffix expanded) -> CSCL mode rw_type; 939 of 12,031 (borough,street) pairs have >1 rw_type (mode taken); unmapped ~16% coded Unknown (rw=0). CSCL fcc column is deprecated/empty; rw_type used as the class control.
+7. Pool window 2020-2025: 2019 paving is partial (Nov-Dec) and 2026 rows are future schedule — both excluded from the annual pool but 2019-2026 events remain in the event table.
+8. Pre-rating percentile is computed within the inspection-year citywide distribution (mirrors SF Step 3).

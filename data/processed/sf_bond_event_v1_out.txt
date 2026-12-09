@@ -1,0 +1,19 @@
+[SF] Gini series (n>=1000/yr, 1994-2025): 25 years
+[SF] best structural break = 2012 (k1=+1.87e-3/yr, k2=-4.17e-3/yr, SSE=0.003046)
+[SF] bond/street-fund spending by FY ($M):
+  FY2018: $21.4M
+  FY2019: $8.5M
+  FY2020: $4.4M
+  FY2021: $2.3M
+  FY2022: $2.7M
+  FY2023: $0.1M
+  FY2024: $0.4M
+  FY2025: $0.7M
+  FY2026: $-0.1M
+[SF] correlation of Gini(t) with bond spending(t-k):
+  lag=0: r=nan
+  lag=1: r=nan
+  lag=2: r=nan
+[SF DID] treated (bond 2014-18) n=5202: pre=60.2 -> post=81.5 (Δ=+21.4)
+[SF DID] control (never treated) n=709: pre=60.1 -> post=62.4 (Δ=+2.3)
+[SF DID] DID estimate = +19.1 PCI points

@@ -1,0 +1,9 @@
+pandas
+numpy
+scipy
+statsmodels
+matplotlib
+geopandas
+pypinyin
+requests
+openpyxl

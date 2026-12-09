@@ -1,0 +1,13 @@
+======================================================================
+SF GINI SLOPE BOOTSTRAP (fixed breakpoint 2012, 2000 draws)
+======================================================================
+years in series: 25 (1994-2025); pool sizes 5562-16846
+observed series slopes: seg1 +1.87e-3, seg2 -4.17e-3, whole -1.19e-3
+(paper values: +1.87e-3 / -4.17e-3)
+  500/2000 done
+  1000/2000 done
+  1500/2000 done
+  2000/2000 done
+seg1 1994-2012 (+1.87e-3): point +1.87e-3, 95% CI [+1.76, +1.98]e-3, two-sided bootstrap p=0.000, sign share 100%/0%
+seg2 2013-2025 (-4.17e-3): point -4.17e-3, 95% CI [-4.34, -3.99]e-3, two-sided bootstrap p=0.000, sign share 0%/100%
+whole 1994-2025: point -1.19e-3, 95% CI [-1.24, -1.14]e-3, two-sided bootstrap p=0.000, sign share 0%/100%

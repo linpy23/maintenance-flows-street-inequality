@@ -1,0 +1,196 @@
+========================================================================
+CROSS-CITY EXTERNAL VALIDATION OF THE SF COUNTERFACTUAL MACHINE
+========================================================================
+SF parameters (counterfactual_out.txt): calibrated deterioration shape 0.50 1.92 2.54 2.41 2.37 2.49 2.52 2.37 1.84 2.89 pts/yr on 0-100 (c=0.4987 x data shape);
+  allocation logit beta_pct = -0.01704/pp (OR 0.843 per 10 pp); SF treatment share = 8.45%/yr.
+Comparison target: SIGN of the Gini slope (qualitative direction test).
+
+========================================================================
+SECTION A  NYC OBSERVED SERIES (replication of the definitive RQ3 series)
+========================================================================
+annual Gini of segment ratings (rating>0, inspection-year rows):
+  2018: n= 47460  mean=7.946  Gini=0.1272
+  2019: n= 58619  mean=7.832  Gini=0.1350
+  2020: n= 28904  mean=7.928  Gini=0.1311
+  2021: n= 54050  mean=8.103  Gini=0.1240
+  2022: n= 66431  mean=8.179  Gini=0.1224
+  2023: n= 60362  mean=8.083  Gini=0.1233
+  2024: n= 52573  mean=7.846  Gini=0.1372
+  2025: n= 45764  mean=7.825  Gini=0.1351
+  2026: n= 32161  mean=7.590  Gini=0.1404
+observed NYC Gini slope 2018-2025 = +0.00049/yr  (paper definitive: +0.49e-3/yr)
+observed NYC Gini slope 2018-2026 = +0.00107/yr
+observed NYC mean rating 2018->2026: 7.946 -> 7.590
+
+NYC machine initial stock (2018, dedup by oftcode, max rating): n=43005
+  initial Gini (score grid) = 0.1261  (rating-scale Gini, scale-invariant)
+  initial mean score = 79.72 (= mean rating 7.972)
+NYC treatment share estimate: mean unique paving+milling oftcodes/yr 8616 / unique rated segments 84451 = 0.102 (vs SF machine share 0.085)
+
+========================================================================
+SECTION B  NYC MACHINE RUNS (SF parameters; T=8, 2018->2026)
+========================================================================
+Spec A (strict, as-is SF levels): c=0.4987 shape, share=8.45%, post=100
+Spec B (shape-transfer, primary): level c' re-anchored to NYC observed mean change -3.56 pts; logit intercept fitted to share; SF gradient kept
+Simulated Gini slopes (mean +/- sd over 30 seeds), window 2018-2025 [and 2018-2026]:
+                              spec       rule   share       slope25(mean+/-sd)       slope26(mean+/-sd)
+           Spec A as-is (c=0.4987)    current   0.085     -1.378+/-0.277 e-3     -1.349+/-0.300 e-3   [Gini26=0.1153 mean26=80.03]
+           Spec A as-is (c=0.4987)  empirical   0.085     -1.788+/-0.321 e-3     -1.721+/-0.338 e-3   [Gini26=0.1123 mean26=80.27]
+           Spec A as-is (c=0.4987)     random   0.085      2.296+/-0.275 e-3      2.312+/-0.302 e-3   [Gini26=0.1441 mean26=76.62]
+           Spec A as-is (c=0.4987)      worst   0.085    -11.061+/-0.000 e-3     -9.636+/-0.000 e-3   [Gini26=0.0460 mean26=87.09]
+           Spec A as-is (c=0.4987)       best   0.085      7.432+/-0.000 e-3      7.780+/-0.000 e-3   [Gini26=0.1881 mean26=62.61]
+Spec B re-anchor: share=0.085 -> c'=1.3293
+                Spec B re-anchored    current   0.085      1.408+/-0.332 e-3      1.497+/-0.363 e-3
+                Spec B re-anchored  empirical   0.085      0.960+/-0.310 e-3      1.085+/-0.327 e-3
+                Spec B re-anchored     random   0.085      5.463+/-0.291 e-3      5.568+/-0.321 e-3
+                Spec B re-anchored      worst   0.085     -9.097+/-0.000 e-3     -7.672+/-0.000 e-3
+                Spec B re-anchored       best   0.085     10.874+/-0.000 e-3     11.375+/-0.000 e-3
+Spec B re-anchor: share=0.102 -> c'=1.5571
+                Spec B re-anchored    current   0.102      1.592+/-0.434 e-3      1.674+/-0.451 e-3
+                Spec B re-anchored  empirical   0.102      0.563+/-0.357 e-3      0.685+/-0.383 e-3
+                Spec B re-anchored     random   0.102      6.305+/-0.352 e-3      6.355+/-0.370 e-3
+                Spec B re-anchored      worst   0.102     -8.718+/-0.000 e-3     -6.886+/-0.000 e-3
+                Spec B re-anchored       best   0.102     13.988+/-0.000 e-3     14.682+/-0.000 e-3
+
+NYC Spec B current-rule detail (share=8.45%, re-anchored):
+  2018: sim Gini=0.1261  mean=79.72  obsGini=0.1272  obsMean=7.95
+  2019: sim Gini=0.1262  mean=78.92  obsGini=0.1350  obsMean=7.83
+  2020: sim Gini=0.1269  mean=78.27  obsGini=0.1311  obsMean=7.93
+  2021: sim Gini=0.1281  mean=77.64  obsGini=0.1240  obsMean=8.10
+  2022: sim Gini=0.1297  mean=77.30  obsGini=0.1224  obsMean=8.18
+  2023: sim Gini=0.1317  mean=76.94  obsGini=0.1233  obsMean=8.08
+  2024: sim Gini=0.1336  mean=76.63  obsGini=0.1372  obsMean=7.85
+  2025: sim Gini=0.1354  mean=76.38  obsGini=0.1351  obsMean=7.82
+  2026: sim Gini=0.1374  mean=76.10  obsGini=0.1404  obsMean=7.59
+  selection check (final year): mean pct of treated = 36.9 +/- 0.4
+
+NYC Spec B sensitivities (rule=current, share=8.45% unless noted):
+              level x0.5 (not re-anchored): slope25=-3.895 e-3  Gini2026=0.0956  mean2026=84.07
+              level x2.0 (not re-anchored): slope25=+16.822 e-3  Gini2026=0.2610  mean2026=58.72
+           uncalibrated shape, re-anchored: slope25=+1.407 e-3  Gini2026=0.1374  mean2026=76.10
+             post=95 (reset to rating 9.5): slope25=+1.408 e-3  Gini2026=0.1374  mean2026=76.10
+    NYC-estimated share 0.102, re-anchored: slope25=+1.592 e-3  Gini2026=0.1388  mean2026=76.13
+
+========================================================================
+SECTION C  SEATTLE S1: SF-shape swap on the observed backcast
+========================================================================
+Seattle segments with usable SURFACEDATE_1: 19475
+S0 replication (uniform d, observed paper benchmark):
+  d=1.0: slope 2013-2025 = +1.818 e-3/yr (paper: 1.8e-3)  Gini 2013=0.0019 -> 2025=0.0221
+  d=1.5: slope 2013-2025 = +2.865 e-3/yr (paper: 2.9e-3)  Gini 2013=0.0029 -> 2025=0.0349
+  d=2.0: slope 2013-2025 = +4.023 e-3/yr (paper: 4.0e-3)  Gini 2013=0.0039 -> 2025=0.0490
+S1 SF-shape swap (SF deterioration profile replaces uniform d):
+          SF calibrated shape (c=0.4987): slope 2013-2025 = +4.377 e-3/yr  Gini 2013=0.0047 -> 2025=0.0548
+                             SF cal x0.5: slope 2013-2025 = +2.190 e-3/yr  Gini 2013=0.0025 -> 2025=0.0260
+              SF uncalibrated data shape: slope 2013-2025 = +12.797 e-3/yr  Gini 2013=0.0088 -> 2025=0.1605
+
+========================================================================
+SECTION D  SEATTLE S2: full machine from the 2013 reconstructed stock
+========================================================================
+initial stock = segments with SURFACEDATE <= 2013; initial score = 100 - d0*age(2013)
+(d0=1.5 primary; the same uniform-d backcast the paper uses for the observed series)
+d0=1.0: stock n=6171, init Gini=0.0019, init mean=99.80
+  same-stock uniform-d0 reference: slope 2013-2025 = +0.022 e-3/yr (mean 99.80 -> 87.80)
+  re-anchored c' = 0.7714 (to the same-stock mean change -12.00 pts)
+       current (share=0.085): slope=+4.053+/-0.079 e-3/yr  Gini2025=0.0473  mean2025=87.81  sel_pct=29.0
+     empirical (share=0.085): slope=+4.052+/-0.106 e-3/yr  Gini2025=0.0474  mean2025=87.72  sel_pct=29.9
+        random (share=0.085): slope=+4.193+/-0.101 e-3/yr  Gini2025=0.0497  mean2025=86.76  sel_pct=41.4
+         worst (share=0.085): slope=+3.651+/-0.000 e-3/yr  Gini2025=0.0391  mean2025=89.29  sel_pct=1.2
+          best (share=0.085): slope=+1.681+/-0.000 e-3/yr  Gini2025=0.0224  mean2025=80.53  sel_pct=91.5
+    current strict as-is (c=0.4987, no re-anchor): slope=+5.395 e-3/yr  Gini2025=0.0643  mean2025=84.44
+    current re-anchored share=0.050: slope=+2.853 e-3/yr  Gini2025=0.0343
+    current re-anchored share=0.100: slope=+4.411 e-3/yr  Gini2025=0.0515
+
+d0=1.5: stock n=6171, init Gini=0.0029, init mean=99.70
+  same-stock uniform-d0 reference: slope 2013-2025 = +0.053 e-3/yr (mean 99.70 -> 81.70)
+  re-anchored c' = 1.2109 (to the same-stock mean change -18.00 pts)
+       current (share=0.085): slope=+6.600+/-0.144 e-3/yr  Gini2025=0.0796  mean2025=81.70  sel_pct=29.0
+     empirical (share=0.085): slope=+6.611+/-0.192 e-3/yr  Gini2025=0.0798  mean2025=81.57  sel_pct=29.9
+        random (share=0.085): slope=+7.003+/-0.180 e-3/yr  Gini2025=0.0861  mean2025=79.84  sel_pct=41.4
+         worst (share=0.085): slope=+5.589+/-0.000 e-3/yr  Gini2025=0.0608  mean2025=84.46  sel_pct=1.2
+          best (share=0.085): slope=+3.070+/-0.000 e-3/yr  Gini2025=0.0415  mean2025=69.22  sel_pct=91.5
+    current strict as-is (c=0.4987, no re-anchor): slope=+5.353 e-3/yr  Gini2025=0.0646  mean2025=84.40
+    current re-anchored share=0.050: slope=+4.512 e-3/yr  Gini2025=0.0568
+    current re-anchored share=0.100: slope=+7.281 e-3/yr  Gini2025=0.0864
+
+d0=2.0: stock n=6171, init Gini=0.0039, init mean=99.61
+  same-stock uniform-d0 reference: slope 2013-2025 = +0.102 e-3/yr (mean 99.61 -> 75.61)
+  re-anchored c' = 1.5575 (to the same-stock mean change -24.00 pts)
+       current (share=0.085): slope=+9.854+/-0.209 e-3/yr  Gini2025=0.1171  mean2025=75.60  sel_pct=29.0
+     empirical (share=0.085): slope=+9.876+/-0.278 e-3/yr  Gini2025=0.1175  mean2025=75.42  sel_pct=29.9
+        random (share=0.085): slope=+10.548+/-0.260 e-3/yr  Gini2025=0.1279  mean2025=73.06  sel_pct=41.4
+         worst (share=0.085): slope=+8.263+/-0.000 e-3/yr  Gini2025=0.0885  mean2025=79.36  sel_pct=1.2
+          best (share=0.085): slope=+4.918+/-0.000 e-3/yr  Gini2025=0.0656  mean2025=58.53  sel_pct=91.5
+    current strict as-is (c=0.4987, no re-anchor): slope=+5.299 e-3/yr  Gini2025=0.0650  mean2025=84.37
+    current re-anchored share=0.050: slope=+6.697 e-3/yr  Gini2025=0.0847
+    current re-anchored share=0.100: slope=+10.887 e-3/yr  Gini2025=0.1268
+
+
+========================================================================
+SECTION E  DIRECTION-CONSISTENCY VERDICT
+========================================================================
+Observed targets:
+  NYC      Gini slope 2018-2025 = +0.49e-3/yr (ratings; definitive series)
+  Seattle  Gini slope 2013-2025 = +1.8 / +2.9 / +4.0e-3/yr (backcast, d=1.0/1.5/2.0)
+SF machine self-reference (from counterfactual_out.txt, same-length windows):
+  1994-2002 (8y): +0.65e-3/yr | 1994-2013 (19y): +2.24e-3/yr | 2013-2025 (12y): -4.08e-3/yr
+
+NYC primary prediction (Spec B re-anchored, rule=current, share=8.45%):
+  predicted slope 2018-2025 = +1.408 e-3/yr vs observed +0.49e-3/yr -> SAME sign (divergent)
+  predicted slope 2018-2026 = +1.497 e-3/yr vs observed +1.07e-3/yr -> SAME sign
+NYC strict test (Spec A as-is, rule=current):
+  predicted slope 2018-2025 = -1.378 e-3/yr vs observed +0.49e-3/yr -> OPPOSITE sign  [strict port LEVEL is roughly matched: sim mean 2026 = 80.03 vs obs 75.90; the failure is the direction, not the level]
+Seattle primary prediction (S1 shape swap, SF calibrated shape):
+  predicted slope 2013-2025 = +4.377 e-3/yr vs observed +1.8..+4.0e-3/yr -> SAME sign (divergent)
+Seattle S2 (machine from 2013 stock, d0=1.5, current rule, re-anchored):
+  predicted slope 2013-2025 = +6.600 e-3/yr vs observed +1.8..+4.0e-3/yr -> SAME sign (divergent); magnitude above the observed family
+
+Mechanistic note (NYC Spec B, share=8.45%): random allocation predicts MORE divergence
+  (+5.46e-3/yr) than the mildly pro-poor SF current rule (+1.41e-3/yr). In the machine,
+  the divergence direction is driven by band-heterogeneous deterioration + reset-to-top,
+  and the SF allocation gradient ATTENUATES it relative to random - consistent with the
+  SF machine's own finding (current rule ~ random, mildly pro-poor).
+
+Rule robustness of the direction (NYC Spec B, share=8.45%; slopes 2018-2025, e-3/yr):
+     current: +1.408 e-3/yr
+   empirical: +0.960 e-3/yr
+      random: +5.463 e-3/yr
+       worst: -9.097 e-3/yr
+        best: +10.874 e-3/yr
+
+========================================================================
+SECTION F  HONEST CAVEATS (external-validity limits of this exercise)
+========================================================================
+1. METRIC SCALE. NYC rating is a 1-10 ordinal score, not PCI. The rating x10 -> 0-100
+   mapping is monotone and Gini is scale-invariant, so simulated Gini LEVELS are comparable
+   to the observed rating Gini; but the deterioration profile in "percent of scale per year"
+   assumes PCI and rating deteriorate proportionally across bands - unverified.
+2. LEVELS ARE CITY-SPECIFIC. The SF level c=0.4987 was calibrated to SF's own mean-PCI
+   trajectory with SF treatment counts. Only the band PROFILE (shape) and the allocation
+   percentile GRADIENT (OR 0.843/10pp) are treated as portable. Spec A (as-is) is the strict
+   test; Spec B (re-anchored level, the primary) follows the SF machine's own internal
+   convention of calibrating the level to the city's observed mean change.
+3. ALLOCATION INTERCEPT AND CLASS TERMS. The logit intercept is re-fitted locally to hit the
+   city's treatment share (a level, not a shape); SF functional-class terms are dropped
+   (no common class taxonomy across cities).
+4. TREATMENT SHARE. NYC: estimated at ~10.2%/yr from resurfacing records (unique
+   paving+milling oftcodes 2020-2025 / unique rated segments; rows may not equal completed
+   segment treatments). Seattle: SURFACEDATE records only the LATEST resurfacing, so flows
+   are right-censored and underestimated (paper's own caveat); shares are run as sensitivity.
+5. FIXED INITIAL STOCK. No segment entry/exit (the SF machine's own limitation). The NYC
+   observed series is an inspection-year flow sample; the Seattle observed series has yearly
+   entry of newly surfaced segments. Composition effects differ between simulation and data.
+6. POST-TREATMENT RESET. Treated segments jump to the top of scale (rating 10 / PCI 100).
+   Rating 10 is a real NYC mass point (P75 of 2018 ratings = 9.69; 26.6% >= 9.5), so the
+   reset is well-defined; post=95 reported as sensitivity.
+7. SEATTLE "OBSERVED" IS MODEL-GENERATED. The Seattle Gini trajectory is itself a backcast
+   (PCI = 100 - d x age under uniform d). S1/S2 are therefore model-vs-model consistency
+   checks, weaker evidence than the NYC test. The uniform-d replication (S0) was verified
+   against the paper's numbers before the swap.
+8. SINGLE-CITY PARAMETER NOISE. SF shape standard errors (band-level) propagate into the
+   simulated slopes; cross-city structural differences (climate, traffic, materials, rating
+   agency practice) likely dominate. The test is deliberately QUALITATIVE (sign only),
+   not a quantitative prediction of any city's Gini level or magnitude.
+9. WINDOW LENGTH. 8-12 year windows are short for Gini dynamics; the SF machine's own
+   8- and 12-year windows move both ways (see Section E self-reference).
+

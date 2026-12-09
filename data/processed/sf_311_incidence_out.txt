@@ -1,0 +1,26 @@
+======================================================================
+SF 311 CALL INCIDENCE BY INCOME DECILE (per poor-pavement mile)
+======================================================================
+311 rows: 28769; road-related (Street Defects + Blocked): 15144; with coordinates: 15144
+road-related calls joined to BG income: 10646 (37.0% of all rows)
+network segments with geometry+income: 12737; poor (PCI<=50) miles: 82 of 833 total miles
+
+--- by income decile (1 = poorest) ---
+        calls  poor_miles  tot_miles  calls_per_poor_mile  poor_share  call_share
+decile                                                                           
+1        1063        9.12      77.00               116.61       11.18        9.98
+2        1179        8.50      80.80               138.65       10.43       11.07
+3        1169       10.09      89.14               115.84       12.38       10.98
+4        1042        8.81      88.94               118.30       10.80        9.79
+5        1242        8.01      81.71               155.08        9.82       11.67
+6         987        6.72      83.62               146.90        8.24        9.27
+7         892        6.96      79.56               128.11        8.54        8.38
+8         939        8.44      85.28               111.24       10.35        8.82
+9        1039        6.80      83.53               152.75        8.34        9.76
+10       1094        8.08      83.36               135.41        9.91       10.28
+
+decile Spearman: call rate per poor-mile x decile: rho=+0.224 (p=0.533)
+decile Spearman: call share x decile: rho=-0.455 (p=0.187)
+D1 vs D10 calls per poor-mile: 116.6 vs 135.4 (ratio 0.86x)
+read: does the signal the government responds to come disproportionately
+from richer deciles? recorded in analysis/15 or 17.

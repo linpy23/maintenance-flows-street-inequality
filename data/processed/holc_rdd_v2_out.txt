@@ -1,0 +1,140 @@
+
+===== san_francisco =====
+  HOLC grades: {'A': 1, 'B': 1, 'C': 1, 'D': 1}
+  segments (cond-filtered): 14266
+[san_francisco|C-D|main|50m] C-side: n=170 mi=11.30 crash=141 rate=1.134 | D-side: n=177 mi=10.97 crash=167 rate=1.384 | ratio=1.220 t_p=0.608 pois_p=0.087 cond 74.7 vs 74.2 (p=0.754)
+[san_francisco|C-D|main_snap|50m] C-side: n=170 mi=11.30 crash=1151 rate=9.257 | D-side: n=177 mi=10.97 crash=1351 rate=11.192 | ratio=1.209 t_p=0.512 pois_p=0.000 cond 74.7 vs 74.2 (p=0.754)
+[san_francisco|C-D|main|100m] C-side: n=339 mi=23.19 crash=264 rate=1.035 | D-side: n=329 mi=22.61 crash=311 rate=1.250 | ratio=1.208 t_p=0.155 pois_p=0.024 cond 76.4 vs 75.1 (p=0.322)
+[san_francisco|C-D|main_snap|100m] C-side: n=339 mi=23.19 crash=1773 rate=6.950 | D-side: n=329 mi=22.61 crash=1909 rate=7.675 | ratio=1.104 t_p=0.623 pois_p=0.003 cond 76.4 vs 75.1 (p=0.322)
+[C-D|balance@100m] C-side n=339 | D-side n=329
+  FC 构成 chi2 p=0.906
+    Arterial     C-side: 94 (28%)  D-side: 96 (29%)
+    Collector    C-side: 31 (9%)  D-side: 31 (9%)
+    Missing      C-side: 25 (7%)  D-side: 20 (6%)
+    Residential  C-side: 189 (56%)  D-side: 182 (55%)
+  路长合计: C-side=23.19 mi | D-side=22.61 mi | 均段长 0.07 vs 0.07 mi
+  段长 t 检验 p=0.906
+  状况均值: C-side=76.37 | D-side=75.13
+[san_francisco|C-D|main|200m] C-side: n=659 mi=45.45 crash=460 rate=0.920 | D-side: n=681 mi=47.11 crash=635 rate=1.225 | ratio=1.332 t_p=0.010 pois_p=0.000 cond 76.1 vs 76.1 (p=0.979)
+[san_francisco|C-D|main_snap|200m] C-side: n=659 mi=45.45 crash=2240 rate=4.480 | D-side: n=681 mi=47.11 crash=3058 rate=5.901 | ratio=1.317 t_p=0.008 pois_p=0.000 cond 76.1 vs 76.1 (p=0.979)
+[san_francisco|C-D|main|300m] C-side: n=892 mi=62.24 crash=589 rate=0.860 | D-side: n=1012 mi=68.97 crash=896 rate=1.181 | ratio=1.373 t_p=0.004 pois_p=0.000 cond 76.1 vs 76.2 (p=0.893)
+[san_francisco|C-D|main_snap|300m] C-side: n=892 mi=62.24 crash=2746 rate=4.011 | D-side: n=1012 mi=68.97 crash=4076 rate=5.372 | ratio=1.339 t_p=0.003 pois_p=0.000 cond 76.1 vs 76.2 (p=0.893)
+[san_francisco|C-D|placebo_shift_+200m|100m] C-side: n=237 mi=16.30 crash=878 rate=4.896 | D-side: n=409 mi=26.88 crash=1870 rate=6.324 | ratio=1.292 t_p=0.067 pois_p=0.000 cond 72.7 vs 75.7 (p=0.029)
+[san_francisco|C-D|placebo_shift_-200m|100m] C-side: n=400 mi=29.04 crash=1393 rate=4.361 | D-side: n=236 mi=16.49 crash=1160 rate=6.394 | ratio=1.466 t_p=0.026 pois_p=0.000 cond 76.1 vs 73.6 (p=0.066)
+[san_francisco|C-D|placebo_CC|100m] C-west: n=28 mi=2.35 crash=77 rate=2.984 | C-east: n=28 mi=2.20 crash=46 rate=1.904 | ratio=0.638 t_p=0.256 pois_p=0.019 cond 82.0 vs 74.2 (p=0.035)
+[san_francisco|C-D|placebo_DD|100m] D-west: n=53 mi=3.26 crash=176 rate=4.901 | D-east: n=55 mi=3.96 crash=134 rate=3.074 | ratio=0.627 t_p=0.188 pois_p=0.000 cond 75.5 vs 74.9 (p=0.859)
+
+===== new_york_city =====
+  HOLC grades: {'A': 1, 'B': 1, 'C': 1, 'D': 1}
+  segments (cond-filtered): 81955
+[new_york_city|C-D|main|50m] C-side: n=1144 mi=73.62 crash=61960 rate=73.184 | D-side: n=1121 mi=77.45 crash=60379 rate=67.792 | ratio=0.926 t_p=0.192 pois_p=0.000 cond 8.0 vs 7.9 (p=0.156)
+[new_york_city|C-D|main|100m] C-side: n=2107 mi=147.72 crash=91406 rate=53.808 | D-side: n=2045 mi=147.95 crash=96413 rate=56.668 | ratio=1.053 t_p=0.562 pois_p=0.000 cond 8.1 vs 7.8 (p=0.000)
+[C-D|balance@100m] C-side n=2107 | D-side n=2045
+  FC 构成 chi2 p=0.027
+    Main         C-side: 108 (5%)  D-side: 97 (5%)
+    Missing      C-side: 1987 (94%)  D-side: 1946 (95%)
+    Service      C-side: 12 (1%)  D-side: 2 (0%)
+  路长合计: C-side=147.72 mi | D-side=147.95 mi | 均段长 0.07 vs 0.07 mi
+  段长 t 检验 p=0.094
+  状况均值: C-side=8.07 | D-side=7.83
+[new_york_city|C-D|main|200m] C-side: n=4018 mi=308.86 crash=135677 rate=38.199 | D-side: n=3736 mi=281.82 crash=139029 rate=42.898 | ratio=1.123 t_p=0.014 pois_p=0.000 cond 8.0 vs 7.8 (p=0.000)
+[new_york_city|C-D|main|300m] C-side: n=5803 mi=439.37 crash=169280 rate=33.502 | D-side: n=5165 mi=390.03 crash=177959 rate=39.676 | ratio=1.184 t_p=0.000 pois_p=0.000 cond 8.0 vs 7.8 (p=0.000)
+[new_york_city|C-D|placebo_shift_+200m|100m] C-side: n=1934 mi=150.10 crash=70774 rate=41.002 | D-side: n=1812 mi=140.17 crash=69494 rate=43.110 | ratio=1.051 t_p=0.293 pois_p=0.000 cond 8.0 vs 7.9 (p=0.110)
+[new_york_city|C-D|placebo_shift_-200m|100m] C-side: n=2019 mi=151.98 crash=73408 rate=42.000 | D-side: n=1760 mi=133.80 crash=64686 rate=42.039 | ratio=1.001 t_p=0.603 pois_p=0.865 cond 7.9 vs 7.8 (p=0.053)
+[new_york_city|C-D|placebo_CC|100m] C-west: n=71 mi=5.20 crash=3202 rate=53.578 | C-east: n=61 mi=4.50 crash=2716 rate=52.527 | ratio=0.980 t_p=0.607 pois_p=0.450 cond 7.3 vs 7.2 (p=0.857)
+[new_york_city|C-D|placebo_DD|100m] D-west: n=82 mi=6.29 crash=6092 rate=84.205 | D-east: n=61 mi=5.61 crash=5150 rate=79.887 | ratio=0.949 t_p=0.882 pois_p=0.005 cond 8.3 vs 8.3 (p=0.917)
+
+===== pittsburgh =====
+  HOLC grades: {'A': 1, 'B': 1, 'C': 1, 'D': 1}
+  segments (cond-filtered): 17724
+[pittsburgh|C-D|main|50m] C-side: n=419 mi=22.25 crash=1526 rate=6.858 | D-side: n=392 mi=20.37 crash=1444 rate=7.088 | ratio=1.034 t_p=0.312 pois_p=0.378 cond 49.6 vs 51.0 (p=0.501)
+[pittsburgh|C-D|main|100m] C-side: n=802 mi=44.90 crash=2263 rate=5.041 | D-side: n=770 mi=42.02 crash=2082 rate=4.955 | ratio=0.983 t_p=0.548 pois_p=0.585 cond 49.3 vs 51.6 (p=0.122)
+[C-D|balance@100m] C-side n=802 | D-side n=770
+  FC 构成 chi2 p=0.001
+    Alley        C-side: 4 (0%)  D-side: 0 (0%)
+    Arterial     C-side: 1 (0%)  D-side: 15 (2%)
+    Local        C-side: 780 (97%)  D-side: 740 (96%)
+    Missing      C-side: 14 (2%)  D-side: 15 (2%)
+    Ramp         C-side: 3 (0%)  D-side: 0 (0%)
+  路长合计: C-side=44.90 mi | D-side=42.02 mi | 均段长 0.06 vs 0.05 mi
+  段长 t 检验 p=0.553
+  状况均值: C-side=49.32 | D-side=51.61
+[pittsburgh|C-D|main|200m] C-side: n=1635 mi=92.39 crash=3571 rate=3.865 | D-side: n=1518 mi=81.30 crash=3291 rate=4.048 | ratio=1.047 t_p=0.561 pois_p=0.056 cond 50.5 vs 50.9 (p=0.701)
+[pittsburgh|C-D|main|300m] C-side: n=2336 mi=133.53 crash=4429 rate=3.317 | D-side: n=2111 mi=111.07 crash=4159 rate=3.744 | ratio=1.129 t_p=0.167 pois_p=0.000 cond 50.9 vs 50.6 (p=0.719)
+[pittsburgh|C-D|placebo_shift_+200m|100m] C-side: n=917 mi=53.71 crash=1907 rate=3.551 | D-side: n=535 mi=32.25 crash=1378 rate=4.273 | ratio=1.204 t_p=0.026 pois_p=0.000 cond 48.9 vs 49.6 (p=0.666)
+[pittsburgh|C-D|placebo_shift_-200m|100m] C-side: n=758 mi=42.04 crash=1348 rate=3.206 | D-side: n=833 mi=45.69 crash=1806 rate=3.953 | ratio=1.233 t_p=0.275 pois_p=0.000 cond 51.2 vs 51.5 (p=0.861)
+[pittsburgh|C-D|placebo_CC|100m] C-west: n=47 mi=1.74 crash=45 rate=2.593 | C-east: n=50 mi=2.39 crash=58 rate=2.430 | ratio=0.937 t_p=0.598 pois_p=0.765 cond 57.1 vs 44.2 (p=0.016)
+[pittsburgh|C-D|placebo_DD|100m] D-west: n=41 mi=2.17 crash=127 rate=5.843 | D-east: n=27 mi=1.81 crash=109 rate=6.037 | ratio=1.033 t_p=0.975 pois_p=0.845 cond 45.2 vs 52.7 (p=0.200)
+
+===== seattle =====
+  HOLC grades: {'A': 1, 'B': 1, 'C': 1, 'D': 1}
+  segments (cond-filtered): 19463
+[seattle|C-D|main|50m] C-side: n=92 mi=6.41 crash=592 rate=8.392 | D-side: n=140 mi=9.36 crash=1073 rate=10.422 | ratio=1.242 t_p=0.138 pois_p=0.000 cond 61.3 vs 53.2 (p=0.016)
+[seattle|C-D|main|100m] C-side: n=170 mi=11.60 crash=941 rate=7.375 | D-side: n=254 mi=16.83 crash=1687 rate=9.110 | ratio=1.235 t_p=0.143 pois_p=0.000 cond 59.5 vs 56.6 (p=0.246)
+[C-D|balance@100m] C-side n=170 | D-side n=254
+  FC 构成 chi2 p=0.003
+    0            C-side: 129 (76%)  D-side: 156 (61%)
+    1            C-side: 7 (4%)  D-side: 15 (6%)
+    2            C-side: 17 (10%)  D-side: 59 (23%)
+    3            C-side: 17 (10%)  D-side: 24 (9%)
+  路长合计: C-side=11.60 mi | D-side=16.83 mi | 均段长 0.07 vs 0.07 mi
+  段长 t 检验 p=0.584
+  状况均值: C-side=59.54 | D-side=56.57
+[seattle|C-D|main|200m] C-side: n=350 mi=25.78 crash=1796 rate=6.334 | D-side: n=430 mi=30.61 crash=2547 rate=7.565 | ratio=1.194 t_p=0.034 pois_p=0.000 cond 57.1 vs 58.9 (p=0.343)
+[seattle|C-D|main|300m] C-side: n=465 mi=34.12 crash=2145 rate=5.714 | D-side: n=610 mi=43.21 crash=3504 rate=7.372 | ratio=1.290 t_p=0.002 pois_p=0.000 cond 55.3 vs 58.4 (p=0.060)
+[seattle|C-D|placebo_shift_+200m|100m] C-side: n=141 mi=11.18 crash=926 rate=7.527 | D-side: n=143 mi=10.15 crash=702 rate=6.288 | ratio=0.835 t_p=0.693 pois_p=0.000 cond 56.1 vs 62.4 (p=0.048)
+[seattle|C-D|placebo_shift_-200m|100m] C-side: n=124 mi=9.64 crash=733 rate=6.910 | D-side: n=228 mi=15.90 crash=1494 rate=8.540 | ratio=1.236 t_p=0.080 pois_p=0.000 cond 55.9 vs 59.5 (p=0.233)
+[seattle|C-D|placebo_CC|100m] C-west: n=63 mi=4.28 crash=562 rate=11.934 | C-east: n=63 mi=5.38 crash=703 rate=11.889 | ratio=0.996 t_p=0.716 pois_p=0.955 cond 69.1 vs 69.5 (p=0.929)
+[seattle|C-D|placebo_DD|100m] D-west: n=32 mi=2.39 crash=146 rate=5.550 | D-east: n=26 mi=1.93 crash=89 rate=4.197 | ratio=0.756 t_p=0.621 pois_p=0.042 cond 85.2 vs 76.7 (p=0.164)
+
+===== denver =====
+  HOLC grades: {'A': 1, 'B': 1, 'C': 1, 'D': 1}
+  segments (cond-filtered): 23904
+[denver|C-D|main|50m] C-side: n=77 mi=5.79 crash=1582 rate=24.823 | D-side: n=101 mi=6.76 crash=2244 rate=30.169 | ratio=1.215 t_p=0.225 pois_p=0.000 cond 3.1 vs 3.0 (p=0.807)
+[denver|C-D|main|100m] C-side: n=198 mi=16.07 crash=3725 rate=21.072 | D-side: n=223 mi=16.56 crash=3951 rate=21.692 | ratio=1.029 t_p=0.477 pois_p=0.205 cond 3.0 vs 3.0 (p=0.929)
+[C-D|balance@100m] C-side n=198 | D-side n=223
+  FC 构成 chi2 p=0.333
+    ARTERIAL     C-side: 18 (9%)  D-side: 30 (13%)
+    COLLECTOR    C-side: 51 (26%)  D-side: 59 (26%)
+    LOCAL        C-side: 129 (65%)  D-side: 134 (60%)
+  路长合计: C-side=16.07 mi | D-side=16.56 mi | 均段长 0.08 vs 0.07 mi
+  段长 t 检验 p=0.004
+  状况均值: C-side=3.01 | D-side=3.02
+[denver|C-D|main|200m] C-side: n=375 mi=30.02 crash=5259 rate=15.925 | D-side: n=398 mi=29.15 crash=5372 rate=16.756 | ratio=1.052 t_p=0.247 pois_p=0.009 cond 2.9 vs 3.1 (p=0.141)
+[denver|C-D|main|300m] C-side: n=579 mi=46.89 crash=7386 rate=14.321 | D-side: n=569 mi=42.48 crash=6756 rate=14.458 | ratio=1.010 t_p=0.566 pois_p=0.573 cond 3.0 vs 3.1 (p=0.101)
+[denver|C-D|placebo_shift_+200m|100m] C-side: n=193 mi=15.62 crash=3229 rate=18.793 | D-side: n=201 mi=15.14 crash=2700 rate=16.211 | ratio=0.863 t_p=0.241 pois_p=0.000 cond 2.9 vs 2.9 (p=0.952)
+[denver|C-D|placebo_shift_-200m|100m] C-side: n=200 mi=16.43 crash=2623 rate=14.513 | D-side: n=206 mi=15.41 crash=2850 rate=16.812 | ratio=1.158 t_p=0.162 pois_p=0.000 cond 3.1 vs 3.1 (p=0.819)
+[denver|C-D|placebo_CC|100m] C-west: n=34 mi=3.16 crash=557 rate=16.006 | C-east: n=31 mi=2.93 crash=746 rate=23.134 | ratio=1.445 t_p=0.367 pois_p=0.000 cond 3.3 vs 3.3 (p=0.928)
+[denver|C-D|placebo_DD|100m] D-west: n=29 mi=2.39 crash=133 rate=5.059 | D-east: n=29 mi=2.24 crash=342 rate=13.900 | ratio=2.748 t_p=0.124 pois_p=0.000 cond 3.2 vs 3.2 (p=1.000)
+
+===== austin =====
+  HOLC grades: {'A': 1, 'B': 1, 'C': 1, 'D': 1}
+  segments (cond-filtered): 28032
+[austin|C-D|main|50m] C-side: n=7 mi=0.57 crash=339 rate=53.841 | D-side: n=10 mi=0.64 crash=727 rate=103.035 | ratio=1.914 t_p=0.281 pois_p=0.000 cond 6.0 vs 4.9 (p=0.200)
+[austin|C-D|main|100m] C-side: n=28 mi=2.02 crash=1561 rate=70.189 | D-side: n=24 mi=1.56 crash=1133 rate=66.166 | ratio=0.943 t_p=0.888 pois_p=0.135 cond 4.9 vs 4.9 (p=0.942)
+[C-D|balance@100m] C-side n=28 | D-side n=24
+  FC 构成 chi2 p=NA
+    NoFCfield    C-side: 28 (100%)  D-side: 24 (100%)
+  路长合计: C-side=2.02 mi | D-side=1.56 mi | 均段长 0.07 vs 0.06 mi
+  段长 t 检验 p=0.115
+  状况均值: C-side=4.90 | D-side=4.87
+[austin|C-D|main|200m] C-side: n=67 mi=4.94 crash=1986 rate=36.529 | D-side: n=82 mi=5.13 crash=2001 rate=35.461 | ratio=0.971 t_p=0.753 pois_p=0.350 cond 4.8 vs 4.7 (p=0.892)
+[austin|C-D|main|300m] C-side: n=76 mi=5.76 crash=2115 rate=33.369 | D-side: n=129 mi=8.22 crash=2199 rate=24.321 | ratio=0.729 t_p=0.397 pois_p=0.000 cond 4.8 vs 4.9 (p=0.521)
+[austin|C-D|placebo_shift_+200m|100m] C-side: n=41 mi=3.16 crash=1149 rate=33.064 | D-side: n=64 mi=3.68 crash=968 rate=23.924 | ratio=0.724 t_p=0.440 pois_p=0.000 cond 4.6 vs 5.1 (p=0.023)
+[austin|C-D|placebo_shift_-200m|100m] C-side: n=46 mi=3.57 crash=861 rate=21.937 | D-side: n=48 mi=3.35 crash=704 rate=19.096 | ratio=0.870 t_p=0.510 pois_p=0.006 cond 4.7 vs 4.7 (p=0.937)
+[austin|C-D|placebo_CC|100m] C-west: n=11 mi=0.79 crash=116 rate=13.433 | C-east: n=13 mi=1.05 crash=256 rate=22.103 | ratio=1.645 t_p=0.229 pois_p=0.000 cond 4.3 vs 5.3 (p=0.118)
+[austin|C-D|placebo_DD|100m] D-west: n=44 mi=3.23 crash=238 rate=6.690 | D-east: n=52 mi=3.34 crash=259 rate=7.045 | ratio=1.053 t_p=0.526 pois_p=0.590 cond 5.0 vs 5.3 (p=0.235)
+[austin|D-B|main|50m] D-side: n=82 mi=5.16 crash=1293 rate=22.765 | B-side: n=49 mi=3.07 crash=774 rate=22.957 | ratio=1.008 t_p=0.249 pois_p=0.856 cond 4.8 vs 5.0 (p=0.468)
+[austin|D-B|main|100m] D-side: n=138 mi=9.29 crash=1714 rate=16.769 | B-side: n=107 mi=7.50 crash=1246 rate=15.100 | ratio=0.900 t_p=0.317 pois_p=0.005 cond 4.7 vs 4.7 (p=0.838)
+[D-B|balance@100m] D-side n=138 | B-side n=107
+  FC 构成 chi2 p=NA
+    NoFCfield    D-side: 138 (100%)  B-side: 107 (100%)
+  路长合计: D-side=9.29 mi | B-side=7.50 mi | 均段长 0.07 vs 0.07 mi
+  段长 t 检验 p=0.562
+  状况均值: D-side=4.68 | B-side=4.72
+[austin|D-B|main|200m] D-side: n=243 mi=16.60 crash=2054 rate=11.251 | B-side: n=244 mi=17.08 crash=2051 rate=10.917 | ratio=0.970 t_p=0.359 pois_p=0.341 cond 4.9 vs 4.7 (p=0.328)
+[austin|D-B|main|300m] D-side: n=340 mi=23.10 crash=2358 rate=9.281 | B-side: n=375 mi=25.83 crash=2544 rate=8.953 | ratio=0.965 t_p=0.367 pois_p=0.213 cond 4.9 vs 4.7 (p=0.043)
+[austin|D-B|placebo_shift_+200m|100m] D-side: n=125 mi=8.64 crash=914 rate=9.616 | B-side: n=143 mi=9.73 crash=1128 rate=10.543 | ratio=1.096 t_p=0.984 pois_p=0.039 cond 5.3 vs 4.4 (p=0.000)
+[austin|D-B|placebo_shift_-200m|100m] D-side: n=124 mi=8.37 crash=750 rate=8.146 | B-side: n=98 mi=6.73 crash=764 rate=10.317 | ratio=1.267 t_p=0.183 pois_p=0.000 cond 4.6 vs 5.1 (p=0.015)
+[austin|D-B|placebo_DD|100m] D-west: n=44 mi=3.23 crash=238 rate=6.690 | D-east: n=52 mi=3.34 crash=259 rate=7.045 | ratio=1.053 t_p=0.526 pois_p=0.590 cond 5.0 vs 5.3 (p=0.235)
+[austin|D-B|placebo_BB|100m] B-west: n=16 mi=1.65 crash=98 rate=5.413 | B-east: n=20 mi=1.73 crash=260 rate=13.636 | ratio=2.519 t_p=0.161 pois_p=0.000 cond 5.5 vs 5.0 (p=0.179)

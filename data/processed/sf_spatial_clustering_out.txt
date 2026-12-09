@@ -1,0 +1,31 @@
+========================================================================
+SF TREATMENT SPATIAL CLUSTERING (observed vs random same-count)
+========================================================================
+segments with parseable geometry: 14191
+building adjacency over 14191 segments ...
+adjacency built; mean degree = 2.83
+treated events 2010-2025 with geometry: 14923
+
+--- by year: observed vs 200 same-count permutations ---
+  2010: n= 761  observed=0.589  random mean=0.139   p97.5=0.162
+  2011: n= 527  observed=0.579  random mean=0.097   p97.5=0.121
+  2012: n= 773  observed=0.519  random mean=0.141   p97.5=0.162
+  2013: n= 660  observed=0.497  random mean=0.120   p97.5=0.144
+  2014: n= 937  observed=0.517  random mean=0.166   p97.5=0.187
+  2015: n= 980  observed=0.498  random mean=0.173   p97.5=0.194
+  2016: n= 781  observed=0.524  random mean=0.141   p97.5=0.165
+  2017: n= 544  observed=0.439  random mean=0.101   p97.5=0.127
+  2018: n= 817  observed=0.448  random mean=0.149   p97.5=0.169
+  2019: n= 525  observed=0.518  random mean=0.098   p97.5=0.120
+  2020: n= 467  observed=0.488  random mean=0.088   p97.5=0.113
+  2021: n= 485  observed=0.468  random mean=0.092   p97.5=0.116
+  2022: n= 385  observed=0.390  random mean=0.072   p97.5=0.094
+  2023: n= 510  observed=0.433  random mean=0.095   p97.5=0.118
+  2024: n= 639  observed=0.426  random mean=0.117   p97.5=0.139
+  2025: n= 582  observed=0.442  random mean=0.110   p97.5=0.134
+
+--- pooled 2010-2025 ---
+  n=9099  observed=0.784  random mean=0.754 (sd 0.002)  p97.5=0.760
+  ratio observed/random = 1.04x
+  read: clustering in excess of random = the spatial-coherence signature
+  that the machine's random rule (point-surgical) does not price.

@@ -1,0 +1,5 @@
+[A roads, 2008->2026] slope=-0.6749 (se 0.0854, p=8.14e-13, r=-0.559, n=139)
+[A roads, 3yr means] slope=-0.5574 (se 0.0879, p=2.74e-09, r=-0.467, n=146)
+[B/C roads, 2008->2026] slope=-0.9628 (se 0.1277, p=7.97e-12, r=-0.556, n=129)
+[B/C roads, 3yr means] slope=-0.6945 (se 0.1350, p=9.18e-07, r=-0.404, n=138)
+[A roads terciles (initial level)] {'best': (np.float64(0.9), np.float64(2.9)), 'mid': (np.float64(0.26), np.float64(5.4)), 'worst': (np.float64(-3.13), np.float64(9.4))}

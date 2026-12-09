@@ -1,0 +1,77 @@
+====================================================================================================
+JAPAN ROAD DATA FREE-LAYER PRECHECK  (Paper 18 extension scoping)
+====================================================================================================
+
+[1] PANEL SUMMARY
+  agg rows=6909 | condition rows=3948 | count rows=2961
+  r01 FY2019 snap=2020-03-31: 地方橋梁 judged=657,784.0  pref-mean poor_share=9.26%  range=[4.5%,21.6%]
+  r02 FY2020 snap=2021-03-31: 地方橋梁 judged=646,999.0  pref-mean poor_share=8.64%  range=[3.9%,20.3%]
+  r03 FY2021 snap=2022-03-31: 地方橋梁 judged=660,802.0  pref-mean poor_share=8.41%  range=[3.3%,18.8%]
+  r04 FY2022 snap=2023-03-31: 地方橋梁 judged=661,104.0  pref-mean poor_share=8.07%  range=[2.9%,16.9%]
+  r05 FY2023 snap=2024-03-31: 地方橋梁 judged=661,073.0  pref-mean poor_share=7.72%  range=[2.6%,15.5%]
+  r06 FY2024 snap=2025-03-31: 地方橋梁 judged=661,281.0  pref-mean poor_share=7.27%  range=[2.4%,14.2%]
+  r07 FY2025 snap=2026-03-31: 地方橋梁 judged=661,931.0  pref-mean poor_share=6.90%  range=[2.2%,14.0%]
+
+[2] STOCK x INCOME (cross-section, per snapshot)
+  poor_share = (III+IV)/judged, local public bodies bridges (c1-2); income = 1人当たり県民所得, log
+  r01 (2019): n=47  rho(log income)=-0.333 p=0.022 | rho(level)=-0.333 p=0.022 | min-share 24 滋賀県 4.5%  max 新潟県 21.6%
+  r02 (2020): n=47  rho(log income)=-0.288 p=0.049 | rho(level)=-0.288 p=0.049 | min-share 24 滋賀県 3.9%  max 新潟県 20.3%
+  r03 (2021): n=47  rho(log income)=-0.308 p=0.035 | rho(level)=-0.308 p=0.035 | min-share 44 宮崎県 3.3%  max 新潟県 18.8%
+  r04 (2022): n=47  rho(log income)=-0.357 p=0.014 | rho(level)=-0.357 p=0.014 | min-share 44 宮崎県 2.9%  max 新潟県 16.9%
+  r05 (2023): n=47  rho(log income)=-0.315 p=0.031 | rho(level)=-0.315 p=0.031 | min-share 44 宮崎県 2.6%  max 新潟県 15.5%
+  r06 (2023): n=47  rho(log income)=-0.301 p=0.040 | rho(level)=-0.301 p=0.040 | min-share 44 宮崎県 2.4%  max 長野県 14.2%
+  r07 (2023): n=47  rho(log income)=-0.295 p=0.044 | rho(level)=-0.295 p=0.044 | min-share 44 宮崎県 2.2%  max 長野県 14.0%
+
+  [2b] by manager group, latest snapshot r07 (income FY2023):
+    地方公共団体   橋梁: n=47 rho=-0.295 p=0.044
+    地方公共団体   トンネル: n=47 rho=+0.167 p=0.261
+    地方公共団体   附属物等: n=47 rho=-0.086 p=0.566
+    全道路管理者   橋梁: n=47 rho=-0.250 p=0.091
+    全道路管理者   トンネル: n=47 rho=+0.076 p=0.612
+    全道路管理者   附属物等: n=47 rho=-0.120 p=0.423
+    国土交通省    橋梁: n=47 rho=+0.186 p=0.212
+    国土交通省    トンネル: n=44 rho=+0.066 p=0.671
+    国土交通省    附属物等: n=47 rho=-0.084 p=0.576
+    高速道路会社   橋梁: n=47 rho=-0.025 p=0.869
+    高速道路会社   トンネル: n=47 rho=+0.001 p=0.995
+    高速道路会社   附属物等: n=47 rho=+0.110 p=0.462
+
+[2c] inspection rate (実施数/対象) x income, 地方 bridges:
+  r01: n=47 rho=+0.099 p=0.506 | mean rate=16.5%
+  r05: n=47 rho=-0.242 p=0.102 | mean rate=99.3%
+  r07: n=47 rho=-0.192 p=0.195 | mean rate=38.6%
+
+[3] DYNAMICS (prefecture panel of poor_share, local bridges)
+  d(poor) r01->r04: n=47 beta=-0.1790 p=0.0028 r2=0.181 | spearman(delta,initial)=-0.169 p=0.256 | mean delta=-1.19pp
+  d(poor) r01->r05: n=47 beta=-0.2374 p=0.0006 r2=0.235 | spearman(delta,initial)=-0.236 p=0.110 | mean delta=-1.54pp
+  d(poor) r01->r06: n=47 beta=-0.3065 p=0.0000 r2=0.338 | spearman(delta,initial)=-0.293 p=0.045 | mean delta=-1.99pp
+  d(poor) r01->r07: n=47 beta=-0.3540 p=0.0000 r2=0.414 | spearman(delta,initial)=-0.370 p=0.010 | mean delta=-2.35pp
+  d(poor) r05->r07: n=47 beta=-0.1314 p=0.0000 r2=0.437 | spearman(delta,initial)=-0.570 p=0.000 | mean delta=-0.82pp
+  d(poor) r06->r07: n=47 beta=-0.0583 p=0.0001 r2=0.308 | spearman(delta,initial)=-0.512 p=0.000 | mean delta=-0.37pp
+  rank persistence r01->r07: spearman=+0.885 p=0.000 (n=47)
+
+  [3b] condition mix of the increment (newly judged stock, local bridges):
+    net dPoor/net dJudged (r01->r07) vs income: rho=-0.016 p=0.913 (n=47); mean ratio=-189.7%; judged +4,147.0
+
+[4] INTENSITY (repair commencement/completion rates from per-prefecture PDFs)
+  parsed ken bridge rows=141 of expected 47x3
+  r05 1巡目 着手率: n=47 mean=85.6% median=87.0% min=57% max=100%
+  r05 2巡目 着手率: n=47 mean=50.3% median=50.0% min=23% max=72%
+  r06 2巡目 着手率: n=47 mean=60.5% median=61.0% min=37% max=78%
+  r07 2巡目 着手率: n=47 mean=70.9% median=73.0% min=43% max=89%
+  r05 1巡目_BA vs log income: rho=+0.095 p=0.526 n=47
+  r05 1巡目_CA vs log income: rho=+0.279 p=0.058 n=47
+  r05 2巡目_BA vs log income: rho=-0.144 p=0.334 n=47
+  r05 2巡目_CA vs log income: rho=+0.119 p=0.427 n=47
+  r05 1巡目 着手率 vs d(poor) r05->r07: rho=+0.292 p=0.047 n=47 | vs level r05: rho=-0.570 p=0.000
+  r05 2巡目 着手率 vs d(poor) r05->r07: rho=+0.069 p=0.645 n=47 | vs level r05: rho=-0.310 p=0.034
+
+[5] MICRODATA (FY inspection cohort) checks, r07:
+  橋梁 cohort 国: n_pref=47 total_n=8,314 mean poor_share=7.94% rho(log inc)=+0.027 p=0.857
+  橋梁 cohort 地方: n_pref=47 total_n=140,022 mean poor_share=6.09% rho(log inc)=-0.302 p=0.039
+  橋梁 cohort 高速: n_pref=46 total_n=4,990 mean poor_share=11.56% rho(log inc)=-0.238 p=0.112
+  stock vs cohort poor-share correlation (r07, local bridges): rho=+0.943 p=0.000 n=47
+
+[6] tunnels/appendages stock x income at r07 (all managers z):
+  トンネル: n=47 rho=+0.076 p=0.612 | mean poor_share=25.56%
+  附属物等: n=47 rho=-0.120 p=0.423 | mean poor_share=12.20%

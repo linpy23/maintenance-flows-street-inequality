@@ -1,0 +1,4 @@
+[SF] C-D boundary length=25.2 km (approx)
+[SF C-side] n=342 treated_rate=31.0% crash_rate=1.02/mi/yr mean_PCI=76.3 FC={'Residential': 0.603, 'Arterial': 0.3, 'Collector': 0.098}
+[SF D-side] n=335 treated_rate=24.8% crash_rate=1.26/mi/yr mean_PCI=75.0 FC={'Residential': 0.589, 'Arterial': 0.312, 'Collector': 0.099}
+[SF t-test] treated rate C vs D: p=0.072; PCI C vs D: p=0.280

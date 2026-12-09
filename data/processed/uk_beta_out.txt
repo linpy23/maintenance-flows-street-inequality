@@ -1,0 +1,150 @@
+##############################################################################
+# 英国版 beta 构造 + 投资决定动态检验（uk_beta.py，2026-10-25）
+##############################################################################
+
+[RO2-xls] 2009/10-2014/15 逐文件解析（块(1)=TE, 块(2)=TI, 块(3)=NCE）
+  FYE2010: 370 当局; England NCE(31+32+33) = 0.451 £bn; 恒等式 |NCE-(TE-TI)| 最大偏差 = 1.0 £k
+  FYE2011: 371 当局; England NCE(31+32+33) = 0.446 £bn; 恒等式 |NCE-(TE-TI)| 最大偏差 = 1.0 £k
+  FYE2012: 371 当局; England NCE(31+32+33) = 0.522 £bn; 恒等式 |NCE-(TE-TI)| 最大偏差 = 1.0 £k
+  FYE2013: 371 当局; England NCE(31+32+33) = 0.379 £bn; 恒等式 |NCE-(TE-TI)| 最大偏差 = 1.0 £k
+  FYE2014: 371 当局; England NCE(31+32+33) = 0.394 £bn; 恒等式 |NCE-(TE-TI)| 最大偏差 = 1.0 £k
+  FYE2015: 371 当局; England NCE(31+32+33) = 0.378 £bn; 恒等式 |NCE-(TE-TI)| 最大偏差 = 1.0 £k
+
+[RO2-xlsx] 2015-16 / 2016-17（每线 7 列，第 7 列 = NCE）
+  FYE2016: 444 当局; England NCE(31+32+33) = 0.327 £bn; E->ONS 映射 443 条
+  FYE2017: 446 当局; England NCE(31+32+33) = 0.304 £bn; E->ONS 映射 447 条
+
+[RO2] E-code -> ONS 重映射（用 2015-16/16-17 文件的 E+ONS 对照表）
+  未映射 E-code 数: 6 ['E6342', 'E6343', 'E6344', 'E6345', 'E6347', 'E6803']
+  FYE2010 (重映射后): 364 当局, England NCE(31+32+33) = 0.451 £bn
+  FYE2015 (重映射后): 370 当局, England NCE(31+32+33) = 0.378 £bn
+  FYE2017 (重映射后): 445 当局, England NCE(31+32+33) = 0.304 £bn
+
+[RO2-multi] 2017/18-2025/26（Revenue_Outturn_time_series_data_v4.csv）
+  FYE2018: 444 当局; my sum = 0.311 £bn; official England row = 0.311 £bn; ratio = 1.0000 （差=GLA/TfL，我方剔除、官方含）
+  FYE2019: 443 当局; my sum = 0.488 £bn; official England row = 0.488 £bn; ratio = 1.0000 （差=GLA/TfL，我方剔除、官方含）
+  FYE2020: 435 当局; my sum = 0.474 £bn; official England row = 0.474 £bn; ratio = 1.0000 （差=GLA/TfL，我方剔除、官方含）
+  FYE2021: 431 当局; my sum = 0.466 £bn; official England row = 0.466 £bn; ratio = 1.0000 （差=GLA/TfL，我方剔除、官方含）
+  FYE2022: 425 当局; my sum = 0.372 £bn; official England row = 0.372 £bn; ratio = 1.0000 （差=GLA/TfL，我方剔除、官方含）
+  FYE2023: 425 当局; my sum = 0.513 £bn; official England row = 0.513 £bn; ratio = 1.0000 （差=GLA/TfL，我方剔除、官方含）
+  FYE2024: 410 当局; my sum = 0.542 £bn; official England row = 0.542 £bn; ratio = 1.0000 （差=GLA/TfL，我方剔除、官方含）
+  FYE2025: 408 当局; my sum = 0.530 £bn; official England row = 0.535 £bn; ratio = 0.9898 （差=GLA/TfL，我方剔除、官方含）
+  FYE2026: 376 当局; my sum = 0.567 £bn; official England row = 0.583 £bn; ratio = 0.9722 （差=GLA/TfL，我方剔除、官方含）
+
+[COR] 2009/10-2024/25（2008/09 无独立道路表，跳过）
+  FYE2010: SM(p+o) England = 1.092 £bn, 400 当局; 文件 England 行 = 1.092 £bn (偏差 0 £k)
+  FYE2011: SM(p+o) England = 1.104 £bn, 400 当局; 文件 England 行 = 1.104 £bn (偏差 0 £k)
+  FYE2012: SM(p+o) England = 1.053 £bn, 402 当局; 文件 England 行 = 1.053 £bn (偏差 0 £k)
+  FYE2013: SM(p+o) England = 0.993 £bn, 402 当局
+  FYE2014: SM(p+o) England = 1.130 £bn, 439 当局
+  FYE2015: SM(p+o) England = 1.486 £bn, 443 当局
+  FYE2016: SM(p+o) England = 1.484 £bn, 443 当局
+  FYE2017: SM(p+o) England = 1.514 £bn, 443 当局
+  FYE2018: SM(p+o) England = 1.631 £bn, 443 当局 (cols 6/7/8)
+  FYE2019: SM(p+o) England = 1.733 £bn, 442 当局 (cols 6/7/8)
+  FYE2020: SM(p+o) England = 1.747 £bn, 434 当局 (cols 6/7/8)
+  FYE2021: SM(p+o) England = 1.858 £bn, 430 当局 (cols 6/7/8)
+  FYE2022: SM(p+o) England = 1.674 £bn, 424 当局 (cols 6/7/8)
+  FYE2023: SM(p+o) England = 1.847 £bn, 424 当局 (cols 6/7/8)
+  FYE2024: SM(p+o) England = 2.109 £bn, 409 当局 (cols 7/8/9)
+  FYE2025: SM(p+o) England = 2.134 £bn, 408 当局 (cols 7/8/9)
+
+[RDL] 路长 2009-2023 + 2025（2024 插值；口径 = principal A + B + C/U）
+  England LA 路长（千英里）：2010=183, 2015=183, 2020=185, 2023=183, 2024=182, 2025=184
+  >> 单位成本锚定校验：£400bn / (184k 英里 x 2 车道) = £1.09M/车道英里
+
+[BETA] beta = (NCE 31+32+33 + COR SM p+o) / (英里 x 2 x UC)；UC 基准 £1.0M/车道英里
+  panel: 2571 行, 163 当局, FYE 2010-2026
+
+[VALIDATE] England 总量：我方组合 vs RDC0310（官方汇编，GDP 平减）
+  RDC0310 road classes: Local authority roads | Of which: Local authority minor roads ('B', 'C' and 'U') | Of which: Local authority motorway and 'A' roads | Trunk motorway and trunk 'A' roads
+  FYE | mine (rev313233+capSM+capBr) £bn | RDC0310 'Local authority roads' structural £bn (deflated)
+   2010 |   1.749 |   2.931
+   2011 |   1.763 |   2.795
+   2012 |   1.731 |   2.699
+   2013 |   1.520 |   2.360
+   2014 |   1.676 |   2.473
+   2015 |   2.045 |   2.954
+   2016 |   2.017 |   2.898
+   2017 |   2.050 |   2.921
+   2018 |   2.144 |   2.856
+   2019 |   2.446 |   3.250
+   2020 |   2.400 |   3.096
+   2021 |   2.577 |   3.118
+   2022 |   2.324 |   2.902
+   2023 |   2.672 |   2.938
+   2024 |   2.991 |   3.120
+   2025 |   3.066 |   3.156
+
+[DIST] beta 分布与时间趋势
+  FYE | unweighted mean beta (%) | length-weighted (%) | n
+   2010 |   0.656 |   0.415 | 150
+   2011 |   0.599 |   0.416 | 150
+   2012 |   0.564 |   0.402 | 150
+   2013 |   0.512 |   0.372 | 150
+   2014 |   0.617 |   0.407 | 152
+   2015 |   0.718 |   0.478 | 152
+   2016 |   0.647 |   0.458 | 151
+   2017 |   0.582 |   0.458 | 151
+   2018 |   0.673 |   0.472 | 152
+   2019 |   0.705 |   0.544 | 152
+   2020 |   0.710 |   0.535 | 151
+   2021 |   0.696 |   0.557 | 151
+   2022 |   0.633 |   0.522 | 152
+   2023 |   0.715 |   0.606 | 152
+   2024 |   0.833 |   0.682 | 153
+   2025 |   0.777 |   0.681 | 150
+   2026 |     nan |     nan | 0
+  跨当局 beta Gini: 0.453 (2010) -> 0.448 (2025), 趋势 +1.35e-3/yr （比例量纲，Gini 不受单位成本影响）
+  条件面板 FYE2009->2026 双端点齐备: 139 当局
+  [IMD] 匹配 125/163 当局（2019 口径，2023 重组区缺）
+  [beta x income] Spearman(beta_mean, 收入剥夺得分) rho=+0.086 p=0.342 n=125
+  [beta x income] 十分位表（1=最不穷；mean beta %）:
+             n   mean
+inc_decile           
+1           13  0.720
+2           12  0.511
+3           13  0.667
+4           12  0.884
+5           13  1.060
+6           12  0.715
+7           12  0.670
+8           13  0.528
+9           12  0.570
+10          13  0.744
+  [beta x initial condition] Spearman(beta_mean, %red FYE2009) rho=+0.424 p=0.000 n=139
+
+[DYNAMICS] 核心检验：投资是否预测动态改善
+  长差分样本：n=137（Δ%red FYE2009->2026, A 路; mean beta FYE2010-2025）
+  -- 长差分模型（A 路 Δ%red FYE2009->2026；beta=mean FYE2010-2025）--
+   M1: d ~ beta: n=137 R2=0.086; const=+0.9642(p=0.02), beta_mean=-202.2(p=3.85e-05)
+   M2: d ~ %red0 (beta 收敛复现): n=137 R2=0.312; const=+3.039(p=1.64e-12), pct_red_2009=-0.6294(p=2.64e-17)
+   M3: d ~ beta + %red0  <== 核心: n=137 R2=0.312; const=+3.045(p=8.68e-13), beta_mean=-2.808(p=0.962), pct_red_2009=-0.627(p=1.57e-10)
+   M3w: 路长加权: n=137 R2=0.345; const=+3.082(p=3.93e-07), beta_mean=-16.59(p=0.816), pct_red_2009=-0.7082(p=1.01e-14)
+   M4: 三年端点均值: n=133 R2=0.228; const=+2.652(p=8.99e-07), beta_mean=-56.69(p=0.332), pct0_3=-0.5091(p=3.03e-05)
+   M5: 剔除 Derbyshire: n=136 R2=0.311; const=+3.021(p=1.96e-12), beta_mean=-0.9301(p=0.987), pct_red_2009=-0.627(p=1.57e-10)
+  -- beta 解释收敛残差（谁收敛谁不收敛）--
+   Spearman(残差, beta) = +0.062 p=0.468; Pearson = -0.000 p=1
+   残差 ~ beta: n=137 R2=0.000; const=+6.023e-15(p=1), beta_mean=-1.224e-13(p=1)
+   效应量：beta +1 个百分点 -> Δ%red -0.028 pp；+1 IQR(0.36 pp) -> -0.010 pp
+   均值：mean beta = 0.683%/yr (UC=1M/车道英里)；UC=0.2M 时 = 3.413%/yr
+   Paper-16 模型阈值对照（0.98-2.44%/yr）：UC=£1.0M 口径 UK mean beta 0.68% 低于阈值；UC=£0.2M 口径 3.41% 高于阈值——阈值对照对单位成本假设敏感，如实标注
+  -- beta 三分位 x 收敛（组内斜率）--
+   beta  low: n=46, mean beta=0.35%, mean Δ%red=-0.41 pp, 组内收敛斜率 -0.626 (p=0.000187)
+   beta  mid: n=45, mean beta=0.52%, mean Δ%red=+0.22 pp, 组内收敛斜率 -0.471 (p=0.0133)
+   beta high: n=46, mean beta=1.17%, mean Δ%red=-1.04 pp, 组内收敛斜率 -0.854 (p=4.67e-14)
+  -- 面板 AR(1)：%red_t ~ %red_{t-1} + beta_{t-1} + 年 FE --
+   AR(1): lag_red=+0.763 (p=1.63e-268), lag_beta=+16.057 (p=0.046), n=2065, R2=0.600
+   效应量：lag_beta +1 个百分点 -> 次年 %red +0.161 pp
+  -- 面板水平：%red_t ~ cum_beta_{t-1} + t x %red0 + LA FE + 年 FE --
+   level: cum_beta=-14.37 (p=0.00313), t_x_pct0=-0.028 (p=0.000476), n=2040, R2=0.579
+   level(无 t x %red0 项): cum_beta=-19.83 (p=9.38e-06), n=2040
+
+[SENS] 敏感性（均控制 %red FYE2009；变体均值统一 FYE2010-2025 窗口）
+   宽口径（+线11+桥）: beta 系数 -10.22 (p=0.802), n=137
+   仅资本: beta 系数 +100.2 (p=0.291), n=137
+   仅收入: beta 系数 -88.95 (p=0.0635), n=137
+   2024 插值敏感性（beta 窗口 FYE2010-2024，不含插值年）: 系数 +4.966 (p=0.936), n=137
+   单位成本敏感性：单一 UC 为纯比例因子，跨局比较与回归系数不变；仅均值/阈值对照随 UC 缩放（£1.0M -> £0.2M 即 x5）
+   principal-network beta（线31+COR SM principal / principal A 英里，FYE2018-2025 均值）:
+   A 路网络 beta: 系数 -8.103 (p=0.0836), n=137, mean beta_pr=3.183%/yr

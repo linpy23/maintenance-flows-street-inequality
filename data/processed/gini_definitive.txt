@@ -1,0 +1,5 @@
+[SF history] total rows=307482; rows 2014-2025=157395
+[SF nmin=1000] fixed 2013: k1=+1.87e-3 k2=-4.17e-3 | best break=2012
+[SF nmin=500] fixed 2013: k1=+0.64e-3 k2=-4.17e-3 | best break=2011
+[NYC ratings] total=519413; rating>0=446324; 2018-2025=414163
+[NYC nmin=1000, 2018-2025] slope=+0.49e-3/yr

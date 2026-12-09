@@ -1,0 +1,173 @@
+[IMD] aggregated to 317 LADs
+
+====================================================================================================
+[A roads (v1 复算参照)]
+====================================================================================================
+  LAs with recent data (n_recent>=2): 151
+  joined with IMD: 121 LAs
+  [cross-section] Spearman(%red FYE2025, income score) rho=-0.020 p=8.31e-01 n=120
+  %red by income-deprivation decile (1=least deprived):
+               n  mean
+  inc_decile          
+  1           13   4.6
+  2           11   4.6
+  3           12   4.4
+  4           12   4.8
+  5           12   8.0
+  6           12   4.9
+  7           12   5.1
+  8           12   5.5
+  9           12   6.3
+  10          12   3.6
+  cross-LA Gini of %red FYE2008–2026: n_years=19 slope=+4.234e-3/yr (first=0.299 last=0.355)
+    FYE 2008: Gini=0.2995 n=115
+    FYE 2010: Gini=0.3109 n=119
+    FYE 2012: Gini=0.2921 n=117
+    FYE 2014: Gini=0.4189 n=119
+    FYE 2016: Gini=0.3155 n=119
+    FYE 2018: Gini=0.3624 n=118
+    FYE 2020: Gini=0.4949 n=100
+    FYE 2022: Gini=0.4181 n=93
+    FYE 2024: Gini=0.3586 n=120
+    FYE 2026: Gini=0.3550 n=119
+  -- Gini trend by Region --
+    East of England: nLA=6 n_years=17 Gini slope=+13.248e-3/yr (FYE 2010 0.254 -> FYE 2026 0.357, n=6~6)
+    London: nLA=33 n_years=19 Gini slope=+0.253e-3/yr (FYE 2008 0.255 -> FYE 2026 0.176, n=33~33)
+    North East: nLA=12 n_years=19 Gini slope=+12.960e-3/yr (FYE 2008 0.269 -> FYE 2026 0.444, n=12~12)
+    North West: nLA=21 n_years=19 Gini slope=+0.727e-3/yr (FYE 2008 0.243 -> FYE 2026 0.275, n=19~20)
+    South East: nLA=12 n_years=19 Gini slope=+5.167e-3/yr (FYE 2008 0.307 -> FYE 2026 0.364, n=12~11)
+    South West: nLA=11 n_years=19 Gini slope=+4.408e-3/yr (FYE 2008 0.305 -> FYE 2026 0.266, n=10~11)
+    West Midlands: nLA=10 n_years=19 Gini slope=+6.401e-3/yr (FYE 2008 0.244 -> FYE 2026 0.386, n=9~10)
+    Yorkshire and the Humber: nLA=12 n_years=19 Gini slope=+5.083e-3/yr (FYE 2008 0.227 -> FYE 2026 0.321, n=12~12)
+  region summary:
+                    region  n_LA  n_years  gini_slope_e-3  gini_first_last_diff
+             East Midlands     4        0             NaN                   NaN
+           East of England     6       17          13.248                 0.104
+                    London    33       19           0.253                -0.080
+                North East    12       19          12.960                 0.176
+                North West    21       19           0.727                 0.032
+                South East    12       19           5.167                 0.056
+                South West    11       19           4.408                -0.039
+             West Midlands    10       19           6.401                 0.142
+  Yorkshire and the Humber    12       19           5.083                 0.093
+  D1-least: 2008=6.4 2014=6.5 2020=3.9 2025=4.6
+  D10-most: 2008=4.5 2014=4.8 2020=3.4 2025=3.6
+  gap(D10-D1) trend=+0.068 pp/yr; 2008=-1.9 -> 2025=-1.4
+
+====================================================================================================
+[B/C roads]
+====================================================================================================
+  LAs with recent data (n_recent>=2): 144
+  joined with IMD: 113 LAs
+  [cross-section] Spearman(%red FYE2025, income score) rho=-0.131 p=1.72e-01 n=111
+  %red by income-deprivation decile (1=least deprived):
+               n  mean
+  inc_decile          
+  1           12  11.1
+  2           11   8.0
+  3           11   6.7
+  4           10   6.8
+  5           12   6.3
+  6           11   8.7
+  7           10   4.3
+  8           11   6.6
+  9           11   6.0
+  10          12   5.3
+  cross-LA Gini of %red FYE2008–2026: n_years=19 slope=+13.401e-3/yr (first=0.293 last=0.464)
+    FYE 2008: Gini=0.2928 n=106
+    FYE 2010: Gini=0.2728 n=110
+    FYE 2012: Gini=0.2304 n=108
+    FYE 2014: Gini=0.3321 n=111
+    FYE 2016: Gini=0.2850 n=111
+    FYE 2018: Gini=0.3586 n=109
+    FYE 2020: Gini=0.3947 n=95
+    FYE 2022: Gini=0.4853 n=94
+    FYE 2024: Gini=0.4388 n=105
+    FYE 2026: Gini=0.4640 n=109
+  -- Gini trend by Region --
+    East of England: nLA=6 n_years=17 Gini slope=+13.556e-3/yr (FYE 2010 0.069 -> FYE 2026 0.281, n=6~6)
+    London: nLA=25 n_years=19 Gini slope=+11.843e-3/yr (FYE 2008 0.284 -> FYE 2026 0.419, n=24~22)
+    North East: nLA=12 n_years=19 Gini slope=+2.916e-3/yr (FYE 2008 0.329 -> FYE 2026 0.382, n=12~12)
+    North West: nLA=21 n_years=19 Gini slope=+8.149e-3/yr (FYE 2008 0.270 -> FYE 2026 0.318, n=19~20)
+    South East: nLA=12 n_years=19 Gini slope=+11.034e-3/yr (FYE 2008 0.216 -> FYE 2026 0.394, n=12~12)
+    South West: nLA=11 n_years=19 Gini slope=+3.200e-3/yr (FYE 2008 0.278 -> FYE 2026 0.238, n=10~11)
+    West Midlands: nLA=10 n_years=19 Gini slope=+10.535e-3/yr (FYE 2008 0.345 -> FYE 2026 0.356, n=9~10)
+    Yorkshire and the Humber: nLA=12 n_years=19 Gini slope=+9.985e-3/yr (FYE 2008 0.207 -> FYE 2026 0.397, n=12~12)
+  region summary:
+                    region  n_LA  n_years  gini_slope_e-3  gini_first_last_diff
+             East Midlands     4        0             NaN                   NaN
+           East of England     6       17          13.556                 0.212
+                    London    25       19          11.843                 0.135
+                North East    12       19           2.916                 0.053
+                North West    21       19           8.149                 0.048
+                South East    12       19          11.034                 0.178
+                South West    11       19           3.200                -0.040
+             West Midlands    10       19          10.535                 0.012
+  Yorkshire and the Humber    12       19           9.985                 0.190
+  D1-least: 2008=8.7 2014=7.3 2020=4.9 2025=11.1
+  D10-most: 2008=6.1 2014=5.4 2020=4.2 2025=5.3
+  gap(D10-D1) trend=-0.202 pp/yr; 2008=-2.6 -> 2025=-5.7
+
+====================================================================================================
+[U unclassified (rdc0130)]
+====================================================================================================
+  LAs with recent data (n_recent>=2): 147
+  joined with IMD: 117 LAs
+  [cross-section] Spearman(%red FYE2025, income score) rho=0.035 p=7.10e-01 n=116
+  %red by income-deprivation decile (1=least deprived):
+               n  mean
+  inc_decile          
+  1           12  13.8
+  2           12  19.2
+  3           11  12.1
+  4           12  18.4
+  5           11  15.0
+  6           11  19.8
+  7           12  11.2
+  8           11  14.1
+  9           12  19.1
+  10          12  18.0
+  cross-LA Gini of %red FYE2008–2026: n_years=19 slope=-0.037e-3/yr (first=0.288 last=0.313)
+    FYE 2008: Gini=0.2875 n=111
+    FYE 2010: Gini=0.3038 n=88
+    FYE 2012: Gini=0.2926 n=82
+    FYE 2014: Gini=0.3332 n=99
+    FYE 2016: Gini=0.3120 n=94
+    FYE 2018: Gini=0.3024 n=91
+    FYE 2020: Gini=0.2985 n=84
+    FYE 2022: Gini=0.2896 n=92
+    FYE 2024: Gini=0.3073 n=111
+    FYE 2026: Gini=0.3127 n=115
+  -- Gini trend by Region --
+    East of England: nLA=6 n_years=14 Gini slope=-12.262e-3/yr (FYE 2010 0.292 -> FYE 2026 0.215, n=6~6)
+    London: nLA=30 n_years=19 Gini slope=+6.158e-3/yr (FYE 2008 0.229 -> FYE 2026 0.365, n=30~28)
+    North East: nLA=12 n_years=19 Gini slope=-0.287e-3/yr (FYE 2008 0.240 -> FYE 2026 0.231, n=12~12)
+    North West: nLA=20 n_years=19 Gini slope=-8.806e-3/yr (FYE 2008 0.266 -> FYE 2026 0.190, n=18~20)
+    South East: nLA=12 n_years=19 Gini slope=+9.608e-3/yr (FYE 2008 0.335 -> FYE 2026 0.427, n=12~12)
+    South West: nLA=11 n_years=19 Gini slope=+17.490e-3/yr (FYE 2008 0.147 -> FYE 2026 0.422, n=10~11)
+    West Midlands: nLA=10 n_years=19 Gini slope=+3.342e-3/yr (FYE 2008 0.251 -> FYE 2026 0.291, n=10~10)
+    Yorkshire and the Humber: nLA=12 n_years=19 Gini slope=-2.333e-3/yr (FYE 2008 0.186 -> FYE 2026 0.179, n=11~12)
+  region summary:
+                    region  n_LA  n_years  gini_slope_e-3  gini_first_last_diff
+             East Midlands     4        0             NaN                   NaN
+           East of England     6       14         -12.262                -0.076
+                    London    30       19           6.158                 0.136
+                North East    12       19          -0.287                -0.009
+                North West    20       19          -8.806                -0.076
+                South East    12       19           9.608                 0.092
+                South West    11       19          17.490                 0.276
+             West Midlands    10       19           3.342                 0.040
+  Yorkshire and the Humber    12       19          -2.333                -0.007
+  D1-least: 2008=13.2 2014=17.3 2020=11.6 2025=13.8
+  D10-most: 2008=10.0 2014=11.6 2020=12.8 2025=18.0
+  gap(D10-D1) trend=+0.363 pp/yr; 2008=-3.2 -> 2025=+1.0
+
+====================================================================================================
+A 路 / B-C 路 / U 路 三表汇总
+====================================================================================================
+                   table  rho_FYE2025_vs_inc      p   n  gini_slope_e-3  gap_slope_pp  gap_2025_2008  n_LA
+       A roads (v1 复算参照)             -0.0196 0.8314 120          4.2342        0.0679         0.5449   121
+               B/C roads             -0.1305 0.1721 111         13.4009       -0.2023        -3.0500   113
+U unclassified (rdc0130)              0.0349 0.7103 116         -0.0370        0.3626         4.1591   117
+
+NOTE urban-rural: 本地无 Rural-Urban Classification 字段（RDC 表仅 ONS/Region/LA；IMD File 7 无 RUC），按任务许可跳过城乡分解，待有 RUC2011 LAD 分类数据时补做。

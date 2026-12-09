@@ -1,0 +1,8 @@
+[SF calibration] untreated-segment deterioration obs=237024
+  median=0.00 mean=-0.98 p25=-5.00 p75=2.00 PCI pts/yr
+[Seattle] usable segments=19475
+[Seattle backcast d=-5.00] 2013-2025: slope=-14.721e-3/yr, Gini 0.1174 -> 0.0006
+[Seattle backcast d=0.00] 2013-2025: slope=+0.000e-3/yr, Gini 0.0000 -> 0.0000
+[Seattle backcast d=2.00] 2013-2025: slope=+4.023e-3/yr, Gini 0.0039 -> 0.0490
+[Seattle] income-stratified vintage (unchanged from v1): 2025 decile1=7.6yr vs decile10=9.5yr; 2010: 8.5 vs 2.9
+[SF calibration] 对比：SF 全市观测 1994-2013 衰退 0.65-0.80 pts/yr（含维修对冲），未维修路段中位 0.00 pts/yr

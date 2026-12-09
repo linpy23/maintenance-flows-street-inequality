@@ -1,0 +1,83 @@
+==============================================================================
+事故货币化 v2 —— PCI→IRI 路面归因（2026-10-19）
+脚本: scripts/monetization_v2.py | 事实源: analysis/06_crash_layer_notes.md
+==============================================================================
+
+## 1. 采用的 PCI→IRI 换算关系（均有文献出处）
+
+[DewanSmith2002] Dewan & Smith (2002): IRI[m/km] = 0.0171 x (153 - PCI)
+    来源: Dewan, S.A. & Smith, R.E. (2002). Estimating International Roughness Index from Pavement Distresses to Calculate Vehicle Operating Costs for the San Francisco Bay Area. Transportation Research Record 1816: 65-72. DOI 10.3141/1816-08. R2=0.53. 方程转引自 Arhin & Noel (2014), DDOT-RDT-14-03 文献综述 (https://rosap.ntl.bts.gov/view/dot/28282)
+
+[Park2007] Park, Thomas & Lee (2007): log10(PCI) = 2 - 0.436 x log10(IRI)   [IRI m/km]
+    来源: Park, K., Thomas, N.E. & Lee, K.W. (2007). Applicability of the International Roughness Index as a Predictor of Asphalt Pavement Condition. ASCE Journal of Transportation Engineering 133(12): 706-709. DOI 10.1061/(ASCE)0733-947X(2007)133:12(706). R2=0.59. 标定域 IRI 0.725-2 m/km (约 46-127 in/mi)
+
+弹性与事故单价来源:
+    Bock, Cardazzi & Humphreys (2025), Journal of Urban Economics 149: 103786. DOI 10.1016/j.jue.2025.103786. 事故率弹性区间 [+0.074 (Table 3, parallel-segment 下界), +0.154 (Table 4, IV 上界)] % per 1% IRI; 事故单价 $28,500/起 (论文 Section 5)。详见 analysis/05_jue_elasticity_notes.md
+
+未采用的其他文献关系及原因:
+  - Arhin & Noel (2014, DDOT-RDT-14-03, 华盛顿 DC): 分功能等级 OLS, R2 仅 0.008-0.073, 作者自评不适用, 不用
+  - Dewan & Smith (2002) 文中所引埃及模型 IRI=0.15x(100-PCI): 在 PCI 61-77 区间给出 3.5-5.9 m/km, 与本数据集域(城市良好路面)不符, 仅作上下文
+  - 印度尼西亚/伊朗等模型 (PCI=113.49-5.71IRI 等): 标定域为高 IRI 农村路网, 外推到 PCI 61-77 无依据, 不用
+
+换算一致性核查: Dewan-Smith 在 JUE 城市样本均值 IRI 92 in/mi (=1.452 m/km) 处
+对应 PCI = 153 - 1.452/0.0171 = 68.1, 与 SF 2014 全市均值 PCI 68.2 (analysis/01) 一致
+——两条文献关系与本研究两套独立数据域自洽。
+
+## 2. 各十分位状况差距与 IRI 差距（可换算两城; IRI 已转 in/mi）
+
+  city      metric      D1      D10   D1-D10(更差为负)
+  ----      ------      --      ---   ----------------
+  SF       PCI 0-100   74.43   76.95  -2.53
+    换算并集: IRI 差距 2.7–9.2 in/mi; IRI 相对差（D10 为基准）3.3–8.0%
+      DewanSmith2002   IRI D1=  85.1 in/mi  D10=  82.4  gap=  2.7  (相对 3.32%)
+      Park2007         IRI D1= 124.7 in/mi  D10= 115.5  gap=  9.2  (相对 7.96%)
+  Seattle  PCI 0-100   60.69   61.97  -1.28
+    换算并集: IRI 差距 1.4–9.3 in/mi; IRI 相对差（D10 为基准）1.4–4.9%
+      DewanSmith2002   IRI D1= 100.0 in/mi  D10=  98.6  gap=  1.4  (相对 1.40%)
+      Park2007         IRI D1= 199.1 in/mi  D10= 189.9  gap=  9.3  (相对 4.90%)
+
+三城不可换算（无公开 PCI 或 IRI 换算，按纪律不使用无出处换算）:
+  - NYC: systemrating 1-10 (D1 7.808 vs D10 7.889, 差 0.081 = 满量程 0.8%)；
+    检索未见任何公开发表的 NYC 评级→IRI 换算（1998 Fund for NYC 的 City Roughness
+    Index 为定性分类, 非公式）→ 不计算
+  - Denver: EstimatedOCR 序数等级 (D1 4.264 vs D10 4.241, 差 0.023 = 6 级量程 0.4%, 方向取决于等级编码顺序)；
+    官方 PCI→等级映射仅见于 DPW 2015 演示 (Pat Kennedy, 'Denver Street Network',
+    https://gallery.mailchimp.com/52bfcc8099cf3aaaf3a340b3f/files/PatKennedy_DPW_Pavement_201509INCTransp.pdf),
+    无逐段数值 PCI；D1 与 D10 均落同一等级带内 → 不计算
+  - Austin: RIDE_COMFORT_INDEX 0-10 (D1 4.986 vs D10 5.222, 差 0.237 = 满量程 2.4%)；
+    官方数据层含 IRI 字段 (INTL_ROUGHNESS_INDEX_AVG) 但 RCI↔IRI 公式未公开 → 不计算
+
+## 3. 路面可归因份额与可归因成本区间（弹性 × IRI 相对差; 两换算并集）
+
+口径 A（任务链式）: 可归因份额 = JUE 弹性(%) × IRI 相对差(%)，直接乘 v1 各城超额事故成本
+口径 B（严格超额归一化）: 份额再 ÷ (rate_D1/rate_D10 − 1)，即观测超额中路面可归因的份额
+
+city     rate D1/D10    v1成本$M |      份额A      成本A($M/年) |      份额B      成本B($M/年)
+SF              2.19       5.3 |   0.25–1.23  %  0.013–0.065   |   0.21–1.03  %  0.011–0.055  
+Seattle         5.53      31.2 |   0.10–0.75  %  0.032–0.235   |   0.02–0.17  %  0.007–0.052  
+------------------------------------------------------------------------------
+合计(两城)                         |           0.045–0.300   |           0.018–0.107  
+
+## 4. 总可归因区间与 v1 对照
+
+v1 五城超额事故成本合计: $174.2M/年（路面归因前, 上界口径）
+v2 总可归因区间（口径 A, 两换算 × 弹性两端并集）: $0.045–0.300M/年
+v2 总可归因区间（口径 B, 同上并集）:             $0.018–0.107M/年
+  即路面状况渠道解释 v1 超额成本的份额: 口径 A 0.03–0.17%; 口径 B 0.01–0.06%
+
+五城示意外推（仅量级参考, 非计算值）: 若把两城合成份额外推到五城 v1 总额 $174.2M，
+  口径 A 示意约 $0.22–1.43M/年; 口径 B 示意约 $0.09–0.51M/年。该外推未使用任何换算依据，不进入正式数字。
+
+## 5. 敏感性
+
+S1 换算关系切换（Dewan-Smith → Park 2007）:
+    SF: 成本A 0.013–0.027M → 0.031–0.065M (约 2.4 倍); IRI 相对差 3.3% → 8.0%
+    Seattle: 成本A 0.032–0.067M → 0.113–0.235M (约 3.5 倍); IRI 相对差 1.4% → 4.9%
+S2 口径切换（A 链式 → B 超额归一化）: 总区间 0.045–0.300M → 0.018–0.107M（各城除以观测超额倍数 rate_D1/rate_D10−1 后自然收窄/变化）
+S3 Park 2007 标定域为 IRI 0.725–2 m/km (46–127 in/mi); SF 换算值 1.82–1.97 m/km 在域内, Seattle 换算值 3.00–3.14 m/km 超出标定域（外推, 已并入区间并标注）
+S4 JUE 弹性本身基于加州 FAHS 城市高速路段, 外推到城市街道为 v1 已声明的假设（见 06 笔记）
+S5 弹性区间两端 [0.074, 0.154] 已在所有区间内取并集, 未报任何点值
+
+## 6. 结论一句话
+
+路面状况渠道对最穷十分位超额事故成本的可归因份额极小（口径 A 0.03–0.17%、口径 B 0.01–0.06% of v1 五城总额），总量级 $0.02–0.30M/年——与 RQ1 弱存量梯度一致：事故暴露不平等主要由 交通暴露等其他渠道驱动，而非路面状况。v1 的 $174.2M 是超额事故成本的上界口径，其中路面可归因部分按现有文献换算是该总量的极小份额。

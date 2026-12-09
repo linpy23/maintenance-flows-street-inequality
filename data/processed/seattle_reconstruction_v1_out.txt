@@ -1,0 +1,23 @@
+[Seattle] rows=23888
+  PVMTCONDINDX1: non-null=23883 zero=4420 range=[0.0, 100.0]
+  SURFACEDATE_1: non-null=0 zero=0 range=[nan, nan]
+  SURFACEDATE_2: non-null=0 zero=0 range=[nan, nan]
+[Seattle] segments with usable SURFACEDATE_1: 19475 (81.5%)
+[Seattle] SURFACEDATE_1 by decade: {1980: np.int64(5), 1990: np.int64(3), 2000: np.int64(112), 2010: np.int64(13444), 2020: np.int64(5911)}
+--- Seattle age-since-resurfacing (year t, resurfaced segments only) ---
+year | n | mean_age | Gini(age)
+(2013, 6171, np.float64(0.2), np.float64(0.9842))
+(2016, 13243, np.float64(2.4), np.float64(0.195))
+(2019, 13564, np.float64(5.3), np.float64(0.0991))
+(2022, 19399, np.float64(5.8), np.float64(0.345))
+(2025, 19475, np.float64(8.8), np.float64(0.2296))
+>> age-Gini trend slope per year = -0.03203
+[backcast d=1.0] 1990-2025 Gini(PCI) trend slope = 0.00182; first/last = 0.0019 / 0.0221
+[backcast d=1.5] 1990-2025 Gini(PCI) trend slope = 0.00287; first/last = 0.0029 / 0.0349
+[backcast d=2.0] 1990-2025 Gini(PCI) trend slope = 0.00402; first/last = 0.0039 / 0.0490
+[Seattle] resurfaced segments joined to income decile: 19475
+--- vintage gap: mean age by income decile, selected years ---
+  2000: decile1=4.7 ... decile10=nan (gap=nan)
+  2010: decile1=8.5 ... decile10=2.9 (gap=-5.6)
+  2020: decile1=6.0 ... decile10=6.4 (gap=0.4)
+  2025: decile1=7.6 ... decile10=9.5 (gap=1.9)

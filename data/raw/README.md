@@ -1,11 +1,12 @@
 # Raw data provenance
 
-This repository ships only the small inputs compiled by the authors. Everything else is public and re-downloadable with the acquisition scripts in `scripts/acquire/` (and a few in `scripts/analysis/`); each dataset folder in the working repository also carries a `manifest*.md` recording source URLs, download timestamps and checksums.
+This repository ships only the small inputs compiled by the authors. Everything else is public and re-downloadable with the acquisition scripts in `scripts/acquire/` (and a few in `scripts/analysis/`); each dataset folder carries a `manifest*.md` recording its source, acquisition date and, where available, URLs and checksums.
 
 ## Included here
 
 - `cn/ccgp`, `cn/guangzhou`, `cn/income`, `cn/shenzhen` — China government-procurement announcements (ccgp platform), Guangzhou district income, Beijing/Shanghai district income, Shenzhen contracts, as collected and cleaned by the authors.
 - `cn/beijing_hutong/` — compiled CSVs of the Beijing backstreet-alley demotion lists (2025 Q1-Q3, 2020 acceptance, 2021-2024 vintage).
+- `acs/` — American Community Survey 2022 block-group income for San Diego County (`acs_income_bg_sandiego.csv`).
 - `hk/` — Hong Kong SAR, China resurfacing works and district income.
 - `holc/` — Home Owners' Loan Corporation redlining polygons.
 
@@ -13,7 +14,7 @@ This repository ships only the small inputs compiled by the authors. Everything 
 
 | Dataset | Source | Acquisition script |
 |---|---|---|
-| San Francisco PCI panel and treatments | data.sfgov.org (public) | — |
+| San Francisco PCI panel and treatments | data.sfgov.org (public) | manual SODA API pulls (`data/raw/sf/manifest.md`) |
 | NYC pavement ratings, resurfacing schedule and capital reconstruction | NYC Open Data | `scripts/analysis/us/nyc_allocation.py` (see `data/raw/nyc/manifest.md`) |
 | Seattle / Denver / Pittsburgh / Austin / LA records | city open-data portals and Socrata | `scripts/acquire/la_download.py` |
 | San Diego pavement condition (2016, 2023), paving plan and policy documents | data.sandiego.gov | `scripts/acquire/sandiego_download.py` |

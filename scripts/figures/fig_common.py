@@ -56,8 +56,6 @@ else:
 BASE = Path(__file__).resolve().parent
 while BASE != BASE.parent and not (BASE / "data").is_dir():
     BASE = BASE.parent
-while BASE != BASE.parent and not (BASE / "data").is_dir():
-    BASE = BASE.parent
 FIGDIR = BASE / "figures"
 PROC = BASE / "data" / "processed"
 RAW = BASE / "data" / "raw"

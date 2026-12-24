@@ -11,8 +11,8 @@ Contract (five points):
  assessment enforces a floor without any score formula (46/54/47 lanes
  demoted across three quarters, mean score 87.0; churn-bounded: 36
  re-demotions (9.9%) across 2023Q1–2025Q3, full next-quarter
- reinstatement 2025 only; procurement granularity grades BJ 49.6% /
- SH 13.4% / GZ ≈2.4% / SZ 1.3% road-named).
+ reinstatement 2025 only; procurement granularity, strict road-name
+ share: BJ 49.6% / SH 13.4% / GZ 30.6% (mostly subdistrict names) / SZ 1.3%).
 2. Evidence chain: a) Beijing/Shanghai point maps (marker area ∝ contract
  count) + top-15 hot-spot bars (strict road names);
  b) Beijing backstreet demotion lists by quarter + score histogram with

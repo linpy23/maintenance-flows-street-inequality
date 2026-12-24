@@ -78,7 +78,7 @@ def main():
     lines += ["", "## 3. 严格道路名提取 × 采购人区流量（后处理，scripts/acquire/ccgp_guangzhou_post.py）", ""]
     lines += [f"- **严格道路名 v2 命中（仅标题，京沪终口径 strict_road_v2.strict_names）**："
               f"{n_title}/{n} = {n_title/n*100:.1f}%"
-              f"（对照：北京 37.2% / 上海 13.4% / 深圳 1.3%）",
+              f"（对照：北京 49.6% / 上海 13.4% / 深圳 1.3%）",
               f"- 标题∪摘要通道：{n_full}/{n} = {n_full/n*100:.1f}%（深圳 8.0%）",
               f"- 唯一路名：标题通道 {len(uniq)} 个；标题∪摘要通道 {len(uniq_full)} 个",
               f"- 金额非空率：{n_amt}/{n} = {n_amt/n*100:.1f}%；详情页补采完成 {n_detail} 行",

@@ -1,6 +1,6 @@
 # Maintenance rules set the boundaries of street inequality
 
-Code and derived data for the manuscript of the same title. The manuscript and its Supplementary Information name, for every reported number, the script and data file that produced it; those paths resolve inside this repository.
+Code and derived data for the manuscript of the same title. The Supplementary Information describes the analysis behind each result; the scripts are grouped by layer under `scripts/analysis/` and write their outputs to `data/processed/`.
 
 ## Layout
 
@@ -12,12 +12,12 @@ Code and derived data for the manuscript of the same title. The manuscript and i
   - `cn/` — China procurement, Beijing beta, hutong churn.
   - `jp/` — Japan data prechecks.
 - `scripts/acquire/` — downloaders, crawlers and parsers for the public sources (US pavement-management portals, England DfT and funding data, China procurement, Japan bridge statistics and settlement tables, HOLC, ACS), plus geocoding and cohort builders.
-- `data/processed/` — derived data: every table and figure input used by the manuscript, including the counterfactual-machine outputs and the unit machines (`nyc_machine/`, `sd_machine/`, `jp_machine/`, `w1_predictions/`, `uk_austerity/`, `uk_austerity_v2/`, `uk_denominators/`), the unit table `machine_universe_table.md` (unit classes, data and design limits), geocoded procurement rows, the strict road-name baseline, the backstreet-alley churn matrix, and the England and Japan panels.
+- `data/processed/` — derived data: the table and figure inputs used by the manuscript, including the counterfactual-machine outputs and the unit machines (`nyc_machine/`, `sd_machine/`, `jp_machine/`, `w1_predictions/`, `uk_austerity/`, `uk_austerity_v2/`, `uk_denominators/`), the unit table `machine_universe_table.md` (unit classes, data and design limits), geocoded procurement rows, the strict road-name baseline, the backstreet-alley churn matrix, and the England and Japan panels. Several figure scripts also read public raw tables that are not redistributed here; their sources are in `data/raw/README.md`.
 - `data/raw/` — small inputs compiled by the authors (China procurement, Hong Kong, HOLC, district income); see `data/raw/README.md` for the public sources of everything else.
 
 ## Reproduction
 
-The Supplementary Information gives the analysis behind each result and the exact script per table caption. A full rerun follows: acquire raw data (`scripts/acquire/`, sources in `data/raw/README.md`) -> run the analysis scripts in SI order -> regenerate the figures with the `scripts/figures/` scripts above. The four unit-cost sources pricing the dollar-budget layer of the counterfactual machine, with URLs, are documented in `scripts/analysis/counterfactual/counterfactual_cost.py`.
+The Supplementary Information gives the analysis behind each result, and its Code availability section names the scripts behind the additional analyses. A full rerun follows: acquire raw data (`scripts/acquire/`, sources in `data/raw/README.md`) -> run the analysis scripts -> regenerate the figures with the `scripts/figures/` scripts above. The four unit-cost sources pricing the dollar-budget layer of the counterfactual machine, with URLs, are documented in `scripts/analysis/counterfactual/counterfactual_cost.py`.
 
 `scripts/figures/fig_common.py` derives `BASE` (the repository root) automatically from its own location, so no path editing is needed; run scripts from the repository root.
 

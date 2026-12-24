@@ -107,11 +107,12 @@ axc.scatter(xpos, crash.rate2.values, s=27, color="white", edgecolor=C_DARK,
 axc.set_yscale("log")
 axc.set_ylim(0.5, 150)
 axc.set_xticks(xpos)
-axc.set_xticklabels([CITY_TITLES[c] for c in crash.city.values], fontsize=6.5)
+axc.set_xticklabels([CITY_TITLES[c] for c in crash.city.values], fontsize=6.5,
+ rotation=90)
 axc.set_ylabel("Crashes per mi per yr")
 axc.text(0.5, 1.04, "Crash exposure (100-m band)", transform=axc.transAxes,
  fontsize=8, fontweight="bold", ha="center", va="bottom")
-axc.text(0.5, -0.145, "C and D sides (Austin: D and B sides)",
+axc.text(0.5, -0.37, "C and D sides (Austin: D and B sides)",
  transform=axc.transAxes, fontsize=6.5, ha="center", va="top",
  color=C_MID)
 panel_label(axc, "c", x=-0.26, y=1.13)

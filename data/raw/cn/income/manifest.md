@@ -4,7 +4,7 @@
 
 | 文件 | 城市 | 年份 | 覆盖 | 口径 | 采集会话 |
 |---|---|---|---|---|---|
-| beijing_shanghai_district_income.csv | 北京 16 区 / 上海 16 区 | 2024 | 32/32 | 居民人均可支配收入（全体居民；浦西 7 区为镜像转引，待纸质年鉴核实） | 2026-10-18（脚本 scripts/district_income_download.py；详见 analysis/12、15 笔记） |
+| beijing_shanghai_district_income.csv | 北京 16 区 / 上海 16 区 | 2024 | 32/32 | 居民人均可支配收入（全体居民；浦西 7 区为镜像转引，待纸质年鉴核实） | 2026-10-18（脚本 scripts/acquire/district_income_download.py；详见 analysis/12、15 笔记） |
 | guangzhou_district_income.csv | 广州 11 区 | 2023、2024 | 22/22 | 全体居民人均可支配收入（居民口径，与京沪同口径） | 2026-10-26（本次增补） |
 
 ## 广州采集记录（2026-10-26，VPN 关、国内直连、无代理）
@@ -39,4 +39,4 @@
 
 ### 下游
 
-- 流量×收入检验：scripts/guangzhou_income.py → data/processed/guangzhou_flow_income_out.txt；分析笔记 analysis/15_china_v2_notes.md 第八节。
+- 流量×收入检验：scripts/acquire/guangzhou_income.py → data/processed/guangzhou_flow_income_out.txt；分析笔记 analysis/15_china_v2_notes.md 第八节。

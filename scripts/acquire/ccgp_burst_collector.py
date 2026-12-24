@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """
 ccgp_burst_collector.py — ccgp 突发式采集器（多通道轮换）
-Paper 18 / 第三波试点
 
 实测反爬模型（2026-10-17）：
   - 封锁按「请求形态」区分：页面内 fetch/XHR（sec-fetch-dest 为空）被「频繁访问」
@@ -10,12 +9,12 @@ Paper 18 / 第三波试点
     仍返回正常结果页，连续 4-5 次导航正常
   - curl/Node/python-urllib 等非浏览器 TLS 指纹被硬识别，首次请求即封
   - 平台搜索窗口仅近 3 年（2023-10-16 起），更早日期的查询返回 0 条
-  - 策略：全通道静默 QUIET_MIN 分钟后，经 web-access CDP 代理对用户 Chrome
+  - 策略：全通道静默 QUIET_MIN 分钟后，经本地 CDP 代理对 Chrome
     tab 连发 BURST_SIZE 次「导航+DOM 解析」（无 fetch），再静默，循环
   - 进度落盘 JSON（断点续传），任务 = (城市, 年份, 关键词) 的页面级队列
 
-依赖：本地 CDP 代理 http://localhost:3456（web-access skill）
-配合通道：Chrome DevTools MCP 浏览器（另一独立 Chrome，手动轮次同策略）
+依赖：本地 CDP 代理 http://localhost:3456
+配合通道：另一独立 Chrome 实例（手动轮次同策略）
 
 用法：
   python ccgp_burst_collector.py            # 单轮：静默后从 A 通道抓一批
@@ -30,7 +29,7 @@ import urllib.request
 import urllib.parse
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[2]
 OUTDIR = BASE / "data" / "raw" / "cn" / "ccgp"
 OUTDIR.mkdir(parents=True, exist_ok=True)
 CSV_PATH = OUTDIR / "ccgp_roads_pilot.csv"
@@ -38,7 +37,7 @@ STATE_PATH = OUTDIR / "ccgp_queue_state.json"
 LOG_PATH = OUTDIR / "ccgp_pilot_log.txt"
 
 PROXY = "http://localhost:3456"
-TAB_ID = "D037EB4F1E27164C8CCB1C50D454179B"   # web-access 代理里的用户 Chrome tab
+TAB_ID = "D037EB4F1E27164C8CCB1C50D454179B"   # 本地 CDP 代理里的 Chrome tab
 
 CITIES = [("北京", "11"), ("上海", "31")]
 YEARS = ["2023", "2024", "2025"]
@@ -215,7 +214,7 @@ def append_rows(items, meta, seen=None):
 
 
 def run_burst(st, burst_size=BURST_SIZE):
-    """从队列中取 burst_size 个 pending 任务，经 A 通道（web-access 代理）连发。"""
+    """从队列中取 burst_size 个 pending 任务，经 A 通道（本地 CDP 代理）连发。"""
     done_links = load_done_links_from_csv()
     st["done_links"] = sorted(done_links)
     save_state(st)

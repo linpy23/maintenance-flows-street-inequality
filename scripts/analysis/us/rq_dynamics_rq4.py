@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """收入分层动态（SF/NYC 面板）+ RQ4 311 收入分层"""
+import os
 import pandas as pd
 import numpy as np
 import geopandas as gpd
@@ -7,7 +8,7 @@ from scipy.stats import spearmanr
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(BASE), "processed")
 out = []
 
 acs = pd.read_csv(BASE + r"\acs\acs_income_bg.csv", low_memory=False, dtype={"GEO_ID": str})

@@ -1,6 +1,6 @@
 # Raw data provenance
 
-This repository ships only the small inputs compiled by the authors. Everything else is public and re-downloadable with the acquisition scripts in `scripts/`; each dataset folder in the working repository also carries a `manifest*.md` recording source URLs, download timestamps and checksums.
+This repository ships only the small inputs compiled by the authors. Everything else is public and re-downloadable with the acquisition scripts in `scripts/acquire/` (and a few in `scripts/analysis/`); each dataset folder in the working repository also carries a `manifest*.md` recording source URLs, download timestamps and checksums.
 
 ## Included here
 
@@ -14,14 +14,17 @@ This repository ships only the small inputs compiled by the authors. Everything 
 | Dataset | Source | Acquisition script |
 |---|---|---|
 | San Francisco PCI panel and treatments | data.sfgov.org (public) | — |
-| NYC pavement ratings and planned work | NYC Open Data | `scripts/nyc_allocation.py` |
-| Seattle / Denver / Pittsburgh / Austin / LA records | city open-data portals and Socrata | `scripts/la_download.py`, `scripts/sandiego_download.py` |
-| Crashes (six cities) | city portals / ArcGIS layers | `scripts/accidents_download.py` |
-| ACS and TIGER | US Census Bureau | `scripts/acs_sandiego_extract.py`, `scripts/la_acs_extract.py` |
-| PMS policy documents | see `scripts/download_pms_docs.sh` | same |
-| England DfT condition/expenditure/road-length | Department for Transport | `scripts/uk_dft_download.py`, `scripts/uk_funding_download.py` |
-| England Indices of Deprivation 2019 (IoD2019, File 7 ranks, deciles and population denominators) | UK Ministry of Housing, Communities and Local Government | `scripts/uk_dft_download.py` |
-| Japan bridge inventories and prefectural income | MLIT public statistics | `scripts/jp_precheck.py` |
-| Amap geocoding | amap.com API (key required) | `scripts/amap_geocode.py` |
+| NYC pavement ratings, resurfacing schedule and capital reconstruction | NYC Open Data | `scripts/analysis/us/nyc_allocation.py` (see `data/raw/nyc/manifest.md`) |
+| Seattle / Denver / Pittsburgh / Austin / LA records | city open-data portals and Socrata | `scripts/acquire/la_download.py` |
+| San Diego pavement condition (2016, 2023), paving plan and policy documents | data.sandiego.gov | `scripts/acquire/sandiego_download.py` |
+| Crashes (six cities) | city portals / ArcGIS layers | `scripts/acquire/accidents_download.py` |
+| ACS and TIGER | US Census Bureau | `scripts/acquire/acs_sandiego_extract.py`, `scripts/acquire/la_acs_extract.py` |
+| PMS policy documents | see `scripts/acquire/download_pms_docs.sh` | same |
+| England DfT condition/expenditure/road-length | Department for Transport | `scripts/acquire/uk_dft_download.py`, `scripts/analysis/uk/uk_funding_download.py` |
+| England Indices of Deprivation 2019 (IoD2019, File 7 ranks, deciles and population denominators) | UK Ministry of Housing, Communities and Local Government | `scripts/acquire/uk_dft_download.py` |
+| England formula grant and settlement tables (2010-11, 2015-16), IMD2010, 2015 population, LAD centroids, authority crosswalk, 2011-vintage road-condition archive | gov.uk, ONS, DfT (per-folder `manifest.md`) | `scripts/acquire/uk_upgrade_download.py`, `scripts/acquire/uk_upgrade_crosswalk.py`, `scripts/acquire/uk_upgrade_counties_centroids.py` |
+| Japan bridge inventories and prefectural income | MLIT public statistics | `scripts/analysis/jp/jp_precheck.py` |
+| Japan road statistics (road length, bridge counts) and prefectural settlement records | MLIT, e-Stat | `scripts/acquire/fetch_jp_settlement.py` |
+| Amap geocoding | amap.com API (key required) | `scripts/acquire/amap_geocode.py` |
 
 Amap geocoding needs a personal key: create `config_local.json` next to `amap_geocode.py` with `{"amap_web_key": "<your key>"}`. The geocoded outputs are already in `data/processed/`, so this step is only needed to reproduce the geocoding itself.

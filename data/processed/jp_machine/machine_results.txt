@@ -1,0 +1,91 @@
+================================================================================================
+JAPAN 47-PREFECTURE AGGREGATE MACHINE — RESULTS
+================================================================================================
+
+[M1] FIVE-COMPONENT MACHINE ROW (machine-universe format; class: aggregate, allocation-only ceiling)
+
+  stock        : poor_share = (III+IV)/judged, locally managed bridges; 7 snapshots FY2019-FY2025; 47 prefectures; mean 9.26%->6.90%; r07 gradient rho=-0.295 (p=0.044) vs log income (published anchor reproduced). Files: data/processed/jp_agg_parsed.csv.
+  deterioration: year-on-year change of the same snapshot statistic; mean r01->r07 -2.35pp, beta-convergence -0.354 (p<1e-4); NOT a fixed-cohort deterioration (cumulative-window snapshots, SI S1.4 caveat 1).
+  allocation   : observed between-unit allocation only (no facility events). National road-bridge spend 26,064 億円 FY2024; maintenance 3,035 億円, of which bridges 77.2 億円 (2.5% of maintenance); rank correlations in [M2]. No rule replay (aggregate ceiling).
+  budget       : settlement 道路橋りょう費 per prefecture-year, FY2019-FY2024 (6 years); national total 24,413 -> 26,064 億円; per-bridge and per-road-km normalisations; independent cross-check 5-2 exact.
+  geometry     : 47 prefectures; road length Σ 1,136,881 km (表4); bridges Σ 165,204 all roads / 35,647 都道府県道 / 50,071 prefecture-managed (表41/表48/表47).
+
+[M2] OBSERVED ALLOCATION SHAPE (between-unit ranks, no rule replay at this scale)
+
+  (a) level correlations: Spearman(spend per bridge, poor_share), same FY snapshot
+  FY      rho(total/bridge)       p  rho(total/km)       p  rho(share maint)       p
+  2019               -0.106   0.479         +0.066   0.661            +0.387   0.007
+  2020               -0.078   0.603         +0.063   0.676            +0.377   0.009
+  2021               -0.092   0.540         -0.051   0.733            +0.465   0.001
+  2022               -0.156   0.294         -0.079   0.596            +0.491   0.000
+  2023               -0.175   0.240         -0.155   0.299            +0.523   0.000
+  2024               -0.241   0.102         -0.136   0.363            +0.545   0.000
+  (positive rho(total/bridge) = poorer prefectures spend more per bridge, i.e. pro-poor flow;
+   share maint = 維持補修費(道路+橋りょう)/道路橋りょう費 total)
+
+  (b) England-style bounded exposure: does spend GROWTH track need, FY2019->FY2024?
+      (denominators are time-invariant, so log growth per bridge = log growth per km
+       = log growth of the total line; the growth test does not depend on normalisation)
+      rho(spend growth, initial poor r01) = -0.168 (p=0.258); rho(growth, dPoor r01->r07) = +0.005 (p=0.973)
+      OLS dPoor(r01->r07) on log spend growth: slope -0.0055 (s.e. 0.0173) p=0.753 r2=0.002 n=47
+      bounded statement: spend growth neither targets need nor predicts condition change;
+      no detectable need-tracking between prefectures (the England-style boundary result).
+
+[M3] BOUNDED COUNTERFACTUAL (illustrative; association, not causal rule replay)
+
+  panel estimate (47 prefectures x 6 transitions, year FE):
+    dPoor = a + b log(spend per prefecture-managed bridge); b = +0.0010 (s.e. 0.0010, p=0.330), r2=0.055, n=282
+    a doubling of spend per bridge associates with +0.07 pp change in poor share over the following year.
+
+  VERDICT: the spend-condition elasticity is statistically indistinguishable from zero
+  (and of the wrong sign). The data therefore do NOT support a defensible rule
+  counterfactual at this scale — the same boundary as England (S=-0.0263, p=0.25).
+  What follows is an ARITHMETIC ILLUSTRATION, not evidence: because the sign of b is
+  unidentified, we run it with both +|b| and -|b|. The direction of the rule contrast
+  flips with the sign of an unidentified parameter — which is precisely why the
+  aggregate machine cannot adjudicate allocation rules.
+
+  national road-bridge spend 24,413 -> 26,064 億円, CAGR +1.32%/yr; horizon FY2025-FY2027, budget grows at CAGR.
+
+  three allocation rules under the same national budget path:
+  [sign +|b| (as estimated)] b = +0.0010
+  rule         mean poor 2027   Gini 2027  D1-D10 gap  vs observed Gini
+  observed              6.23%       0.291       3.08pp            +0.000
+  equal                 6.23%       0.293       3.19pp            +0.002
+  need                  6.23%       0.306       3.31pp            +0.015
+
+  [sign -|b| (expected direction if spend helped)] b = -0.0010
+  rule         mean poor 2027   Gini 2027  D1-D10 gap  vs observed Gini
+  observed              6.23%       0.295       3.31pp            +0.000
+  equal                 6.23%       0.293       3.19pp            -0.002
+  need                  6.23%       0.280       3.08pp            -0.015
+
+  sensitivity of the rule contrast (need minus observed Gini; |b| scaled 0.5x/1.5x,
+  growth 0% / observed):
+    |b| x0.5, g=0      : need-observed = +0.007 (b>0) / -0.007 (b<0)
+    |b| x0.5, g=1.3%   : need-observed = +0.007 (b>0) / -0.007 (b<0)
+    |b| x1.0, g=0      : need-observed = +0.015 (b>0) / -0.015 (b<0)
+    |b| x1.0, g=1.3%   : need-observed = +0.015 (b>0) / -0.015 (b<0)
+    |b| x1.5, g=0      : need-observed = +0.022 (b>0) / -0.022 (b<0)
+    |b| x1.5, g=1.3%   : need-observed = +0.022 (b>0) / -0.022 (b<0)
+
+  HONEST LABELS: pooled association, cumulative-window stock, no facility panel, no
+  segment rules, no within-prefecture reallocation; mechanical shared-denominator and
+  rurality channels not fully excluded (income stratification only). Because the
+  elasticity is unidentified, the illustration cannot rank the rules; the defensible
+  aggregate deliverable is the exposure result in [M2], not the simulation.
+
+[M4] WHAT THE AGGREGATE MACHINE CAN AND CANNOT SIMULATE
+  can    : (i) reproduce the seven-snapshot stock panel and its income gradient;
+           (ii) quantify the observed between-prefecture spend-condition association
+                (levels and growth, per bridge and per km);
+           (iii) run budget-capped rule contrasts at prefecture granularity under an
+                estimated spend-condition elasticity (illustrative);
+           (iv) serve as the second aggregate boundary unit (after England) and the only
+                inspection-regime asset class (bridges).
+  cannot : (i) replay any segment-level allocation rule (no facility event panel);
+           (ii) identify a causal spend->condition response (no exogenous budget shift;
+                inspection-count and repair-commencement definitions shift across years);
+           (iii) separate 市町村 from 都道府県 management inside a prefecture;
+           (iv) observe bridge repair recorded as 普通建設事業費 at road-versus-bridge
+                granularity (維持補修費 bridge line is small: see [M1]).

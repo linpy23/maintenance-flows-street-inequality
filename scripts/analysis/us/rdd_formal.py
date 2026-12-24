@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-rdd_formal.py — Paper 18 正式计量补充（2026-10-19）
+rdd_formal.py — 正式计量补充（2026-10-19）
 ====================================================
-任务（对应分析任务单"正式计量"）：
+任务：
   1) IK(2012) 最优带宽 + 局部线性 RDD：SF 维修率（2020-2026 是否维修）在 HOLC C-D 边界的断点
      运行变量 = 路段质心到 C-D 边界的最小带符号距离（D 侧为正，投影 EPSG:26910，米）
   2) Bai-Perron(1998/2003) 风格 1-断点 sup-F 检验：SF Gini 序列（sf_gini_series_definitive.csv）
@@ -41,9 +41,9 @@ import geopandas as gpd
 import shapely
 from scipy import stats
 
-BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')), 'data\\raw'
+BASE = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')), 'data', 'raw')
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(BASE), "processed")
 OUT_TXT = PROC + r"\rdd_formal_out.txt"
 EPSG = "EPSG:26910"  # UTM zone 10N (SF), meters
 RNG = np.random.default_rng(20261019)
@@ -57,7 +57,7 @@ def P(*a):
 # Part A: IK 带宽 + 局部线性 RDD（SF 维修率 @ C-D 边界）
 # ============================================================
 P("=" * 78)
-P("rdd_formal.py 正式计量输出 (2026-10-19)  脚本: scripts/rdd_formal.py")
+P("rdd_formal.py 正式计量输出 (2026-10-19)  脚本: scripts/analysis/us/rdd_formal.py")
 P("=" * 78)
 P()
 P("【A. IK 最优带宽 + 局部线性 RDD：SF 维修率 @ HOLC C-D 边界】")

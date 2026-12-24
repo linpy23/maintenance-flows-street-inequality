@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-counterfactual_cost.py — SF DOLLAR-BUDGET counterfactual (Paper 18, cost layer)
+counterfactual_cost.py — SF DOLLAR-BUDGET counterfactual (cost layer)
 
 Tests the engineering orthodoxy — "best-first preventive maintenance wins per
 dollar because worst-first buys expensive reconstruction of bad roads" —
@@ -65,7 +65,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 sys.path.insert(0, os.path.join(BASE, 'scripts'))
 import counterfactual_sf as cf  # noqa: E402  (count-budget machine, same data)
 
@@ -312,7 +312,7 @@ def main():
 
     E = estimate()
     P('=' * 78)
-    P('DOLLAR-BUDGET COUNTERFACTUAL (SF) — Paper 18 cost layer')
+    P('DOLLAR-BUDGET COUNTERFACTUAL (SF) — cost layer')
     P('=' * 78)
     P('')
     P('UNIT COSTS (USD / lane-mile, base case)')

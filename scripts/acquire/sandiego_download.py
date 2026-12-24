@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-sandiego_download.py — San Diego 铺路数据与公平政策文件下载脚本（Paper 18, 第三波 SD 公平政策对比）
+sandiego_download.py — San Diego 铺路数据与公平政策文件下载脚本（SD 公平政策对比）
 
 用途：
     1. 从 data.sandiego.gov 门户下载三类铺路数据（PCI 评估快照、路段几何、计划维修项目）；
@@ -32,8 +32,8 @@ from datetime import datetime
 from pathlib import Path
 
 PROXY = os.environ.get("SANDIEGO_PROXY", "http://127.0.0.1:7897")
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Paper18-data-collection"
-BASE = Path(__file__).resolve().parents[1]
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) data-collection"
+BASE = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE / "data" / "raw" / "sandiego"
 MANIFEST = DATA_DIR / "manifest.md"
 
@@ -165,7 +165,7 @@ def write_manifest():
     A = L.append
     A("# San Diego 铺路数据与公平政策 — 下载清单 (manifest)\n")
     A(f"- 下载时间（本次生成）：{ts}")
-    A(f"- 下载方式：经本机代理 {PROXY or '（直连）'}；脚本 `scripts/sandiego_download.py`")
+    A(f"- 下载方式：经本机代理 {PROXY or '（直连）'}；脚本 `scripts/acquire/sandiego_download.py`")
     A("- 平台说明：data.sandiego.gov 已由 Socrata 迁移为 Hugo 静态目录 + seshat.datasd.org 文件托管"
       "（2026-10 观察）；文件清单以各数据集页为准，无 Socrata rows API。\n")
     A("## 1. Pavement Condition Assessment（路面状况，PCI）\n")

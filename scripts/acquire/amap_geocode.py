@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-amap_geocode.py — 高德 Web 服务地理编码（Paper 18 中国层）
+amap_geocode.py — 高德 Web 服务地理编码（中国层）
 任务 A：ccgp 道路名地理编码；任务 B：北京背街小巷地理编码。
 断点续跑：已编码地址（含失败）存 state JSON，重跑不重复请求。
 用法：
@@ -19,7 +19,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent.parent          # 项目根目录
+BASE = Path(__file__).resolve().parent.parent.parent          # 项目根目录
 DATA_RAW = BASE / "data" / "raw" / "cn"
 DATA_PROC = BASE / "data" / "processed"
 CONFIG = BASE / "config_local.json"

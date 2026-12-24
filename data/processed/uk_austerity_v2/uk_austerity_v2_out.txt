@@ -1,0 +1,177 @@
+##############################################################################
+# UK austerity DiD — V2 upgrade (grant exposure / IMD2010 / Conley / k=-3)
+# seed 20261116; RI 10000; wild bootstrap 9999; 2026-11-16
+##############################################################################
+[V1] authority panel (150, 97); untouched v1 outputs under data/processed/uk_austerity/
+[XWALK] matched rows 354; distinct modern GSS 354; name-key entries 354 (collisions: 0)
+
+[GRANT-2010] settlement 2010-11 breakdown (formula grant, R-code)
+  R rows 432; England total 28995.5 £m (anchor 28,995.5)
+
+[POP-2010] head1011 settlement population
+  R rows 431
+
+[SFA-2015] FINAL settlement 2015-16 Spending Power workbook (SFA column)
+  R rows 384; England SFA 2015-16 20832.539 £m (anchor 20,832.539); Adjusted SFA 2014-15 24112.195 £m; SFA 1-yr change -13.6%
+
+[POP-2015] ONS mid-2015 LAD estimates + county sums via LTLA17->UTLA17
+  LAD pops 326; county pops 27 (Kent 647,238); England LAD sum = 54,786,327
+
+[D_GRANT] construction (R-code bridge; negative per-capita change)
+  coverage 141/150; with £/capita 2010 mean 506.0, 2015 mean 392.0
+  ANCHOR Hartlepool: FG2010 51.5222 £m (51.5222), SFA2015 48.5429 (48.5429), pop2010 92,935, pop2015 92,493
+  no-D_grant codes (9): ['E06000058', 'E06000059', 'E06000060', 'E06000061', 'E06000062', 'E06000063', 'E06000064', 'E06000065', 'E06000066']
+
+[IMD2010] LSOA population-weighted aggregation (validation vs File 10 / county summaries)
+  File10 326: score corr 1.000000, max|diff| 0.004040
+  counties 27: match 27, corr 1.000000, max|diff| 0.000255
+  merged to universe: score 127/150; county-level 20
+  corr(IMD2010, IMD2019 imd_mean) = 0.933 (n=107)
+
+[CENTROIDS] 353 rows; universe coverage 141/150
+
+[RDC-2007] archived 2011-vintage RDC0120 (principal/A-road %red), FYE2007 extension
+  identity FYE2008-2010 old vs modern: 413 values, 0 diffs, max|diff| 0.0
+  FYE2007 available in universe: 132/150
+
+[SAMPLE] v1 main sample reconstructed: 132 (v1: 132); D_grant available 132
+  v2 estimation sample n=132
+  D_grant_pct by class（diagnostic: two-tier counties vs the rest）:
+    CC: n= 20 median cut -12.0% mean -17.3% | 1-yr median +13.3%
+    LB: n= 29 median cut  14.6% mean +12.9% | 1-yr median +14.8%
+    MD: n= 35 median cut  14.0% mean +13.3% | 1-yr median +15.0%
+    UA: n= 48 median cut   7.3% mean  +6.3% | 1-yr median +14.6%
+  同制度 1 年剂量: mean 63.5 £/capita, median 63.0, SD 26.1; median % 14.6%
+  D_grant (£/capita): mean 47.8, median 37.8, SD 75.0, min -67.4, max 405.3
+  England 聚合（141 家加权）: gpc2010 369.3 -> gpc2015 338.3 £/capita = -8.4%
+  同制度 1 年口径（2014-15 adj SFA -> 2015-16 SFA, 141 家）: -14.4% £）
+  D_grant_pct: median 8.9%, p25 0.7%, p75 16.1%
+  corr(D_grant, D_gross outturn): Pearson +0.123, Spearman +0.087 (n=132)
+  corr(D_grant, D_nce outturn): Pearson +0.083, Spearman +0.115
+  D_grant 四分位平衡表:
+           pct_red_A_2010  imd2010_score  imd_mean  miles_2010  base_spend_lm  dY_A_0710
+D_grant_z                                                                               
+Q1                  5.000         15.384    15.544    2583.864          5.250     -2.267
+Q2                  5.424         20.301    21.146     909.488          6.993     -4.258
+Q3                  5.061         25.485    26.519     700.630          7.366     -5.781
+Q4                  7.424         32.534    29.189     485.303          8.101     -5.594
+
+==============================================================================
+[V2-PRIMARY] D_grant（z）→ dY_A(2010→2015)，顺序控制块，HC3
+  C1          : n=132 tau=+0.095 pp/SD (s.e. 0.183, p=0.602, CI [-0.263,+0.453]) R2=0.422
+  C2          : n=128 tau=+0.149 pp/SD (s.e. 0.192, p=0.439, CI [-0.228,+0.525]) R2=0.431
+  C2+IMD2010  : n=114 tau=-0.470 pp/SD (s.e. 0.296, p=0.113, CI [-1.051,+0.111]) R2=0.556
+  C2+IMD2019  : n=110 tau=-0.352 pp/SD (s.e. 0.235, p=0.134, CI [-0.812,+0.109]) R2=0.479
+  C4          : n=128 tau=+0.056 pp/SD (s.e. 0.194, p=0.772, CI [-0.324,+0.436]) R2=0.591
+  >> 主检验 C2: tau=+0.149 pp/SD; 残差 SD 1.99; MDE80 0.539 pp/SD
+
+[V2-RI] D_grant 的随机化推断（region×ruc3 层内，10,000 次）
+  grant_primary_C2        : n=128 strata=14 tau=+0.1486 (s.e. 0.1922) t=+0.77 HC3 p=0.439 RI p=0.327
+  grant_C2+IMD2010        : n=114 strata=11 tau=-0.4702 (s.e. 0.2964) t=-1.59 HC3 p=0.113 RI p=0.054
+  grant_S2                : n=121 strata=13 tau=+0.2809 (s.e. 0.1238) t=+2.27 HC3 p=0.023 RI p=0.027
+  grant_pretrend_0710     : n=125 strata=14 tau=-0.9204 (s.e. 0.3652) t=-2.52 HC3 p=0.012 RI p=0.078
+  grant_horserace_outturn : n=128 strata=14 tau=+0.1528 (s.e. 0.1963) t=+0.78 HC3 p=0.436 RI p=0.319
+
+[V2-S2-ROBUST] 年化双差对基线水平控制的敏感性（S2 = dY(10→15)/5 − dY(07→10)/3）
+  D_grant_z  pct2010                 : n=121 tau=+0.2809 pp/yr/SD (s.e. 0.1238, p=0.023)
+  D_grant_z  pct2007                 : n=121 tau=-0.0737 pp/yr/SD (s.e. 0.1197, p=0.538)
+  D_grant_z  both                    : n=121 tau=+0.0032 pp/yr/SD (s.e. 0.0391, p=0.936)
+  D_grant_z  pct2010+IMD19           : n=103 tau=+0.0339 pp/yr/SD (s.e. 0.1750, p=0.846)
+  D_gross_z  outturn dose, pct2010   : n=121 tau=-0.0667 pp/yr/SD (s.e. 0.1390, p=0.632)
+  v1 窗口径 (08-10 基线)     : n=123 tau=-0.1173 (s.e. 0.1429, p=0.412)
+  S1 + 预趋势控制(2007-10): tau=+0.016 (s.e. 0.195, p=0.936)
+
+[V2-MDE/EQUIV]（预指定界 ±0.5 pp/SD；主规格 C2）
+  D_grant C2: 95%CI [-0.228,+0.525]; 90%CI [-0.168,+0.465]; TOST ±0.5: EQUIVALENT; MDE80=0.539 pp/SD
+  绝对 D_grant: tau=+0.0020 pp per £/capita (s.e. 0.0026); MDE80=0.0072 pp per £/capita
+  百分口径: tau=+0.0121 pp per pp of %cut (s.e. 0.0096)
+
+[V2-1YR] 同制度 1 年剂量（Adjusted SFA 2014-15 → SFA 2015-16）等效性检验（C2）
+  n=128 tau=+0.491 pp/SD (s.e. 0.186, p=0.009); 90%CI [+0.184,+0.798]; TOST ±0.5: NOT established; MDE80=0.522
+  RI p=0.015 (n=128, strata=14); corr(D_grant, D_grant_1yr)=+0.713
+
+[V2-1YR-TIMING] 1 年剂量的时间对齐（剂量属 FYE2016；对齐结局 = dY_A FYE2015→16）
+  aligned FYE2015->16               : n=127 tau=-0.080 (s.e. 0.176, p=0.649, 90%CI [-0.369,+0.209])
+  de-linked 2010->15                : n=128 tau=+0.491 (s.e. 0.186, p=0.009, 90%CI [+0.184,+0.798])
+  2010->16 (ends in treatment year) : n=127 tau=+0.406 (s.e. 0.133, p=0.002, 90%CI [+0.187,+0.626])
+  pre-trend 2007->10                : n=125 tau=-1.314 (s.e. 0.396, p=0.001)
+  FYE2007 level                     : n=125 tau=+2.501 (s.e. 0.570, p=0.000)
+  corr(D_grant_1yr, IMD2010)=+0.927; corr(D_grant, IMD2010)=+0.715; corr(D_grant_1yr, pct_red_A_2010)=+0.323
+
+[V2-HORSERACE] D_grant 与 RO2 outturn 剂量同入模型（C2）
+  n=128 D_grant=+0.153 (s.e. 0.196, p=0.436); D_gross=-0.055 (s.e. 0.190, p=0.774)
+
+[V2-SECONDARY] 其他结局（D_grant z, C2）
+  dY_BC                   : n=118 tau=-0.1426 (s.e. 0.5342, p=0.790)
+  dY_A 2010-16 (aligned)  : n=127 tau=+0.2301 (s.e. 0.1589, p=0.148)
+  dY_A 2010-19            : n=127 tau=+0.0941 (s.e. 0.1824, p=0.606)
+  dY_A 2015-19            : n=127 tau=-0.0586 (s.e. 0.2328, p=0.801)
+  U-road diagnostic       : n= 96 tau=-0.3869 (s.e. 0.8587, p=0.652)
+  Gini contribution                 : n=128 tau=+0.00087 (s.e. 0.00104, p=0.400); pre-period slope -0.603 (p=0.000)
+  rank change                       : n=128 tau=+0.01631 (s.e. 0.01942, p=0.401); pre-period slope -0.603 (p=0.000)
+  convergence resid (2007->10 extrap.): n=121 tau=+0.96368 (s.e. 0.41627, p=0.021); pre-period slope -0.603 (p=0.000)
+
+[V2-PLACEBO] D_grant 的前趋势安慰剂（FYE2007 3 年前窗）
+  dY_A(2007→10)         : n=125 tau=-0.9204 (s.e. 0.3652, p=0.012); MDE80=1.023 pp/SD
+  pct_red_A FYE2007     : n=125 tau=+2.2168 (s.e. 0.3672, p=0.000); MDE80=1.029 pp/SD
+  dY_A(2008→10)         : n=127 tau=+0.2799 (s.e. 0.2513, p=0.265); MDE80=0.704 pp/SD
+
+[V2-PLACEBO-SAMPLE] D_grant 主检验的样本敏感性
+  no London           : n= 99 tau=+0.793 (s.e. 0.403, p=0.049)
+  no Derbyshire       : n=127 tau=+0.150 (s.e. 0.193, p=0.438)
+  strict balanced 77  : n= 71 tau=+0.656 (s.e. 0.400, p=0.101)
+  trim D_grant 1/99   : n=124 tau=+0.345 (s.e. 0.253, p=0.173)
+  leave-one-region-out: tau range [+0.072, +0.793] (full +0.149)
+  lane-mile WLS: tau=+0.522 (s.e. 0.300)
+  Cook's D top3: E06000046(0.092), E06000001(0.077), E08000003(0.066)
+
+[V2-CONLEY] 空间 SE（Bartlett 核，haversine，50/100/200 km；含 n/(n-k) 调整）
+  D_grant C2: HC3 s.e. 0.1922
+     50 km: coef=+0.149, Conley s.e. 0.222, 95%CI [-0.286,+0.583]
+    100 km: coef=+0.149, Conley s.e. 0.227, 95%CI [-0.295,+0.593]
+    200 km: coef=+0.149, Conley s.e. 0.226, 95%CI [-0.294,+0.591]
+  D_gross C2 (v1): HC3 s.e. 0.1921
+     50 km: coef=-0.044, Conley s.e. 0.147, 95%CI [-0.333,+0.244]
+    100 km: coef=-0.044, Conley s.e. 0.134, 95%CI [-0.306,+0.218]
+    200 km: coef=-0.044, Conley s.e. 0.094, 95%CI [-0.229,+0.141]
+
+[V2-EVENT] 事件研究 FYE2007–2019（k=−3..+9；LA FE + 年 FE；按当局聚类）
+  平衡面板（含 FYE2007）: 105 当局 × 13 年 = 1365 obs
+   [grant] et= -3:   +1.072 (s.e. 0.242)
+   [grant] et= -2:   -0.622 (s.e. 0.224)
+   [grant] et= -1:   -0.254 (s.e. 0.149)
+   [grant] et= +1:   -0.006 (s.e. 0.164)
+   [grant] et= +2:   +0.052 (s.e. 0.182)
+   [grant] et= +3:   +1.038 (s.e. 0.226)
+   [grant] et= +4:   +0.856 (s.e. 0.408)
+   [grant] et= +5:   -0.537 (s.e. 0.230)
+   [grant] et= +6:   -0.329 (s.e. 0.212)
+   [grant] et= +7:   -0.298 (s.e. 0.192)
+   [grant] et= +8:   -0.402 (s.e. 0.221)
+   [grant] et= +9:   -0.718 (s.e. 0.243)
+   [grant] 前导联合 Wald=29.12 (df=3, p=0.000); max|delta_lead|=1.072
+   [grant] RI max|t_lead|（10000 次）: t_obs=4.42, RI p=0.017
+   [grant] wild bootstrap Wald p=0.003
+   [outturn] et= -3:   +0.276 (s.e. 0.572)
+   [outturn] et= -2:   -0.297 (s.e. 0.360)
+   [outturn] et= -1:   -0.088 (s.e. 0.110)
+   [outturn] et= +1:   -0.401 (s.e. 0.152)
+   [outturn] et= +2:   -0.037 (s.e. 0.316)
+   [outturn] et= +3:   +0.249 (s.e. 0.289)
+   [outturn] et= +4:   +0.825 (s.e. 0.396)
+   [outturn] et= +5:   -0.275 (s.e. 0.427)
+   [outturn] et= +6:   -0.117 (s.e. 0.349)
+   [outturn] et= +7:   -0.310 (s.e. 0.374)
+   [outturn] et= +8:   -0.217 (s.e. 0.415)
+   [outturn] et= +9:   -0.301 (s.e. 0.494)
+   [outturn] 前导联合 Wald=1.01 (df=3, p=0.798); max|delta_lead|=0.297
+   [outturn] RI max|t_lead|（10000 次）: t_obs=0.83, RI p=0.797
+   [outturn] wild bootstrap Wald p=0.848
+
+[V2-ANCHORS]
+  Hartlepool FG2010 51.5222 / SFA2015 48.5429 (51.5222 / 48.5429)
+  England FG2010 28995.5 (28995.5) / SFA2015 20832.539 (20832.539)
+  D_grant coverage 141/150; sample n=132
+  identity FYE2008-10 old vs modern: 413 values, 0 diffs
+  IMD2010 validation: File10 326 exact; counties 27 exact
+  primary tau +0.149 (s.e. 0.192); TOST EQUIVALENT

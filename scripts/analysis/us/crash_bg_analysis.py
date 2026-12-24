@@ -33,7 +33,7 @@ from scipy.stats import spearmanr
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(BASE), "processed")
 TIGER = BASE + r"\acs\tiger\tl_2022_{st}_bg.shp"
 ACS_FILE = BASE + r"\acs\acs_income_bg.csv"
 

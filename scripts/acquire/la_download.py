@@ -137,8 +137,8 @@ def write_manifest(n_inv, n_ppp, n_bss):
     m = f"""# LA（对照城市）数据下载清单 — manifest
 
 - 下载时间（UTC+8）：{datetime.datetime.now():%Y-%m-%d %H:%M}
-- 下载方式：本机代理 http://127.0.0.1:7897（VPN 开）；脚本 scripts/la_download.py
-- 用途：Paper 18 第三波——San Diego 公平政策（CP 800-14, 2022-12）的 LA 无政策对照
+- 下载方式：本机代理 http://127.0.0.1:7897（VPN 开）；脚本 scripts/acquire/la_download.py
+- 用途：San Diego 公平政策（CP 800-14, 2022-12）的 LA 无政策对照
 
 ## 1. StreetsLA Inventory（路段级状况，GeoHub）
 
@@ -185,7 +185,7 @@ def write_manifest(n_inv, n_ppp, n_bss):
    （2015-09 建、2017-11 改，数值 PCI）返回 Invalid URL——已死。
    ⇒ LA 无 2016+2023 双快照 → 政策 DID（优先级 A）不可行；执行优先级 B（分配函数+收入分层）。
 3. LA County 06037 ACS 收入（B19013 BG 级）从 data/raw/acs/ 全国 .dat 缓存提取，
-   与 acs_income_bg.csv 同源同口径（脚本 scripts/la_acs_extract.py）。
+   与 acs_income_bg.csv 同源同口径（脚本 scripts/acquire/la_acs_extract.py）。
 """
     with open(f'{OUTDIR}/manifest.md', 'w', encoding='utf-8') as fh:
         fh.write(m)

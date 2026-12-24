@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
-"""figM6_crash — crash exposure is pro-poor in five of six US cities.
+"""figM5_bond_event — SF 2011 bond event study.
 
 Contract (five points):
-1. Core conclusion: in 5/6 US cities the poorest decile's crash rate
-   exceeds the richest (ratios 1.25x-6.7x; Pittsburgh reverses, 0.79x);
-   the five pro-poor cities' excess crash cost sums to ~$174.2M/yr, of
-   which only $0.02-0.30M/yr (<0.2%) is pavement-attributable.
-2. Evidence chain: a) paired D1-vs-D10 dumbbells per city with rate
-   ratios and Spearman statistics; b) monetization bars with the
-   pavement-attribution callout.
-3. Archetype: quantitative grid.
+1. Core conclusion: SF's 2011 repaving bond coincides with the data-driven
+   2012 breakpoint where the condition Gini flips from +1.87e-3/yr
+   divergence (1994-2012) to -4.17e-3/yr narrowing (2013-2025);
+   bond-era treated segments gain +19.1 PCI points (upper bound).
+2. Evidence chain: a) Gini series with piecewise fits, bond line and
+   shaded transition zone; b) segment-level DID bars; c) income-stratified
+   DID (+16.5 to +25.9, no gradient) and breakpoint validations.
+3. Archetype: quantitative grid with text validation block.
 4. Backend: Python/matplotlib exclusively.
 5. Export: PDF only (fonttype 42), Arial 6.5/7.5/9, 183 mm, white bg.
 
-Redesign: panel a becomes a paired lollipop (dumbbell) chart instead of
-double bars; value labels placed beside the dots.
+Redesign: bond/breakpoint lines unified as dashed verticals with a shaded
+transition zone; directional slope annotations in signal colors.
 """
 import sys
 from pathlib import Path
@@ -23,93 +23,153 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from fig_common import PROC, PALETTE, FS_BASE, W_MAIN, save_all, panel_label
+from fig_common import (BASE, PROC, RAW, PALETTE, FS_BASE, W_MAIN,
+                        save_all, panel_label)
 import matplotlib.pyplot as plt
 
 C_BLUE = PALETTE["blue_dark"]
+C_BLUE2 = PALETTE["blue_mid"]
+C_TINY = PALETTE["blue_tiny"]
 C_RED = PALETTE["sig_red"]
-C_TEAL = PALETTE["sig_green"]
-C_GOLD = "#C9A227"  # money bars: off the #484878 data family
+C_GREEN = PALETTE["sig_green"]
 C_DARK = PALETTE["n_dark"]
 C_MID = PALETTE["n_mid"]
 C_LIGHT = PALETTE["n_light"]
 
-d = pd.read_csv(PROC / "crash_decile_by_city.csv")
-s = pd.read_csv(PROC / "crash_decile_summary.csv").set_index("city")
-mon = pd.read_csv(PROC / "crash_monetization_v1.csv")
+# ---------- 1. Gini series ----------
+cache = PROC / "sf_gini_series_definitive.csv"
+if cache.exists():
+    rows = [(int(r.yr), int(r.n), float(r.gini)) for r in pd.read_csv(cache).itertuples()]
+else:
+    h = pd.read_csv(RAW / "sf" / "sf_pci_history.csv", low_memory=False,
+                    usecols=["pci_score", "pci_change_date"])
+    h["yr"] = pd.to_datetime(h["pci_change_date"], errors="coerce").dt.year
 
-TITLES = {"Austin": "Austin", "Seattle": "Seattle", "Denver": "Denver",
-          "SF": "San Francisco", "NYC": "New York City", "PGH": "Pittsburgh"}
+    def gini(x):
+        x = np.asarray(x, dtype=float)
+        x = x[~np.isnan(x)]
+        if len(x) < 2:
+            return np.nan
+        x = np.sort(x)
+        n = len(x)
+        return (2 * np.sum(np.arange(1, n + 1) * x) / (n * np.sum(x))) - (n + 1) / n
 
-mon5 = mon[mon.city != "PGH"].copy()
-mon5 = mon5.sort_values("cost_", ascending=False)
-total = mon5.cost_.sum()
-print(f"five-city total = {total:.1f}  (expect 174.2)")
-CITIES = list(mon5.city.values) + ["PGH"]  # both panels share one city order
-d1v, d10v, rho_v, p_v = [], [], [], []
-for city in CITIES:
-    sub = d[d.city == city].sort_values("decile")
-    d1v.append(sub.rate_per_mi_per_year.iloc[0])
-    d10v.append(sub.rate_per_mi_per_year.iloc[-1])
-    rho_v.append(s.loc[city, "spearman_rho"])
-    p_v.append(s.loc[city, "spearman_p"])
-d1v = np.array(d1v); d10v = np.array(d10v); rho_v = np.array(rho_v)
-print("D1 values:", dict(zip(CITIES, np.round(d1v, 2))))
-print("D10 values:", dict(zip(CITIES, np.round(d10v, 2))))
+    rows = []
+    for y in range(1994, 2026):
+        s = h[(h.yr == y) & (h.pci_score > 0)]["pci_score"]
+        if len(s) >= 1000:
+            rows.append((y, len(s), gini(s.values)))
+    rows = [r for r in rows if not np.isnan(r[2])]
+    pd.DataFrame(rows, columns=["yr", "n", "gini"]).to_csv(cache, index=False)
 
-fig = plt.figure(figsize=(W_MAIN, 2.9))
-gs_ = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.36,
-                       left=0.075, right=0.985, top=0.90, bottom=0.30)
+ys = np.array([r[0] for r in rows], dtype=float)
+gs = np.array([r[2] for r in rows])
 
-# ---- panel a: paired lollipops (D1 vs D10), six cities ----
+BREAK = 2012
+k1, b1 = np.polyfit(ys[ys <= BREAK], gs[ys <= BREAK], 1)
+k2, b2 = np.polyfit(ys[ys > BREAK], gs[ys > BREAK], 1)
+print(f"k1={k1:.3e} k2={k2:.3e}  (expect +1.87e-3 / -4.17e-3)")
+
+DID_BY_DEC = np.array([18.8, 18.0, 20.7, 17.4, 17.5, 19.0, 20.9, 25.9, 16.5, 22.2])
+print(f"DID by decile range: +{DID_BY_DEC.min():.1f} to +{DID_BY_DEC.max():.1f}"
+      "  (expect +16.5 to +25.9)")
+
+# ---------- figure ----------
+fig = plt.figure(figsize=(W_MAIN, 2.75))
+gs_ = fig.add_gridspec(1, 3, width_ratios=[1.62, 0.92, 1.06], wspace=0.34,
+                       left=0.07, right=0.985, top=0.90, bottom=0.16)
+
+# ---- panel a: Gini two-segment series ----
 ax = fig.add_subplot(gs_[0, 0])
-xpos = np.arange(6)
-for x, v1, v10 in zip(xpos, d1v, d10v):
-    ax.plot([x, x], [v1, v10], color=C_MID, lw=1.2, zorder=1,
-            solid_capstyle="round")
-ax.scatter(xpos, d1v, s=9, color=C_BLUE, edgecolor="none", zorder=3,
-           label="Poorest decile (D1)")
-ax.scatter(xpos, d10v, s=9, color="white", edgecolor=C_DARK, linewidth=0.9,
-           zorder=2, label="Richest decile (D10)")
-for x, city, r in zip(xpos, CITIES, d1v / d10v):
-    pv = s.loc[city, "spearman_p"]
-    p_txt = "p < 0.0001" if pv < 0.0001 else f"p = {pv:.4f}"
-    ax.text(x, -3.4, f"{r:.2f}×", ha="center", va="top", fontsize=6.5,
-            color=C_DARK, fontweight="bold")
-    ax.text(x, -6.6, f"ρ = {format(s.loc[city, 'spearman_rho'], '+.2f').replace('-', '\u2212')}\n{p_txt}",
-            ha="center", va="top", fontsize=6.5, color=C_MID)
-ax.set_xlim(-0.6, 5.6)
-ax.set_ylim(0, 30.5)
-ax.set_xticks(xpos)
-ax.set_xticklabels([TITLES[c] for c in CITIES], fontsize=6)
-ax.set_ylabel("Crashes per mile per year")
-ax.legend(loc="upper right", fontsize=6.5, bbox_to_anchor=(1.0, 1.0))
-ax.text(0.015, 0.985, "rate ratio (D1/D10) shown under each city",
-        transform=ax.transAxes, fontsize=6.5, ha="left", va="top",
-        color=C_DARK, style="italic")
+ax.axvspan(2010.5, 2013.5, color=C_TINY, alpha=0.8, zorder=0)
+ax.plot(ys, gs, marker="o", ms=3, lw=1.2, color=C_DARK, mfc="white",
+        mec=C_DARK, mew=0.8, clip_on=False, zorder=3)
+x1 = np.array([ys[ys <= BREAK].min(), BREAK])
+x2 = np.array([BREAK + 1, ys.max()])
+ax.plot(x1, k1 * x1 + b1, color=C_RED, lw=1.2, ls="-", zorder=2)
+ax.plot(x2, k2 * x2 + b2, color=C_GREEN, lw=1.2, ls="-", zorder=2)
+
+ax.axvline(2011, color=C_RED, lw=1.1, ls=(0, (3, 2)), zorder=1)
+# Bond text 1.5 mm left (0.84 units at 1.79 mm/unit)
+ax.text(2010.11, 0.209, "2011 bond\npassage ($248M)", color=C_RED,
+        fontsize=FS_BASE, ha="right", va="top")
+ax.axvline(2012, color=C_MID, lw=0.9, ls=(0, (5, 3)), zorder=1)
+# Breakpoint text 6 mm up (total 0.0839 units)
+ax.text(2012.25, 0.2189, "breakpoint 2012", color=C_MID, fontsize=FS_BASE,
+        ha="left", va="top")
+
+ax.text(2001.0, k1 * 2001 + b1 + 0.013,
+        "k$_{1}$ = +1.87×10$^{-3}$ yr$^{-1}$\n(diverging)",
+        fontsize=FS_BASE, ha="center", va="bottom", color=C_RED)
+# k2 block 1 mm more right
+ax.text(2019.62, k2 * 2018.5 + b2 - 0.0294,
+        "k$_{2}$ = −4.17×10$^{-3}$ yr$^{-1}$\n(narrowing)",
+        fontsize=FS_BASE, ha="center", va="top", color=C_GREEN)
+
+ax.set_xlim(1992.5, 2026.8)
+ax.set_ylim(0.085, 0.225)
+ax.set_xticks(range(1995, 2026, 5))
+ax.set_xlabel("Year")
+ax.set_ylabel("Gini of pavement condition (PCI)")
 panel_label(ax, "a", x=-0.11, y=1.05)
 
-# ---- panel b: monetization ----
+# ---- panel b: segment-level DID ----
 axb = fig.add_subplot(gs_[0, 1])
-xpos2 = np.arange(len(mon5))
-axb.bar(xpos2, mon5.cost_.values, width=0.55, color=C_GOLD, edgecolor="none")
-for x, v in zip(xpos2, mon5.cost_.values):
-    axb.text(x, v + 1.2, f"{v:.1f}", ha="center", va="bottom", fontsize=FS_BASE)
-axb.set_xticks(xpos2)
-axb.set_xticklabels([TITLES[c] for c in mon5.city.values], fontsize=6)
-axb.set_xlim(-0.55, len(mon5) - 0.45)
-axb.set_ylim(0, 66)
-axb.set_ylabel("Excess crash cost of poorest decile\n(US$M per year, upper bound)")
-# Sum block at upper right; Pittsburgh block 2 mm
-# below it (line height 9.0 pt = 0.072 of the 125.3 pt panel; sum bottom
-# 0.985 - 0.072 = 0.913; 2 mm = 0.045 -> Pittsburgh top 0.868)
-axb.text(0.98, 0.985,
-         f"sum ≈ US${total:.1f}M per year (upper bound)",
-         transform=axb.transAxes, fontsize=FS_BASE, ha="right", va="top",
-         color=C_DARK)
-axb.text(0.98, 0.8706, "Pittsburgh: −2.9 (negative; excluded)",
-         transform=axb.transAxes, fontsize=6.5, ha="right", va="top",
-         color=C_MID)
-panel_label(axb, "b", x=-0.11, y=1.05)
+cats = ["Treated", "Control"]
+pre = [60.2, 60.1]
+post = [81.5, 62.4]
+# Groups centred on the axes centre (1.35), gap +3 mm (1.44 units =
+# 10.26 mm at 7.12 mm/unit).
+xpos = np.array([0.48, 2.22])
+w = 0.30
+b1_ = axb.bar(xpos - w / 2, pre, w, color=C_LIGHT, edgecolor=C_MID,
+              linewidth=0.6, label="Pre (2010–13)")
+b2_ = axb.bar(xpos + w / 2, post, w, color=C_BLUE, edgecolor=C_DARK,
+              linewidth=0.6, label="Post (2019–25)")
+for bars, vals in [(b1_, pre), (b2_, post)]:
+    for bar, v in zip(bars, vals):
+        xc = bar.get_x() + bar.get_width() / 2
+        if v < 61:
+            # pre labels above their bars, right-aligned clear of the tall
+            # post bars
+            xoff = -(w / 2 + 0.05) + 0.1405
+            axb.text(xc + xoff, v + 1.5, f"{v:.1f}", ha="right",
+                     va="bottom", fontsize=FS_BASE)
+        else:  # post labels: centered above their bars
+            xoff = 0.562 if v == 62.4 else 0.0  # 62.4 label +4 mm right
+            axb.text(xc + xoff, v + 1.5, f"{v:.1f}", ha="center",
+                     va="bottom", fontsize=FS_BASE)
+# Arrow follows the Control post bar (2.37); DID
+# block 2 mm lower (bottom 81.50 = the arrow top); legend upper right,
+# anchor 1.095 so its text bottom (92.5) clears the DID block — the legend
+# then floats at the panel-title height on the right, page height unchanged.
+axb.annotate("", xy=(2.37, 81.5), xytext=(2.37, 62.4),
+             arrowprops=dict(arrowstyle="<->", color=C_RED, lw=0.9))
+axb.text(2.37, 81.50, "DID = +19.1\n(upper bound)", color=C_RED,
+         fontsize=FS_BASE, ha="center", va="bottom")
+axb.set_xlim(-1.1, 3.8)
+# Centred under their groups (the old ha/offset
+# push-out was for the pre-widening tight layout; now 3.8 mm apart)
+axb.set_xticks(xpos)
+axb.set_xticklabels(cats, fontsize=FS_BASE)
+axb.set_ylim(0, 102)
+axb.set_yticks([0, 25, 50, 75, 100])
+axb.set_ylabel("Segment PCI (mean)")
+axb.legend(loc="upper right", bbox_to_anchor=(1.0, 1.095), fontsize=6.5)
+panel_label(axb, "b", x=-0.18, y=1.05)
+
+# ---- panel c: income-stratified DID ----
+axc = fig.add_subplot(gs_[0, 2])
+dec = np.arange(1, 11)
+axc.bar(dec, DID_BY_DEC, width=0.6, color=C_BLUE2, edgecolor="none", zorder=3)
+axc.axhline(19.1, color=C_DARK, lw=0.8, ls=(0, (3, 2)), zorder=2)
+axc.text(9.6, 27.5, "all-sample DID +19.1", fontsize=6.5, ha="right",
+         va="bottom", color=C_DARK)
+axc.set_xlim(0.4, 10.6)
+axc.set_ylim(0, 32)
+axc.set_xticks([1, 5, 10])
+axc.set_xlabel("Income decile (1 = poorest)")
+axc.set_ylabel("Income-stratified DID\n(PCI points)")
+panel_label(axc, "c", x=-0.16, y=1.08)
 
 save_all(fig, "Fig_6")

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """A7 英国面板 v2：B/C 路（rdc0120 B_and_C）与 U 未分级路（rdc0130）同口径复算
    截面 ρ(FYE2025 %red × IMD 收入得分) + 跨 LA Gini 时序斜率 + 按 Region 分地区 Gini 趋势
-   （与 v1 A 路同管线：scripts/uk_panel_v1.py；城乡分类：本地无 RUC 字段 → 跳过并注明）
+   （与 v1 A 路同管线：scripts/analysis/uk/uk_panel_v1.py；城乡分类：本地无 RUC 字段 → 跳过并注明）
 """
+import os
 import pandas as pd
 import numpy as np
 import glob
@@ -10,7 +11,7 @@ from scipy.stats import spearmanr
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw//uk'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(os.path.dirname(BASE)), "processed")
 out = []
 def log(s):
     out.append(str(s)); print(s)

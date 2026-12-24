@@ -1,7 +1,7 @@
 # Data Manifest — ACS 2022 5-Year (Block Group) & TIGER 2022 Block Groups
 
 下载时间（本地 UTC+8）：2026-09-28 13:26–13:56
-用途：Paper 18 - NC equity trap（仅数据获取与保存，未做任何分析）
+用途：道路维护公平研究（仅数据获取与保存，未做任何分析）
 
 ## 1. ACS 数据：acs_income_bg.csv
 
@@ -67,7 +67,7 @@
 - 数据来源：与 §1 完全相同的三张全国 .dat 文件（本机 data/raw/acs
 - NAME 构造：tract code 按 TIGERweb BASENAME 同规则（`101.01` 式）+ "San Diego County, California"（与前序 CSV 同格式）
 - 数值说明：104 个 B19013_001E 哨兵值 −666666666、30 个 250001 顶码（与其它县同口径，未清洗）
-- 提取脚本：scripts/acs_sandiego_extract.py
+- 提取脚本：scripts/acquire/acs_sandiego_extract.py
 
 ## 3. 原始来源 URL（provenance）
 

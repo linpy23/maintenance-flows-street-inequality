@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """HOLC 六城 C-D 边界事故率断点 v2 —— 正式估计 + 安慰剂 + 平衡表 (Task A / blocker A3)
 
-复用 scripts/holc_buffer_pipeline.py 的边界构建逻辑：
+复用 scripts/acquire/holc_buffer_pipeline.py 的边界构建逻辑：
   - 各等级 union 后取线性交集 = 共享边界；带宽 50/100/200/300 m（度数近似，同 pipeline 口径）
   - 路段质心落入双侧带（C 侧 = C∩band−D；D 侧 = D∩band−C）
 结果变量：事故率（起/英里/年）
@@ -30,7 +30,7 @@ from shapely.geometry import box
 from pyproj import Geod
 from scipy.stats import ttest_ind, chi2_contingency, binomtest
 
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 BASE = os.path.join(ROOT, "data", "raw")
 PROC = os.path.join(ROOT, "data", "processed")
 HOLC_DIR = os.path.join(BASE, "holc")

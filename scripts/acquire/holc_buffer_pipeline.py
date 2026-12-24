@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-holc_buffer_pipeline.py  (Paper 18, first-wave spatial prep)
+holc_buffer_pipeline.py  (spatial prep)
 =============================================================
 Build HOLC grade-boundary buffers and count road segments on each side.
 
@@ -30,7 +30,7 @@ Notes on condition fields (raw values, per project convention):
             (Failed=0, Very Poor=1, Poor=2, Fair=3, Good=4, Excellent=5)   (0-5)
   austin    RIDE_COMFORT_INDEX non-null           (0-5)
 
-Run from anywhere:  python scripts/holc_buffer_pipeline.py
+Run from anywhere:  python scripts/acquire/holc_buffer_pipeline.py
 """
 
 import os
@@ -43,7 +43,7 @@ import geopandas as gpd
 import shapely
 from shapely import get_parts
 
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 BASE = os.path.join(ROOT, "data", "raw")
 HOLC_DIR = os.path.join(BASE, "holc")
 OUT_CSV = os.path.join(ROOT, "data", "processed", "holc_buffer_samples.csv")

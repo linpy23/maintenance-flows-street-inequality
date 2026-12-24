@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 ccgp_full_collector.py — 中国政府采购网（ccgp）京沪道路维修合同 全量采集器
-Paper 18 / 第三波 M3 全量采集（2026-10-18）
+全量采集（2026-10-18）
 
-合规采集姿势（2026-10-17 侦察 + 本脚本实测）：
+合规采集姿势（2026-10-17 实测）：
   - 真实浏览器（专用 Chrome 实例，--remote-debugging-port=9222，--no-proxy-server
     国内直连）逐页**导航** + 在页面内仅做 DOM 解析（绝不 fetch/XHR 循环）
   - 每次导航间隔 >=10s（实际 10-14s + 页面加载时间），宁可慢不可封
@@ -50,7 +50,7 @@ except ImportError:
     print("缺少 websocket-client：pip install websocket-client -i https://pypi.tuna.tsinghua.edu.cn/simple")
     sys.exit(2)
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[2]
 OUTDIR = BASE / "data" / "raw" / "cn" / "ccgp"
 OUTDIR.mkdir(parents=True, exist_ok=True)
 CSV_PATH = OUTDIR / "ccgp_full_collection.csv"
@@ -106,7 +106,7 @@ def build_url(kw, year, zid, page):
 
 
 # ---------------------------------------------------------------------------
-# CDP 客户端（直连 websocket，不经 web-access 代理，规避其 /navigate 挂起问题）
+# CDP 客户端（直连 websocket）
 # ---------------------------------------------------------------------------
 class Cdp:
     def __init__(self):
@@ -549,7 +549,7 @@ def write_manifest(st):
               "- 相邻导航间隔 ≥10s（实际 10–14s + 加载时间）；封禁即停 ≥26 分钟，期间不重试",
               "- 详情页仅对「道路名提取」非空行补采",
               "", f"## 脚本", "",
-              f"- `scripts/ccgp_full_collector.py`（CDP websocket 直连，断点续传）",
+              f"- `scripts/acquire/ccgp_full_collector.py`（CDP websocket 直连，断点续传）",
               ""]
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))

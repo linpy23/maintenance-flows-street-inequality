@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """Wave 1.1 可行性验证：Seattle SURFACEDATE 面板重建 v1（供学生 A 参考的模板）"""
+import os
 import pandas as pd
 import numpy as np
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(BASE), "processed")
 out = []
 
 s = pd.read_csv(BASE + r"\seattle\seattle_streets.csv", low_memory=False)

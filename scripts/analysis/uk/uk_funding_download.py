@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Paper 18 第二波补强：英国地方当局道路资金与路长数据下载（评估英国版 beta 的可行性）
+"""英国地方当局道路资金与路长数据下载（评估英国版 beta 的可行性）
 
 三个数据集（全部英格兰口径，逐当局逐年）：
   1. RO2 收入支出（Highways and Transport Services，含各维修科目线）：
@@ -34,7 +34,7 @@ from datetime import datetime, timezone
 
 
 def retry_open(fn, tries=4, delay=2.0):
-    """ShareCache 同步/杀软会对刚写入的文件瞬时加锁，读失败重试。"""
+    """刚写入的文件可能被同步盘或杀毒软件瞬时加锁，读失败时重试。"""
     for i in range(tries):
         try:
             return fn()
@@ -43,10 +43,10 @@ def retry_open(fn, tries=4, delay=2.0):
                 raise
             time.sleep(delay)
 
-BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')), 'data\\raw\\uk\\funding'
+BASE = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')), 'data', 'raw', 'uk', 'funding')
 
 PROXY = "http://127.0.0.1:7897"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Paper18-uk-funding/1.0"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) uk-funding/1.0"
 GOV = "https://www.gov.uk"
 
 # ---------------- 来源页清单（从 collections 页面人工核对，2026-10-25） ----------------

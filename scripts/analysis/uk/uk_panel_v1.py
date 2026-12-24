@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
-"""M2.3 英国 DfT 面板 v1：~150 当局 %red × 剥夺指数（RQ1/RQ3 的 25 倍横截面复制）"""
+"""英国 DfT 面板 v1：~150 当局 %red × 剥夺指数（RQ1/RQ3 的 25 倍横截面复制）"""
+import os
 import pandas as pd
 import numpy as np
 import glob
 from scipy.stats import spearmanr
 
-BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')), 'data\\raw\\uk'
+BASE = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')), 'data', 'raw', 'uk')
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(os.path.dirname(BASE)), "processed")
 out = []
 
 def gini(x):

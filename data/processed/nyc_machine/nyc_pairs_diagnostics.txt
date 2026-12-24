@@ -1,0 +1,7 @@
+# Deterioration-pair diagnostics, exact construction of scripts/analysis/counterfactual/nyc_machine.py STEP C
+# (standalone replication run 2026-11-16; pair count matches nyc_machine_out.txt)
+pairs (250-550 d, no PAVING event between): 222988
+share with loss>0: 0.5551
+among drop pairs: median 8.05, p75 15.51 grid pts/yr
+share of ALL pairs with loss>=15: 0.1451; loss>=30: 0.0233
+events on segments outside the 2018 stock: 25983 / 50656 = 51.3%

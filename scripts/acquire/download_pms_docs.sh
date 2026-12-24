@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # 四城 PMS 评分公式文档下载脚本（2026-10-17 实测可用链接归档）
 # 用法：bash download_pms_docs.sh
-# 网络：国际站点需本机代理；部分站点反爬，curl 失败时用浏览器会话（web-access CDP）兜底，见注释。
+# 网络：国际站点需本机代理；部分站点反爬，curl 失败时用浏览器会话（CDP）兜底，见注释。
 set -u
 PROXY="http://127.0.0.1:7897"
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')), 'data', 'raw', 'pms_docs'
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/data/raw/pms_docs"
 
 mkdir -p "$BASE"/{sf,nyc,seattle,pgh}
 
@@ -53,7 +53,7 @@ dl "https://web.archive.org/web/20250911211525if_/https://www.seattle.gov/docume
 
 # ---- Pittsburgh ----
 # pittsburghpa.gov 全站 Akamai 反爬：curl（含代理+UA）对 HTML/PDF 均返回 539B Access Denied。
-# 下列链接 curl 可能失败，需 web-access CDP（用户 Chrome 后台 tab 同源 fetch）或 Jina 兜底。
+# 下列链接 curl 可能失败，需浏览器 CDP（Chrome 后台 tab 同源 fetch）或 Jina 兜底。
 dl "https://www.pittsburghpa.gov/files/assets/city/v/1/controller/documents/performance-audits/18831_domi_final_audit_w_es_and_toc.pdf" \
    "$BASE/pgh/18831_domi_final_audit_w_es_and_toc.pdf"
 dl "https://web.archive.org/web/20120619100141if_/http://apps.pittsburghpa.gov/mayor/pavingPlan2012.pdf" \

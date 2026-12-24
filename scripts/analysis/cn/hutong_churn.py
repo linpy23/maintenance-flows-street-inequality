@@ -9,6 +9,7 @@
 2023Q2（84 条降档）名单缺失：街巷级跳过；官方分区数入区级表；
   2023Q3 的 4 条"不予复档"给出 4 个 2023Q2 降档的街巷级事件（虚拟，标注）。
 """
+import os
 import csv
 import re
 from collections import defaultdict, Counter
@@ -16,7 +17,7 @@ from difflib import SequenceMatcher
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw//cn//beijing_hutong'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(BASE))), "processed")
 
 QUARTERS = ["2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4",
             "2025Q1", "2025Q2", "2025Q3"]
@@ -250,7 +251,7 @@ out = []
 A = out.append
 A("=" * 100)
 A("北京背街小巷 降档-复档 churn 矩阵（11 季度面板 2023Q1–2025Q3）")
-A("脚本 scripts/hutong_churn.py 生成；键 = 区+街道名（名称归一：去空白、全角括号/字母数字转半角）")
+A("脚本 scripts/analysis/cn/hutong_churn.py 生成；键 = 区+街道名（名称归一：去空白、全角括号/字母数字转半角）")
 A("=" * 100)
 
 A("")

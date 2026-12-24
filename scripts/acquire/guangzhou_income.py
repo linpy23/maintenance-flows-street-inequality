@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-guangzhou_income.py — 广州区级收入登记核对 + 流量×收入检验（Paper 18 第三波，2026-10-26）
+guangzhou_income.py — 广州区级收入登记核对 + 流量×收入检验（2026-10-26）
 
 收入来源：广州市统计年鉴2025 表8-2「全市各区居民人均可支配收入(2020-2024年)」第189页
 （全体居民口径，与京沪"居民人均可支配收入"同口径；已从官网全册 PDF 原文提取核对，
@@ -30,7 +30,7 @@ from pathlib import Path
 import pandas as pd
 from scipy import stats
 
-BASE = Path(__file__).resolve().parent.parent
+BASE = Path(__file__).resolve().parent.parent.parent
 RAW_INCOME = BASE / "data" / "raw" / "cn" / "income" / "guangzhou_district_income.csv"
 RAW_FLOW = BASE / "data" / "raw" / "cn" / "guangzhou" / "ccgp_guangzhou_district_flow.csv"
 RAW_ROWS = BASE / "data" / "raw" / "cn" / "guangzhou" / "ccgp_guangzhou.csv"

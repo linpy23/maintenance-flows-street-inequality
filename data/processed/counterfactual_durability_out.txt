@@ -1,6 +1,6 @@
 ====================================================================================
 DOLLAR-BUDGET COUNTERFACTUAL WITH DURABILITY + LIFE-CYCLE COSTING (SF)
-Paper 18 cost layer v2 — extends counterfactual_cost.py (equal-life machine)
+Cost layer v2 — extends counterfactual_cost.py (equal-life machine)
 ====================================================================================
 
 SERVICE LIVES (years; public literature, accessed 2026-10-25/26):

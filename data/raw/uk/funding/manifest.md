@@ -1,6 +1,6 @@
 # manifest.md — 英国地方当局道路资金与路长数据（UK funding/lengths，β 反事实可行性）
 
-- 下载时间：2026-10-25（脚本：scripts/uk_funding_download.py，直连 gov.uk，失败自动回退本机代理）
+- 下载时间：2026-10-25（脚本：scripts/analysis/uk/uk_funding_download.py，直连 gov.uk，失败自动回退本机代理）
 - 下载明细（文件名→URL→SHA-256→sheet 结构）：本目录 `_download_report.json`（机器可读）
 - 目的：评估能否构造英国版 β（当局级维护投资 ÷ 重置价值）。**结论：可以**（见文末）。
 

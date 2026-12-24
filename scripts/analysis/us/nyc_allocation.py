@@ -39,7 +39,7 @@ import geopandas as gpd
 from shapely.strtree import STRtree
 from pyproj import Transformer
 
-ROOT = Path(r"the project root")
+ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "data" / "raw" / "nyc"
 PROC = ROOT / "data" / "processed"
 OUT = PROC / "nyc_allocation_out.txt"

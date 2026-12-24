@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-counterfactual_sf.py — SF counterfactual machine (Paper 18 flagship upgrade, core task)
+counterfactual_sf.py — SF counterfactual machine (core task)
 
 Four steps on data/raw/sf/sf_pci_history.csv:
   Step 1  Pre-treatment PCI event linkage (adversarial re-estimate of the "82-95th pct" claim)
@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 RAW = os.path.join(BASE, 'data', 'raw', 'sf', 'sf_pci_history.csv')
 OUT_TXT = os.path.join(BASE, 'data', 'processed', 'counterfactual_out.txt')
 EVENT_CSV = os.path.join(BASE, 'data', 'processed', 'sf_treatment_preevent.csv')

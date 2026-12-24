@@ -1,6 +1,6 @@
 # manifest.md — English Indices of Deprivation 2019（IMD2019）
 
-- 下载时间：2026-10-17 22:11 中国标准时间（脚本：scripts/uk_dft_download.py）
+- 下载时间：2026-10-17 22:11 中国标准时间（脚本：scripts/acquire/uk_dft_download.py）
 - 来源页面：<https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019>（MHCLG 发布，2019-09-26；官方页面提供 CSV/xlsx/ods 多格式）
 
 ## File 7（LSOA 级全量，CSV，官方提供）

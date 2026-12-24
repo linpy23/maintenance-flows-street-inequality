@@ -3,25 +3,24 @@
 ccgp_detail_resume.py — ccgp 政府采购合同详情页续采（金额补采）
 
 合规姿势（命门，务必遵守）：
-- 真实浏览器导航（Chrome DevTools MCP navigate_page，或 web-access CDP Proxy /navigate）
-- 相邻导航间隔 >= 10s（由 scripts/ccgp_detail_extract.js 末尾 10.5s sleep 保证）
+- 真实浏览器导航（Chrome DevTools Protocol Page.navigate，或本地 CDP 代理 /navigate）
+- 相邻导航间隔 >= 10s（由 scripts/acquire/ccgp_detail_extract.js 末尾 10.5s sleep 保证）
 - 严禁页面内 fetch/XHR 循环；只做 DOM innerText 读取
 - 封禁判定：HTTP 200 + title 含「频繁访问」+ 体积 ~2.9KB（本脚本按 title 判）
   命中后停 >= 25 分钟再继续（用 detail_results/_block_log.jsonl 记录）
 - 每 10 条 flush 一次：把 detail_results/r_*.json 合并进 CSV（apply_results 幂等）
 
-运行流程（人工/Agent 驱动）：
+运行流程（人工驱动）：
 1. python ccgp_detail_resume.py build   # 重建队列 ccgp_detail_queue.json（含重试）
 2. python ccgp_detail_resume.py queue   # 打印队列摘要（控制台 GBK 乱码时看 JSON）
-3. 逐条：MCP navigate_page(url, timeout=25000) →
-        MCP evaluate_script(sourcePath=ccgp_detail_extract.js,
-                            filePath=detail_results/r_{idx}.json)
+3. 逐条：CDP Page.navigate(url) 导航 →
+        页面内执行 ccgp_detail_extract.js（结果写入 detail_results/r_{idx}.json）
 4. 每 10 条：python ccgp_detail_resume.py apply  # 合并进 CSV（utf-8-sig）
 5. 结束：python ccgp_detail_resume.py report     # 汇总完成率
 """
 import csv, json, os, re, shutil, sys
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(BASE, 'data', 'raw', 'cn', 'ccgp')
 CSV_PATH = os.path.join(DATA, 'ccgp_full_collection.csv')
 QUEUE_PATH = os.path.join(DATA, 'ccgp_detail_queue.json')

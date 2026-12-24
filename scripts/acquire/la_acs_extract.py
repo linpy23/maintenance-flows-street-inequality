@@ -3,7 +3,7 @@
 Extract ACS 2022 5yr block-group rows for Los Angeles County (06/037) from the
 same national Table-based Summary File .dat files cached in data/raw/acs/
 (provenance in data/raw/acs/manifest.md). Reuses the parser of
-scripts/acs_sandiego_extract.py; validates the cache by re-extracting SF 06/075
+scripts/acquire/acs_sandiego_extract.py; validates the cache by re-extracting SF 06/075
 and comparing value-by-value with the known-good acs_income_bg.csv, exactly like
 the San Diego run did.
 

@@ -1,0 +1,33 @@
+================================================================================================
+JAPAN 47-PREFECTURE AGGREGATE MACHINE — ANCHOR REPRODUCTION
+Machine universe (2nd aggregate unit)
+================================================================================================
+
+[A1] stock panel: 47 prefectures x 7 snapshots (locally managed bridges)
+snap  FY         judged S15 judged   mean% S15 mean     rho S15 rho      p         min (pref)         max (pref)
+r01   FY2019    657,784    657,784   9.26%    9.26%  -0.333  -0.333  0.022           滋賀県 4.5%          新潟県 21.6%
+r02   FY2020    646,999    646,999   8.64%    8.64%  -0.288  -0.288  0.049           滋賀県 3.9%          新潟県 20.3%
+r03   FY2021    660,802    660,802   8.41%    8.41%  -0.308  -0.308  0.035           宮崎県 3.3%          新潟県 18.8%
+r04   FY2022    661,104    661,104   8.07%    8.07%  -0.357  -0.357  0.014           宮崎県 2.9%          新潟県 16.9%
+r05   FY2023    661,073    661,073   7.72%    7.72%  -0.315  -0.315  0.031           宮崎県 2.6%          新潟県 15.5%
+r06   FY2024    661,281    661,281   7.27%    7.27%  -0.301  -0.301  0.040           宮崎県 2.4%          長野県 14.2%
+r07   FY2025    661,931    661,931   6.90%    6.90%  -0.295  -0.295  0.044           宮崎県 2.2%          長野県 14.0%
+  published: S15 judged totals and mean poor shares; rho = Spearman(poor_share, log income FY)
+  income FY per snapshot: r01->2019 ... r05->2023, r06/r07->2023 (SI convention)
+
+[A2] dynamics anchors (ED Fig. 4 published values)
+  cross-prefecture Gini: 0.227 -> 0.241 -> 0.240 -> 0.249 -> 0.253 -> 0.251 -> 0.250
+  Gini slope: +3.5760e-03/yr  p=0.013  r2=0.74  (published +3.6e-3/yr, p=0.013, r2=0.74; 0.227 -> 0.250)
+  beta-convergence r01->r07: beta=-0.354 p=1.06e-06 r2=0.41 | mean delta=-2.35pp (published beta=-0.354, p<0.0001, r2=0.41, mean -2.35pp)
+  rank persistence r01->r07: rho=+0.885 (published +0.885)
+  income-decile (FY2023 income) r01: D1 12.4%  D10 6.9%  gap 5.4pp
+  income-decile (FY2023 income) r07: D1 7.8%  D10 5.0%  gap 2.9pp
+  (published D1 12.4->7.8%, D10 6.9->5.0%, gap 5.4->2.9pp)
+
+[A3] repair-commencement anchors (per-prefecture PDFs, 地方公共団体 bridges)
+  r05 1巡目: national A=60,482 B/A=82.9% C/A=65.6% (published r05: 1巡目 83%/66%, 2巡目 47%/21%)
+  r05 2巡目: national A=49,315 B/A=47.3% C/A=21.0% (published r05: 1巡目 83%/66%, 2巡目 47%/21%)
+  r05 prefecture-mean 2巡目 B/A = 50.3% (published 50.3/60.5/70.9)
+  r06 prefecture-mean 2巡目 B/A = 60.5% (published 50.3/60.5/70.9)
+  r07 prefecture-mean 2巡目 B/A = 70.9% (published 50.3/60.5/70.9)
+  Tokyo r05 total judged = 5,369 (published 5,369): OK

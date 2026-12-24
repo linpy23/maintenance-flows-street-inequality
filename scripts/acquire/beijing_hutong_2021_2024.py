@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-beijing_hutong_2021_2024.py — 北京背街小巷 2021Q1–2024Q4 降档名单回溯采集（Paper 18 第三波）
+beijing_hutong_2021_2024.py — 北京背街小巷 2021Q1–2024Q4 降档名单回溯采集
 
 采集结论
 --------
@@ -27,7 +27,7 @@ import csv
 import os
 
 BASE_DIR = os.path.normpath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'raw', 'cn', 'beijing_hutong'))
+    os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'raw', 'cn', 'beijing_hutong'))
 
 SRC = {
     '2023Q1': 'https://bjrbdzb.bjd.com.cn/bjrb/mobile/2023/20230510/20230510_010/content_20230510_010_6.htm',

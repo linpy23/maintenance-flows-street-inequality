@@ -3,7 +3,6 @@
 """
 Download Mapping Inequality (HOLC redlining) data for six research cities.
 
-Project: Paper 18 - NC equity trap
 Data landing: data/raw/holc/{city}/
 
 Behaviour:
@@ -26,8 +25,8 @@ Network: direct egress is not available for international sites; requests go
 through the local proxy http://127.0.0.1:7897 (override with --proxy).
 
 Usage:
-  python scripts/holc_download.py                # all six cities
-  python scripts/holc_download.py --cities san_francisco,denver
+  python scripts/acquire/holc_download.py                # all six cities
+  python scripts/acquire/holc_download.py --cities san_francisco,denver
 """
 
 import argparse
@@ -369,7 +368,7 @@ def write_manifest(city_dir, city_key, cfg, file_rows, now, proxy):
       "paths now return the site's SPA fallback page and the Wayback "
       "Machine only ever archived two unrelated cities).  The shapefiles "
       "in this folder were therefore generated from the official GeoJSON "
-      "by scripts/holc_download.py with geometry and attributes unchanged; "
+      "by scripts/acquire/holc_download.py with geometry and attributes unchanged; "
       "MultiPolygon features are split into individual Polygon records "
       "(shapefile format cannot hold multiple outer rings per record).")
     w("- License: %s" % LICENSE)
@@ -430,8 +429,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",
                         default=os.path.join(
-                            os.path.dirname(os.path.dirname(
-                                os.path.abspath(__file__))),
+                            os.path.dirname(os.path.dirname(os.path.dirname(
+                                os.path.abspath(__file__)))),
                             "data", "raw", "holc"),
                         help="destination root (default: "
                              "<project>/data/raw/holc)")

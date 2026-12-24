@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Wave 1.3 试点：SF 事故 ↔ 路面状况连接（cnn_sgmt_fkey 直连，免空间连接）"""
+import os
 import pandas as pd
 import numpy as np
 import geopandas as gpd
@@ -7,7 +8,7 @@ from pyproj import Geod
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(BASE), "processed")
 out = []
 geod = Geod(ellps="WGS84")
 

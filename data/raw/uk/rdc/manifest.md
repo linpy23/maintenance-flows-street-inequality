@@ -1,6 +1,6 @@
 # manifest.md — DfT Road Condition Statistics（RDC 表）
 
-- 下载时间：2026-10-17 22:11 中国标准时间（脚本：scripts/uk_dft_download.py）
+- 下载时间：2026-10-17 22:11 中国标准时间（脚本：scripts/acquire/uk_dft_download.py）
 - 来源页面（数据表页，含全部 RDC 表格下载链接）：
   <https://www.gov.uk/government/statistical-data-sets/road-condition-statistics-data-tables-rdc>
 - 页面更新历史：2026-10-14 为 "Road conditions in England to March 2026" 发布更新；

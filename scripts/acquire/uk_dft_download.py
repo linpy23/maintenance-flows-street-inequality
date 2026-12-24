@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-uk_dft_download.py — Paper 18 第二波数据准备：英国道路状况（DfT RDC）+ 剥夺指数（IMD2019）
+uk_dft_download.py — 英国道路状况（DfT RDC）+ 剥夺指数（IMD2019）数据下载
 
 下载并校验：
   1) DfT Road Condition Statistics 数据表（RDC 系列，最新为 2026-10-14 "Road conditions
@@ -41,7 +41,7 @@ PROXY = "http://127.0.0.1:7897"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UKDIR = os.path.join(ROOT, "data", "raw", "uk")
 RDCDIR = os.path.join(UKDIR, "rdc")
 IMDDIR = os.path.join(UKDIR, "imd")
@@ -213,7 +213,7 @@ def write_rdc_manifest(downloaded, notes_source):
     add = lines.append
     add("# manifest.md — DfT Road Condition Statistics（RDC 表）")
     add("")
-    add(f"- 下载时间：{now}（脚本：scripts/uk_dft_download.py）")
+    add(f"- 下载时间：{now}（脚本：scripts/acquire/uk_dft_download.py）")
     add("- 来源页面（数据表页，含全部 RDC 表格下载链接）：")
     add(f"  <{SOURCE_URLS['RDC 数据表页']}>")
     add("- 页面更新历史：2026-10-14 为 \"Road conditions in England to March 2026\" 发布更新；")
@@ -298,7 +298,7 @@ def write_imd_manifest():
     add = lines.append
     add("# manifest.md — English Indices of Deprivation 2019（IMD2019）")
     add("")
-    add(f"- 下载时间：{now}（脚本：scripts/uk_dft_download.py）")
+    add(f"- 下载时间：{now}（脚本：scripts/acquire/uk_dft_download.py）")
     add(f"- 来源页面：<{SOURCE_URLS['IMD2019 页']}>（MHCLG 发布，2019-09-26；官方页面提供 CSV/xlsx/ods 多格式）")
     add("")
     f7 = os.path.join(IMDDIR, "File_7_-_All_IoD2019_Scores__Ranks__Deciles_and_Population_Denominators.csv")

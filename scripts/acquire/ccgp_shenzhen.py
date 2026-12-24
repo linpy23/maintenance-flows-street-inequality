@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 ccgp_shenzhen.py — 中国政府采购网（ccgp）深圳道路维修合同 全量采集器
-Paper 18 / 中国层道路等级轴（2026-10-25）
+中国层道路等级轴（2026-10-25）
 
-与京沪全量采集（scripts/ccgp_full_collector.py）同口径同姿势：
+与京沪全量采集（scripts/acquire/ccgp_full_collector.py）同口径同姿势：
   - 16 个查询 = 8 关键词 × 深圳（zoneId=4403）× 2 年（2024、2025）
   - 真实浏览器（专用 Chrome，--remote-debugging-port=9222，--no-proxy-server 国内直连）
     逐页**导航** + 页面内纯 DOM 解析（绝不 fetch/XHR 循环）
@@ -47,7 +47,7 @@ except ImportError:
     print("缺少 websocket-client：pip install websocket-client -i https://pypi.tuna.tsinghua.edu.cn/simple")
     sys.exit(2)
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[2]
 OUTDIR = BASE / "data" / "raw" / "cn" / "shenzhen"
 OUTDIR.mkdir(parents=True, exist_ok=True)
 CSV_PATH = OUTDIR / "ccgp_shenzhen.csv"
@@ -532,7 +532,7 @@ def write_manifest(st):
               "- 相邻导航间隔 ≥10s（实际 10–14s + 加载时间）；封禁即停 ≥26 分钟，期间不重试",
               "- 详情页仅对「道路名提取」非空行补采",
               "", f"## 脚本", "",
-              f"- `scripts/ccgp_shenzhen.py`（CDP websocket 直连，断点续传；与京沪 ccgp_full_collector.py 同口径）",
+              f"- `scripts/acquire/ccgp_shenzhen.py`（CDP websocket 直连，断点续传；与京沪 ccgp_full_collector.py 同口径）",
               ""]
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))

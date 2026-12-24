@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-strict_road_v2.py — 严格道路专名重提取与重算（Paper 18 第三波，2026-10-19）
+strict_road_v2.py — 严格道路专名重提取与重算（2026-10-19）
 
-任务 D（阻断项 A1 另一半，替代 ccgp_road_extract.py 的旧"严格"规则）：
+任务 D（替代 ccgp_road_extract.py 的旧"严格"规则）：
   D1 严格提取：读 data/raw/cn/ccgp/ccgp_full_collection.csv 的「标题」列，
      用严格规则重提道路专名，新列 严格道路名_v2 / 严格道路数_v2 写回原文件（保留原列）；
      清单 data/processed/ccgp_strict_roads_v2.csv（原行号/标题/城市/严格道路名_v2/金额万元）
@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 from scipy import stats
 
-BASE = Path(__file__).resolve().parent.parent
+BASE = Path(__file__).resolve().parent.parent.parent
 RAW_CCGP = BASE / "data" / "raw" / "cn" / "ccgp" / "ccgp_full_collection.csv"
 RAW_INCOME = BASE / "data" / "raw" / "cn" / "income" / "beijing_shanghai_district_income.csv"
 PROC_DISTRICT = BASE / "data" / "processed" / "ccgp_district_contracts.csv"

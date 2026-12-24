@@ -1,0 +1,95 @@
+==============================================================================
+ANALYTIC VERIFICATION (recomputed from the machine constants; no published
+number is modified — all values below are re-derivations)
+==============================================================================
+
+-- machine constants ------------------------------------------------
+n = 13027; fill_primary = 1100.8571/yr; beta = Nt/n = 0.08451
+c_count (recalibrated here) = 0.49866  (published 0.4987)
+c_dollar (recalibrated here) = 0.49561  (published 0.4956)
+pooled weighted mean gross loss = 4.5631 pts/yr (published 4.56)
+d = c_count x weighted mean = 2.2754 pts/yr (brief uses 2.27/2.28)
+gamma = X*beta/d = 3.7138  (brief: 3.71)
+beta_c = d/(X+d) = 2.2248%  (brief: 2.22-2.23%)
+logit intercept beta[const] = -2.45501  (never printed by counterfactual_sf.py; recovered here)
+
+-- T2 random rule, exact geometric-with-floor law --------------------
+closed form: Gini_R = 0.1630, mean = 75.86, floor mass = 2.06%, P(x<=40) = 0.092
+brief values: 0.163 / 75.8 / 2.05% / 0.098  ->  G, mean, atom reproduce; P(x<=40) recomputes to 0.092 (minor brief drift)
+
+-- T3/T6 worst-first boundary and rotation --------------------------
+  mult   beta%   gamma  G_floor    G_rot  G_theory mean_theory  G_random
+ 0.100   0.845   0.371   0.7524      nan    0.7524       18.57    0.7839
+ 0.150   1.268   0.557   0.6286      nan    0.6286       27.85    0.6977
+ 0.200   1.690   0.743   0.5048      nan    0.5048       37.14    0.6232
+ 0.240   2.028   0.891   0.4058      nan    0.4058       44.57    0.5708
+ 0.263   2.223   0.977   0.3488      nan    0.3488       48.84    0.5433
+ 0.280   2.366   1.040   0.3068   0.3019    0.3019       53.05    0.5241
+ 0.300   2.535   1.114   0.2572   0.2657    0.2657       56.26    0.5027
+ 0.400   3.380   1.486   0.0096   0.1661    0.1661       67.48    0.4114
+ 0.500   4.225   1.857  -0.2379   0.1207    0.1207       74.21    0.3415
+ 0.700   5.915   2.600  -0.7331   0.0780    0.0780       81.90    0.2451
+ 0.860   7.267   3.194  -1.1293   0.0607    0.0607       85.48    0.1948
+ 1.000   8.451   3.714  -1.4759   0.0508    0.0508       87.67    0.1630
+ 1.500  12.676   5.571  -2.7138   0.0319    0.0319       92.16    0.0987
+ 2.000  16.901   7.428  -3.9518   0.0231    0.0231       94.41    0.0688
+ 3.000  25.352  11.141  -6.4277   0.0145    0.0145       96.65    0.0411
+
+-- T8 leverage ridge, exact argmax ---------------------------------
+exact argmax beta* = 7.260%  (mult = 0.859x), Delta_max = 0.8666, gamma*(exact argmax) = 3.190
+asymptotic formulas: beta* = sqrt(d/(6X)) = 6.158%, Delta_max = 1-2sqrt(d/(6X)) = 0.8768, gamma* = sqrt(X/(6d)) = 2.706
+BRIEF FIX: T8 claimed "gamma* = sqrt(X/(6d)) ~ 3.2" — the formula gives 2.71; 3.2 is gamma at the EXACT argmax. Correct statement: asymptotic gamma* = 2.71; exact-argmax gamma* = 3.19.
+
+-- T6 corrected window arithmetic -----------------------------------
+eps_tol = 0.05: beta_low = (3/2)*eps*d/X = 0.171%, beta_high = 1-eps = 95%, gamma window = (0.075, 41.75)
+eps_tol = 0.10: beta_low = (3/2)*eps*d/X = 0.341%, beta_high = 1-eps = 90%, gamma window = (0.150, 39.55)
+BRIEF FIX: the quoted window (0.34%, 90%) with gamma (0.15, 39.5) is the eps = 0.10
+window; the eps = 0.05 window quoted in the same row is (0.171%, 95%), gamma (0.075, 41.8).
+
+-- T7 budget-to-equity inversion (count space ONLY) -----------------
+  eps beta_need_WF% beta_need_BF% ratio BF/WF
+ 0.10          4.87          90.0        18.5
+ 0.05          8.57          95.0        11.1
+ 0.02         19.18          98.0         5.1
+ 0.01         34.23          99.0         2.9
+brief values (4.9 / 8.6 / 19.2 / 34.3%) reproduce. These are EQUAL-COUNT
+(equal treatment counts) statements — see the units settlement below.
+
+-- T5(ii) soft worst-first, ODE closed form -------------------------
+f(x) ~ exp[-(c/2d)(X-x)^2]; c = 0.00493; ODE Gini = 0.0857, mean = 82.86
+(grill ODE 0.086/82.8; process-MC 0.079/84.6; machine process test in w1_p4)
+
+-- T1 drift check: what a true constant-d current-rule replay gives ---
+true constant-d (delta=2.275) current replay vs observed: 1994-2013 r=0.615 MAD=0.0188; 1994-2025 r=0.816 MAD=0.0255
+the published r=0.615/0.777 (MAD 0.0213/0.0293) are the NATIVE-shape replay
+(counterfactual_sf.py L616-629); the brief T1 sentence attributing them to a
+constant-d replay is a drift flagged in the brief itself — quantified here.
+
+-- T7/T11 budget units: the reconciliation --------------------------
+common dollar envelope (current-rule count selection priced at condition costs):
+  mean B_y = $175.7M/yr  (published $175.7M)
+STATIC-PRICE cost of the count theorem at all-reconstruction prices:
+  1100.9 treatments/yr x $657,500 = $723.8M/yr = 4.12x the envelope
+  (this is the brief's $724M figure; it is the COLD-START / all-recon price,
+   not the count machine's realized spend — see the realized-cost line below)
+  beta_eff(  worst) = B/(n*unit) =   2.05%  -> gamma =  0.90  (starvation)
+  beta_eff(current) = B/(n*unit) =   8.48%  -> gamma =  3.73  (rule-dominated)
+  beta_eff( random) = B/(n*unit) =  10.97%  -> gamma =  4.82  (rule-dominated)
+  beta_eff(   best) = B/(n*unit) =  39.79%  -> gamma = 17.49  (rule-dominated)
+RESOLUTION (two spaces + endogenous cost):
+ (1) T7 is a COUNT-space theorem: equal numbers of treatments; the count machine
+     spends whatever the rule's own treatment mix costs. Realized count-space
+     spend (w1_units_settlement.csv): worst-first $128.6k/treatment = $141.6M/yr
+     = 0.81x the envelope — CHEAPER than the current rule, because at 8.45%/yr
+     worst-first keeps the network high and its purchases are thin overlays
+     (2025 selection: 1,035 thin treatments, average $100k).
+ (2) T11 is a DOLLAR-space theorem: equal dollars. At the common envelope
+     worst-first is budget-starved (266.8 reconstructions/yr, 2.05%/yr) and
+     never escapes the deep-poor state; its realized unit cost stays $657.5k.
+ (3) The count-space theorem therefore is NOT unaffordable in steady state: the
+     $724M (4.12x) figure is the COLD-START cost of re-entering the good regime
+     from the starved state (count machine year-1 spend = $670.9M). The equal-
+     dollar inversion is a poverty trap with a transition cost, not a permanent
+     price wedge. The brief's "same dollars deliver Gini 0.05" is still wrong:
+     same dollars deliver the starved WF equilibrium (Gini 0.328).
+

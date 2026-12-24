@@ -141,7 +141,7 @@ def main():
     A = lines.append
     A("=" * 78)
     A("事故货币化 v2 —— PCI→IRI 路面归因（2026-10-19）")
-    A("脚本: scripts/monetization_v2.py | 事实源: analysis/06_crash_layer_notes.md")
+    A("脚本: scripts/analysis/us/monetization_v2.py | 事实源: analysis/06_crash_layer_notes.md")
     A("=" * 78)
     A("")
     A("## 1. 采用的 PCI→IRI 换算关系（均有文献出处）")

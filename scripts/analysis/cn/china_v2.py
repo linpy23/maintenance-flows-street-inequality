@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-china_v2.py — 中国层 v2 补全分析（Paper 18 第三波，2026-10-18）
+china_v2.py — 中国层 v2 补全分析（2026-10-18）
 
-任务 A（阻断项 A1）：ccgp 区县识别补全
+任务 A：ccgp 区县识别补全
   - 读 data/raw/cn/ccgp/ccgp_full_collection.csv（895 行）
   - 区县_v1 基线 = 标题中第一个 "X区/X新区"（amap_geocode.py 唯一存续的 v1 规则；
     v1 汇总表 counts 无法从现行 895 行全量复现，见 analysis/15_china_v2_notes.md）
@@ -23,7 +23,7 @@ from pathlib import Path
 import pandas as pd
 from scipy import stats
 
-BASE = Path(__file__).resolve().parent.parent
+BASE = Path(__file__).resolve().parents[3]
 RAW_CCGP = BASE / "data" / "raw" / "cn" / "ccgp" / "ccgp_full_collection.csv"
 RAW_HUTONG_J = BASE / "data" / "raw" / "cn" / "beijing_hutong" / "beijing_2025_q1_q2_q3_jiangdang.csv"
 RAW_HUTONG_F = BASE / "data" / "raw" / "cn" / "beijing_hutong" / "beijing_2025_q2_q3_fudang.csv"

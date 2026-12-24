@@ -1,0 +1,297 @@
+==============================================================================
+SAN DIEGO TWO-PERIOD COUNTERFACTUAL MACHINE (endpoint-only)
+script scripts/analysis/counterfactual/sd_machine.py
+==============================================================================
+
+[A] DATA LOAD AND JOIN
+plan rows 32746; snapshot rows 2016 32492 / 2023 32492
+plan PCI vs snapshot PCI max|diff|: 2016 0.00e+00, 2023 0.00e+00 (plan table embeds the snapshots EXACT)
+segments with geometry: 32745/32746; length missing 6
+TIGER BGs 06073: 2058; segments not in any BG: 0
+
+machine stock: n = 29388 (paired 2016+2023 PCI, usable ACS income, positive length)
+stock funded rows: 1860 (6.33%)
+
+==============================================================================
+[B] ANCHOR REPRODUCTION (before any counterfactual work)
+==============================================================================
+
+B1. canonical domain (FY2024-28 plan rows with 2023 PCI)
+
+anchor                                                         reproduced      published  status
+canonical domain n                                               31460.00       31460.00  PASS
+canonical funded rows                                                1960           1960  PASS
+canonical overall funded rate %                                      6.23           6.23  PASS
+funded PCI mean                                                      73.1           73.1  PASS
+unfunded PCI mean                                                    65.8           65.8  PASS
+condition-decile D1 funded %                                         3.30           3.30  PASS
+condition-decile D2 funded %                                         3.82           3.82  PASS
+condition-decile D3 funded %                                         2.80           2.80  PASS
+condition-decile D4 funded %                                         3.50           3.50  PASS
+condition-decile D5 funded %                                         6.45           6.45  PASS
+condition-decile D6 funded %                                         8.30           8.30  PASS
+condition-decile D7 funded %                                        10.25          10.25  PASS
+condition-decile D8 funded %                                        13.81          13.81  PASS
+condition-decile D9 funded %                                         7.64           7.64  PASS
+condition-decile D10 funded %                                        2.42           2.42  PASS
+worst-decile mean PCI                                                16.6           16.6  PASS
+condition-tercile poor funded %                                      3.33           3.33  PASS
+condition-tercile mid funded %                                       7.23           7.23  PASS
+condition-tercile good funded %                                      8.13           8.13  PASS
+canonical-intersect-income n                                     30208.00       30208.00  PASS
+income-decile D1 funded %                                            6.69           6.69  PASS
+income-decile D2 funded %                                            5.79           5.79  PASS
+income-decile D3 funded %                                            7.81           7.81  PASS
+income-decile D4 funded %                                            6.32           6.32  PASS
+income-decile D5 funded %                                            7.38           7.38  PASS
+income-decile D6 funded %                                            5.56           5.56  PASS
+income-decile D7 funded %                                            4.40           4.40  PASS
+income-decile D8 funded %                                            5.03           5.03  PASS
+income-decile D9 funded %                                            7.05           7.05  PASS
+income-decile D10 funded %                                           6.80           6.80  PASS
+income funding range low %                                           4.40           4.40  PASS
+income funding range high %                                          7.81           7.81  PASS
+decile rho funded x income                                         -0.127         -0.127  PASS
+decile p funded x income                                            0.726          0.726  PASS
+income-decile D1 mean dPCI                                          -8.99          -8.99  PASS
+income-decile D2 mean dPCI                                          -6.12          -6.12  PASS
+income-decile D3 mean dPCI                                          -6.53          -6.53  PASS
+income-decile D4 mean dPCI                                          -3.44          -3.44  PASS
+income-decile D5 mean dPCI                                          -6.85          -6.85  PASS
+income-decile D6 mean dPCI                                          -2.65          -2.65  PASS
+income-decile D7 mean dPCI                                          -1.64          -1.64  PASS
+income-decile D8 mean dPCI                                          -2.37          -2.37  PASS
+income-decile D9 mean dPCI                                          -0.75          -0.75  PASS
+income-decile D10 mean dPCI                                         -4.95          -4.95  PASS
+paired dPCI n (income set)                                          29388          29388  PASS
+paired dPCI mean                                                    -4.43          -4.43  PASS
+decile rho dPCI x income                                            0.709          0.709  PASS
+decile p dPCI x income                                             0.0217         0.0217  PASS
+BG rho funded x income                                             -0.081         -0.081  PASS
+BG p funded x income                                                0.014          0.014  PASS
+BG n funded                                                           919            919  PASS
+BG rho dPCI x income                                                0.161          0.161  PASS
+BG n dPCI                                                             917            917  PASS
+BG p dPCI x income (log10 tol 0.1)                               1.01e-06          1e-06  PASS
+FY26 PMP equity delivery quote (p.9)                       verbatim found verbatim found  PASS (documented, not recomputable)
+failing-tail funded rate D1 (tail 3.3%)                              3.30           3.30  PASS
+
+ANCHORS: 56/56 PASS
+
+==============================================================================
+[C] MACHINE COMPONENTS (five-element format)
+==============================================================================
+
+C1 STOCK: 2016 PCI cross-section, n = 29388; mean 70.57, median 75.17, Gini 0.2038, LW-Gini 0.2022
+   mass points: PCI16=100 1989 (6.8%)
+
+C2 DETERIORATION (two-period; no trajectory claims)
+   dated in-window events (last event per segment): overlay 2774, seal 9734, any 12508
+   shape-estimation set (no dated in-window event, no funded FY<=2023): 16829 segments
+   band |    n   | 7-yr dPCI (mean) | residual sd
+      0 |   184 |   +30.21         |   27.76
+      1 |   519 |   +18.14         |   26.24
+      2 |   947 |   +11.27         |   26.12
+      3 |  1209 |    +5.69         |   25.49
+      4 |  1500 |    -0.45         |   24.35
+      5 |  2231 |    -2.66         |   23.44
+      6 |  1870 |   -12.92         |   22.84
+      7 |  1616 |   -23.08         |   20.90
+      8 |  1921 |   -27.11         |   20.13
+      9 |  4832 |   -27.50         |   18.79
+   (idiosyncratic shock sd pooled 26.78; applied as annual shocks sd/sqrt(7) so 7-yr dispersion matches the data)
+   pooled clean-untreated 7-yr mean dPCI = -13.10 (observed all-paired mean -4.43; rating drift visible)
+   reversion diagnostic: OLS PCI23 = 26.47 + 0.4141 x PCI16 (slope << 1 = strong mean reversion between assessments)
+   uniform (reversion-free) variant shape = constant -13.10 per 7 yr
+
+C3 TREATMENT MAPPING (overlay resets, seal adds; calibrated to dated cohorts)
+   overlay cohort n=2774, mean PCI16 48.6, observed mean PCI23 79.7 (mean age 3.6 yr)
+   seal cohort    n=9734, mean PCI16 82.1, observed mean PCI23 82.6 (mean age 4.1 yr)
+   calibrated overlay reset R = 92.35; seal additive jump J = 27.57
+   under the uniform shape: R = 85.59, J = 17.58
+
+C4 ALLOCATION + BUDGET (count-based; no annual $ series exists)
+   observed funded count on stock N_t = 1860; overlay share 19.4% -> N_overlay = 361, N_seal = 1499
+   funded overlay mean PCI23 41.8 vs funded seal 80.8 (overlays go to much worse segments; type assignment convention: overlay to the worst-current segment share of each rule's selection)
+   published allocation function (rate by 2023 condition decile, %): 3.30/3.82/2.80/3.50/6.45/8.30/10.25/13.81/7.64/2.42
+   stock-recomputed rates: 3.26/3.95/2.89/3.30/6.53/8.38/10.14/14.10/7.91/2.72 (max |diff| vs published 0.300 pp)
+
+C5 GEOMETRY: pav_length (EPSG:2230 ft); median 373 ft, total 2780.0 mi
+
+==============================================================================
+[D] ENDPOINT RESULTS (2023; only the endpoint is interpreted)
+==============================================================================
+
+D1. primary spec (band-conditional transition, dual effects, plan count, even timing)
+   N_t = 1860 funded segments (266/yr on a 29,388-segment stock); overlay 361 / seal 1499
+
+   spec                      rule    gini  gini_lw     mean   d1_inc  d10_inc  gap_d1_d10   tail16    top16
+primary              no-treatment  0.2063      NaN  58.0145  57.2933  62.5978     -5.3046  33.9694  72.5327
+primary               worst-first  0.1841      NaN  59.7908  59.2211  63.5533     -4.3322  43.8764  72.5623
+primary                best-first  0.2063      NaN  58.0207  57.2995  62.6064     -5.3069  33.9697  72.5461
+primary                    random  0.2048      NaN  59.4612  58.9074  63.7846     -4.8773  36.8502  73.3090
+primary          empirical decile  0.2081      NaN  59.3728  58.7325  63.8828     -5.1503  35.7367  73.6114
+primary               knob f=0.10  0.1848      NaN  59.8550  60.8878  62.5978     -1.7100  43.4402  72.5723
+primary               knob f=0.25  0.1866      NaN  59.8648  62.7211  62.5978      0.1233  42.2204  72.5985
+primary               knob f=0.50  0.1901      NaN  59.8327  65.3983  62.5978      2.8005  40.6014  72.6989
+primary               knob f=0.75  0.1949      NaN  59.7725  69.0690  62.5978      6.4712  39.1065  72.9243
+primary               knob f=1.00  0.2049      NaN  59.4511  71.6628  62.5978      9.0650  36.8072  73.1953
+primary plug-in plan (funded set)  0.2057      NaN  59.1656  58.5236  63.9574     -5.4338  35.4220  73.7143
+
+D1b. share of the worst-first inequality reduction (vs no treatment):
+   best-first                 Gini 0.2063; (Gini0-Gini)/(Gini0-Gini_WF) =    -0.4%
+   random                     Gini 0.2048; (Gini0-Gini)/(Gini0-Gini_WF) =    +6.6%
+   empirical decile           Gini 0.2081; (Gini0-Gini)/(Gini0-Gini_WF) =    -8.3%
+   knob f=0.10                Gini 0.1848; (Gini0-Gini)/(Gini0-Gini_WF) =   +96.8%
+   knob f=0.25                Gini 0.1866; (Gini0-Gini)/(Gini0-Gini_WF) =   +88.3%
+   knob f=0.50                Gini 0.1901; (Gini0-Gini)/(Gini0-Gini_WF) =   +72.7%
+   knob f=0.75                Gini 0.1949; (Gini0-Gini)/(Gini0-Gini_WF) =   +50.9%
+   knob f=1.00                Gini 0.2049; (Gini0-Gini)/(Gini0-Gini_WF) =    +6.2%
+   plug-in plan (funded set)  Gini 0.2057; (Gini0-Gini)/(Gini0-Gini_WF) =    +2.3%
+   (Gini(no treatment) = 0.2063; Gini(worst-first) = 0.1841; Gini(best-first) = 0.2063)
+
+D2. selection profile of each rule (selected-set diagnostics)
+   selected share of each 2016-condition decile (D1..D10) and income decile
+   worst-first      n selected 1860; by 2016 condition decile: 0.390 0.138 0.056 0.030 0.013 0.004 0.001 0.001 0.001 0.000 | by income decile: 0.071 0.064 0.056 0.073 0.068 0.074 0.077 0.065 0.055 0.031
+   best-first       n selected 1860; by 2016 condition decile: 0.001 0.001 0.002 0.009 0.011 0.033 0.086 0.129 0.163 0.197 | by income decile: 0.060 0.064 0.058 0.055 0.063 0.055 0.057 0.067 0.067 0.087
+   empirical decile n selected 1860; by 2016 condition decile: 0.045 0.035 0.047 0.056 0.060 0.074 0.087 0.079 0.078 0.072 | by income decile: 0.068 0.066 0.063 0.065 0.067 0.053 0.060 0.060 0.068 0.064
+   knob f=0.25      n selected 1860; by 2016 condition decile: 0.267 0.156 0.084 0.050 0.039 0.017 0.008 0.004 0.005 0.003 | by income decile: 0.261 0.182 0.119 0.065 0.005 0.000 0.000 0.000 0.000 0.000
+   knob f=1.00      n selected 1860; by 2016 condition decile: 0.063 0.055 0.060 0.051 0.083 0.067 0.066 0.055 0.080 0.054 | by income decile: 0.633 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+
+==============================================================================
+[E] SENSITIVITIES
+==============================================================================
+
+E1. single-effect mapping (seal-only and overlay-only portfolios)
+   [all seal (J only)]
+      worst-first      Gini 0.1867  mean  59.20  D1inc  58.58  D10inc  63.24  tail16  40.37
+      best-first       Gini 0.2064  mean  58.03  D1inc  57.31  D10inc  62.62  tail16  33.97
+      random           Gini 0.2050  mean  59.11  D1inc  58.47  D10inc  63.59  tail16  35.31
+      empirical decile Gini 0.2081  mean  59.11  D1inc  58.35  D10inc  63.69  tail16  34.71
+      knob f=0.25      Gini 0.1887  mean  59.31  D1inc  62.24  D10inc  62.60  tail16  38.82
+   [all overlay (reset only)]
+      worst-first      Gini 0.1755  mean  62.00  D1inc  61.67  D10inc  64.77  tail16  56.40
+      best-first       Gini 0.2063  mean  58.01  D1inc  57.29  D10inc  62.60  tail16  33.97
+      random           Gini 0.2046  mean  59.49  D1inc  58.94  D10inc  63.77  tail16  37.00
+      empirical decile Gini 0.2070  mean  59.22  D1inc  58.56  D10inc  63.67  tail16  35.73
+      knob f=0.25      Gini 0.1853  mean  61.43  D1inc  69.63  D10inc  62.60  tail16  47.65
+
+E2. eligibility thresholds (treatment universe restricted by 2016 PCI)
+   [eligible = PCI16 < 85; 17,189 of 29,388 segments]
+      no-treatment     Gini 0.2063  mean  58.01  tail16  33.97  D1inc  57.29
+      worst-first      Gini 0.1841  mean  59.79  tail16  43.92  D1inc  59.25
+      best-first       Gini 0.2105  mean  58.56  tail16  34.07  D1inc  57.87
+      random           Gini 0.2007  mean  59.69  tail16  38.44  D1inc  59.13
+      empirical decile Gini 0.2044  mean  59.61  tail16  37.22  D1inc  59.05
+      knob f=0.25      Gini 0.1865  mean  59.87  tail16  42.51  D1inc  62.54
+   [eligible = PCI16 < 70; 13,436 of 29,388 segments]
+      no-treatment     Gini 0.2063  mean  58.01  tail16  33.97  D1inc  57.29
+      worst-first      Gini 0.1840  mean  59.79  tail16  44.01  D1inc  59.25
+      best-first       Gini 0.2117  mean  58.92  tail16  34.28  D1inc  58.22
+      random           Gini 0.1986  mean  59.74  tail16  39.25  D1inc  59.12
+      empirical decile Gini 0.2019  mean  59.69  tail16  38.37  D1inc  59.08
+      knob f=0.25      Gini 0.1864  mean  59.87  tail16  42.88  D1inc  62.24
+
+E3. uniform (reversion-free) transition shape; jumps recalibrated
+      no-treatment     Gini 0.2902  mean  57.01  tail16  17.71  D1inc  55.84  D10inc  64.67
+      worst-first      Gini 0.2722  mean  58.39  tail16  26.24  D1inc  57.34  D10inc  65.37
+      best-first       Gini 0.2902  mean  57.01  tail16  17.71  D1inc  55.84  D10inc  64.67
+      random           Gini 0.2815  mean  58.42  tail16  21.46  D1inc  57.47  D10inc  65.71
+      empirical decile Gini 0.2856  mean  58.28  tail16  19.99  D1inc  57.13  D10inc  65.74
+      knob f=0.25      Gini 0.2697  mean  58.59  tail16  26.19  D1inc  59.44  D10inc  64.67
+
+E4. budget: dated in-window delivery count (last event per segment)
+   N_dated = 12508 (2774 overlay / 9734 seal)
+      no-treatment     Gini 0.2063  mean  58.01  tail16  33.97  D1inc  57.29
+      worst-first      Gini 0.1189  mean  69.45  tail16  57.02  D1inc  69.16
+      best-first       Gini 0.2317  mean  62.15  tail16  34.75  D1inc  61.37
+      random           Gini 0.1790  mean  67.95  tail16  53.44  D1inc  67.63
+      empirical decile Gini 0.1968  mean  67.17  tail16  47.12  D1inc  66.54
+      knob f=0.25      Gini 0.1208  mean  69.86  tail16  63.36  D1inc  70.41
+
+E5. timing of delivery (front = all in year 1; back = all in year 7)
+   [front-loaded]
+      no-treatment     Gini 0.2063  mean  58.01  tail16  33.97
+      worst-first      Gini 0.1922  mean  59.33  tail16  45.88
+      best-first       Gini 0.2063  mean  58.01  tail16  33.97
+      random           Gini 0.2025  mean  58.92  tail16  36.33
+      empirical decile Gini 0.2044  mean  58.80  tail16  35.25
+      knob f=0.25      Gini 0.1931  mean  59.34  tail16  44.06
+   [back-loaded]
+      no-treatment     Gini 0.2063  mean  58.01  tail16  33.97
+      worst-first      Gini 0.1737  mean  60.54  tail16  46.21
+      best-first       Gini 0.2097  mean  58.29  tail16  33.97
+      random           Gini 0.2082  mean  60.06  tail16  37.37
+      empirical decile Gini 0.2139  mean  60.00  tail16  36.09
+      knob f=0.25      Gini 0.1782  mean  60.51  tail16  44.93
+
+E6. alternative empirical mapping: rates by 2016-PCI decile (not 2023)
+   2016-decile rates: 4.36/4.66/3.91/5.00/5.17/5.28/6.91/10.21/8.27/9.50
+      empirical-by-2016  Gini 0.2069  mean  59.31  tail16  36.02  D1inc  58.63
+
+E7. income deciles defined by length-weighted quantiles; length-weighted Gini
+      no-treatment     Gini 0.2063  LW-Gini 0.2060  D1inc  57.29  D10inc  62.71
+      worst-first      Gini 0.1841  LW-Gini 0.1837  D1inc  59.21  D10inc  63.67
+      best-first       Gini 0.2063  LW-Gini 0.2061  D1inc  57.29  D10inc  62.72
+      random           Gini 0.2048  LW-Gini 0.2047  D1inc  58.90  D10inc  63.88
+      empirical decile Gini 0.2081  LW-Gini 0.2079  D1inc  58.73  D10inc  64.00
+      knob f=0.25      Gini 0.1866  LW-Gini 0.1867  D1inc  62.71  D10inc  62.71
+
+E8. overlay reset level fixed at 95 (calibration-free convention)
+      worst-first      Gini 0.1843  mean  59.82
+      best-first       Gini 0.2063  mean  58.02
+      random           Gini 0.2050  mean  59.49
+      empirical decile Gini 0.2085  mean  59.40
+      knob f=0.25      Gini 0.1868  mean  59.89
+
+E9. deterministic (no idiosyncratic shocks; isolates the allocation contrast)
+      no-treatment     Gini 0.1236  mean  58.08  tail16  31.97  D1inc  57.39  D10inc  62.80
+      worst-first      Gini 0.1047  mean  59.84  tail16  49.55  D1inc  59.34  D10inc  63.50
+      best-first       Gini 0.1358  mean  58.95  tail16  31.97  D1inc  58.15  D10inc  64.29
+      random           Gini 0.1299  mean  59.59  tail16  35.15  D1inc  59.02  D10inc  64.04
+      empirical decile Gini 0.1341  mean  59.51  tail16  33.55  D1inc  58.94  D10inc  64.11
+      knob f=0.25      Gini 0.1075  mean  59.88  tail16  45.27  D1inc  62.13  D10inc  62.80
+
+==============================================================================
+[F] MACHINE VALIDATION (endpoint-only; no trajectory claims)
+==============================================================================
+F1 dated-treatment replay (observed event history): sim vs observed 2023 PCI
+   mean sim 66.42 vs obs 66.15; Gini sim 0.1896 vs obs 0.2117; r 0.423; MAD 19.80
+   (cohort-calibrated jump parameters make this a consistency check, not an
+    independent validation; see report gaps)
+
+==============================================================================
+[G] BOOTSTRAP (200 segment resamples; percentile intervals, not tests)
+==============================================================================
+   ... 50/200 reps
+   ... 100/200 reps
+   ... 150/200 reps
+   ... 200/200 reps
+
+bootstrap percentile intervals (2.5 / 50 / 97.5):
+   worst-first      gini            0.1819    0.1844    0.1871
+   worst-first      mean           59.5073   59.7746   60.0482
+   worst-first      tail16         42.8679   43.8599   44.7131
+   worst-first      gap_d1_d10     -5.1287   -4.2285   -3.3593
+   best-first       gini            0.2040    0.2068    0.2092
+   best-first       mean           57.7796   57.9986   58.2837
+   best-first       tail16         33.1132   34.0304   34.7271
+   best-first       gap_d1_d10     -6.3203   -5.2015   -4.1911
+   empirical decile gini            0.2060    0.2087    0.2110
+   empirical decile mean           59.0956   59.3467   59.6289
+   empirical decile tail16         34.7364   35.6909   36.5072
+   empirical decile gap_d1_d10     -6.2951   -5.1298   -3.9247
+   knob f=0.25      gini            0.1846    0.1869    0.1893
+   knob f=0.25      mean           59.5639   59.8410   60.1235
+   knob f=0.25      tail16         41.1963   42.0873   42.9648
+   knob f=0.25      gap_d1_d10     -0.7770    0.2495    1.1611
+   Gini(empirical decile) - Gini(worst-first): +0.0226 +0.0242 +0.0255
+   Gini(best-first) - Gini(worst-first): +0.0211 +0.0224 +0.0235
+   R_overlay reps: [91.07 92.34 93.31]; J_seal reps: [26.71 27.55 28.35]
+
+WROTE data\processed\sd_machine\sd_machine_out.txt
+WROTE data\processed\sd_machine\sd_machine_endpoints.csv
+WROTE data\processed\sd_machine\sd_machine_sensitivities.csv
+WROTE data\processed\sd_machine\sd_machine_bootstrap.csv
+WROTE data\processed\sd_machine\sd_segment_inputs.csv
+WROTE data\processed\sd_machine\sd_machine_params.json

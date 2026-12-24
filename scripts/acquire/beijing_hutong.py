@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-beijing_hutong.py — 北京市背街小巷整治名单采集（Paper 18 第三波，政策冲击治疗组名册）
+beijing_hutong.py — 北京市背街小巷整治名单采集（政策冲击治疗组名册）
 
 采集目标
 --------
@@ -43,7 +43,7 @@ import sys
 import urllib.request
 
 BASE_DIR = os.path.normpath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'raw', 'cn', 'beijing_hutong'))
+    os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'raw', 'cn', 'beijing_hutong'))
 EVIDENCE_DIR = os.path.join(BASE_DIR, 'evidence')
 
 # ---------------------------------------------------------------------------

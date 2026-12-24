@@ -1,0 +1,7 @@
+model,year,gini,mean,gini_seed_sd,overlap
+constant_delta,2025,0.76537,14.433,0.0,1.0
+constant_delta,2040,0.91548,8.452,0.0,1.0
+constant_delta,2075,0.91548,8.452,0.0,1.0
+constant_delta,2100,0.91548,8.452,0.0,1.0
+constant_delta,2150,0.91548,8.452,0.0,1.0
+native_shape,2025,0.64011,15.708,4e-05,1.0

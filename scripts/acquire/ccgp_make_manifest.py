@@ -2,7 +2,7 @@
 """ccgp_make_manifest.py — 重写 data/raw/cn/ccgp/manifest_full.md（最终统计）"""
 import csv, json, os, re, collections, datetime
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(BASE, 'data', 'raw', 'cn', 'ccgp')
 CSV_PATH = os.path.join(DATA, 'ccgp_full_collection.csv')
 OUT_PATH = os.path.join(DATA, 'manifest_full.md')

@@ -1,0 +1,26 @@
+================================================================================================
+CROSS-SOURCE VERIFICATION (every fiscal line vs an independent source)
+================================================================================================
+  primary line 5-2 vs e-Stat t07-4 (歳出合計 row): max relative discrepancy 0.00e+00 over 282 prefecture-years — exact.
+  維持補修費(道路)+維持補修費(橋りょう) vs t07-4 維持補修費 x 道路橋りょう費: max relative discrepancy 0.00e+00 — exact.
+  e-Stat 表80 (道路関係経費) is a DEFECTIVE witness in the published CSVs: it reports zeros for some prefectures each year:
+    FY2019: 24/47 prefectures disagree with 5-2 (e.g. 青森県, 秋田県, 福島県, 茨城県)
+    FY2020: 23/47 prefectures disagree with 5-2 (e.g. 青森県, 山形県, 福島県, 茨城県)
+    FY2021: 25/47 prefectures disagree with 5-2 (e.g. 北海道, 青森県, 秋田県, 福島県)
+    FY2022: 24/47 prefectures disagree with 5-2 (e.g. 北海道, 青森県, 山形県, 福島県)
+    FY2023: 27/47 prefectures disagree with 5-2 (e.g. 北海道, 青森県, 福島県, 茨城県)
+    FY2024: 21/47 prefectures disagree with 5-2 (e.g. 福島県, 茨城県, 埼玉県, 千葉県)
+  -> 表80 excluded from the machine; documented as a source data gap.
+  FY2019 national maintenance 道路: e-Stat Σ=203,345,104 vs 決算状況調6-3=203,345,104 (Δ=+0) | 橋りょう: Σ=7,277,370 vs 7,277,370 (Δ=+0) 千円
+  FY2020 national maintenance 道路: e-Stat Σ=238,816,960 vs 決算状況調6-3=238,816,960 (Δ=+0) | 橋りょう: Σ=7,417,003 vs 7,417,003 (Δ=+0) 千円
+  FY2021 national maintenance 道路: e-Stat Σ=256,922,701 vs 決算状況調6-3=256,922,701 (Δ=+0) | 橋りょう: Σ=6,877,474 vs 6,877,474 (Δ=+0) 千円
+  FY2022 national maintenance 道路: e-Stat Σ=261,579,446 vs 決算状況調6-3=261,579,446 (Δ=+0) | 橋りょう: Σ=7,289,298 vs 7,289,298 (Δ=+0) 千円
+  FY2023 national maintenance 道路: e-Stat Σ=257,407,685 vs 決算状況調6-3=257,407,685 (Δ=+0) | 橋りょう: Σ=7,215,095 vs 7,215,095 (Δ=+0) 千円
+  FY2024 national maintenance 道路: e-Stat Σ=295,805,585 vs 決算状況調6-3=295,805,585 (Δ=+0) | 橋りょう: Σ=7,724,079 vs 7,724,079 (Δ=+0) 千円
+  spot check FY2024 北海道 道路橋りょう費 = 141,783,910 千円 (expect 141,783,910): OK
+
+GEOMETRY (道路統計年報2025: 表4 実延長, 表41 全道路橋, 表48 都道府県道橋,
+          表47 一般国道・指定区間外橋 = 都道府県管理)
+  road length Σ = 1,136,881 km (47 prefectures); bridges all roads Σ = 165,204; 都道府県道 Σ = 35,647; 国道指定区間外 Σ = 14,424
+  prefecture-managed bridge stock (表47+表48) Σ = 50,071
+  comparison: r07 locally-managed judged bridges (maintenance yearbook, prefecture+municipality) Σ = 661,931

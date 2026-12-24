@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE / "scripts"))
 from strict_road_v2 import strict_names  # noqa: E402
 
@@ -75,7 +75,7 @@ def main():
 
     # manifest 补充章节
     lines = []
-    lines += ["", "## 3. 严格道路名提取 × 采购人区流量（后处理，scripts/ccgp_guangzhou_post.py）", ""]
+    lines += ["", "## 3. 严格道路名提取 × 采购人区流量（后处理，scripts/acquire/ccgp_guangzhou_post.py）", ""]
     lines += [f"- **严格道路名 v2 命中（仅标题，京沪终口径 strict_road_v2.strict_names）**："
               f"{n_title}/{n} = {n_title/n*100:.1f}%"
               f"（对照：北京 37.2% / 上海 13.4% / 深圳 1.3%）",

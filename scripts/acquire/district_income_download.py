@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-district_income_download.py — 北京/上海区县级居民人均可支配收入采集脚本（Paper 18 第三波）
+district_income_download.py — 北京/上海区县级居民人均可支配收入采集脚本
 
 数据来源：两城 32 区的《国民经济和社会发展统计公报》（区政府门户/区统计局官网）。
 收集会话：2026-10-18（VPN 关、国内直连、无代理；部分页面经真实浏览器 CDP 采集）。
@@ -17,7 +17,7 @@ import re
 import sys
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[2]
 OUT_DIR = BASE / "data" / "raw" / "cn" / "income"
 CSV_PATH = OUT_DIR / "beijing_shanghai_district_income.csv"
 

@@ -8,12 +8,13 @@
   N Yorks←E10000023；Somerset←E10000027）
 - 输出：data/processed/uk_ruc_v2_out.txt、uk_ruc_v2_panel.csv
 """
+import os
 import pandas as pd
 import numpy as np
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw//uk'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(os.path.dirname(BASE)), "processed")
 out = []
 def P(*a): out.append(" ".join(str(x) for x in a))
 

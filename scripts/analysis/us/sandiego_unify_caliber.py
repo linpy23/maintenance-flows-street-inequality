@@ -11,7 +11,7 @@ Four calibers coexist in the submission (same quantity, different domains):
   C. income domain (sandiego_income_v2.py): 31,434 segments -> 6.06%.
   D. snapshot domain (this file, first run): 32,492 x plan = 32,475 -> 6.05%.
 
-PI decision 2026-10-27: canonical domain = B (plan∩PCI, 31,460) — it is the
+Canonical domain (decided 2026-10-27) = B (plan∩PCI, 31,460) — it is the
 only reproducible caliber matching the Fig.5c figure bars. This script
 recomputes every SD number on that domain:
   1. condition deciles + terciles + overall + PCI means (verify B)

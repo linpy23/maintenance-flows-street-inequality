@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 beijing_beta.py — 北京 16 区维护投资强度（β）全量构造与动态检验
-Paper 18（NC equity trap）第三波中国层，2026-10-25。
+中国层分析，2026-10-25。
 
 输入（采集于 2026-10-25，网络 VPN 关/国内直连，见 data/raw/cn/beijing_budget/manifest.md）：
   data/raw/cn/beijing_budget/{district}/extract_{district}.csv  各区预算/决算科目行
@@ -23,7 +23,7 @@ import re
 import numpy as np
 from scipy import stats
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 BUDGET_DIR = os.path.join(ROOT, "data", "raw", "cn", "beijing_budget")
 HUTONG_DIR = os.path.join(ROOT, "data", "raw", "cn", "beijing_hutong")
 OUT_DIR = os.path.join(ROOT, "data", "processed")

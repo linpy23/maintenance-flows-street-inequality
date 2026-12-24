@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 crosscity_validation.py — SF counterfactual machine: cross-city external validity check
-(Paper 18 flagship upgrade; analysis/16 supplement, section 10)
+(cross-city validation)
 
 Question: do the SF-machine parameters (deterioration shape + allocation function,
 estimated on SF's 80-yr PCI panel, data/processed/counterfactual_out.txt) reproduce the
@@ -47,7 +47,7 @@ import os
 import numpy as np
 import pandas as pd
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 RAW_NYC = os.path.join(BASE, 'data', 'raw', 'nyc', 'nyc_ratings.csv')
 RAW_NYC_RESURF = os.path.join(BASE, 'data', 'raw', 'nyc', 'nyc_resurfacing.csv')
 RAW_SEA = os.path.join(BASE, 'data', 'raw', 'seattle', 'seattle_streets.csv')

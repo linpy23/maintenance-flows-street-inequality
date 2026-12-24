@@ -1,5 +1,5 @@
 ==============================================================================
-DOLLAR-BUDGET COUNTERFACTUAL (SF) — Paper 18 cost layer
+DOLLAR-BUDGET COUNTERFACTUAL (SF) — cost layer
 ==============================================================================
 
 UNIT COSTS (USD / lane-mile, base case)

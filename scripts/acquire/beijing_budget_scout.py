@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-beijing_budget_scout.py — 北京区级道路养护预算侦察脚本（可复现）
-Paper 18（NC equity trap）第三波中国层配套，2026-10-25 初版。
+beijing_budget_scout.py — 北京区级道路养护预算采集脚本（可复现）
+中国层配套脚本，2026-10-25 初版。
 
 用途：从北京三区（东城/海淀/朝阳）预决算公开专栏下载城管委/道路养护中心
 部门预算与决算附件，并提取"道路养护类"项目支出行。
@@ -18,7 +18,7 @@ Paper 18（NC equity trap）第三波中国层配套，2026-10-25 初版。
 - 检索科目关键词：道路养护 / 养护维修 / 道路巡查 / 桥梁维护 / 道路挖掘修复。
 - 功能科目：2120399（其他城乡社区公共设施支出）、2120303（小城镇基础设施建设）。
 
-运行：python scripts/beijing_budget_scout.py
+运行：python scripts/acquire/beijing_budget_scout.py
 依赖：requests, pdfplumber, openpyxl（无 requests 可换 curl，见 DOWNLOAD 配置）
 网络：国内直连（VPN 关）。
 """
@@ -35,7 +35,7 @@ import requests  # 若环境无 requests，改 DOWNLOAD_MODE = "curl"（用 subp
 DOWNLOAD_MODE = "requests"  # 或 "curl"（Windows 下断点续传更稳）
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                        "data", "raw", "cn", "beijing_budget")
 ROAD_KWS = ["道路养护", "养护维修", "道路巡查", "桥梁维护", "道路挖掘修复",
             "区管城市道路", "区属道路", "道路、桥梁养护"]

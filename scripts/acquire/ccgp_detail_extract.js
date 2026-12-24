@@ -1,4 +1,4 @@
-// ccgp 详情页金额提取函数（在页面上下文执行，MCP evaluate_script sourcePath 加载）
+// ccgp 详情页金额提取函数（在页面上下文执行，由 ccgp_detail_resume.py 加载）
 // 合规要点：纯 DOM 读取（innerText），无 fetch/XHR；末尾 sleep ~10.5s 保证相邻导航间隔 ≥10s
 async () => {
   const out = { t: new Date().toISOString() };

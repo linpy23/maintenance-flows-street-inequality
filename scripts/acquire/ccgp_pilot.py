@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 ccgp_pilot.py — 中国政府采购网 (ccgp.gov.cn) 道路维修类合同数据 试点采集
-Paper 18 / 第三波任务
 
-原理（2026-10-17 实测侦察结论）：
+原理（2026-10-17 实测结论）：
   - www.ccgp.gov.cn 主站对 curl 直接 403（腾讯 EdgeOne WAF，TLS 指纹级）
   - 搜索端点 search.ccgp.gov.cn/bxsearch 服务器端渲染；curl 首请求可过，
     但第 2 次起触发站点自身「频繁访问」封禁页（IP+频率级，冷却 >3 分钟）
@@ -16,7 +15,7 @@ Paper 18 / 第三波任务
   - 响应编码：Content-Type 无 charset，实测 utf-8 fatal 解码成功（个别老页
     面可能 GBK，脚本做 utf-8→gbk 回退）
 
-依赖：仅标准库；需 web-access skill 的 CDP Proxy 已运行（localhost:3456）。
+依赖：仅标准库；需本地 CDP Proxy 已运行（localhost:3456）。
 
 用法：
   python ccgp_pilot.py            # 全部任务
@@ -32,7 +31,7 @@ import urllib.request
 import urllib.parse
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[2]
 OUTDIR = BASE / "data" / "raw" / "cn" / "ccgp"
 OUTDIR.mkdir(parents=True, exist_ok=True)
 CSV_PATH = OUTDIR / "ccgp_roads_pilot.csv"
@@ -291,7 +290,7 @@ def write_manifest(new_rows, total_rows):
   2. search.ccgp.gov.cn 对 curl：首个请求可过，随后触发站点「频繁访问」封禁页（约 5-6 次请求/10 分钟内触发，冷却 >3 分钟，IP+频率级）
   3. 浏览器导航同样受限；采集经真实 Chrome 同源 fetch，间隔 {REQUEST_DELAY}s±2s，封禁自动退避 {BACKOFF_S}s、最多重试 {MAX_RETRY} 次
   4. 单查询未观测到 400 条上限（全国「道路养护」2024 年 558 条可翻 28 页）；仍按 年×城市×关键词 切分以保覆盖率
-- **采集脚本**：scripts/ccgp_pilot.py（经 web-access CDP Proxy 驱动用户 Chrome 后台 tab）
+- **采集脚本**：scripts/acquire/ccgp_pilot.py（经本地 CDP Proxy 驱动 Chrome 后台 tab）
 - **已知局限**：列表页摘要截断，部分行金额/项目编号为空；更正/废标/终止公告含在 bidType=0 中，可用「公告类型」列过滤
 """)
     log(f"manifest 已写入 {MANIFEST}")

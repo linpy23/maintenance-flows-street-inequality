@@ -4,7 +4,7 @@
 counterfactual_durability.py — SF dollar-budget counterfactual WITH treatment
 durability differences and life-cycle (cost per condition-year) accounting.
 
-Paper 18 cost layer, v2. Extends scripts/counterfactual_cost.py, which treats
+Cost layer, v2. Extends scripts/analysis/counterfactual/counterfactual_cost.py, which treats
 all four treatments as an instantaneous reset to PCI=100 with IDENTICAL
 post-treatment deterioration ("equal life") — the assumption most favorable to
 the best-first orthodoxy, flagged there as an upper-bound estimate. This
@@ -62,7 +62,7 @@ import sys
 
 import numpy as np
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 sys.path.insert(0, os.path.join(BASE, 'scripts'))
 import counterfactual_cost as cf  # noqa: E402  (count/dollar machines, same data)
 import counterfactual_sf as sf  # noqa: E402  (base helpers: seeds, classes, gini, pct)
@@ -268,7 +268,7 @@ def main():
 
     P('=' * 84)
     P('DOLLAR-BUDGET COUNTERFACTUAL WITH DURABILITY + LIFE-CYCLE COSTING (SF)')
-    P('Paper 18 cost layer v2 — extends counterfactual_cost.py (equal-life machine)')
+    P('Cost layer v2 — extends counterfactual_cost.py (equal-life machine)')
     P('=' * 84)
     P('')
     P('SERVICE LIVES (years; public literature, accessed 2026-10-25/26):')

@@ -1,0 +1,202 @@
+
+==============================================================================
+STEP 0  LOAD
+==============================================================================
+ratings rows: 519413 | valid (>0, 2018-2026): 446324 | unique valid segments: 84451
+treatment event table (matched): 50656 rows | years 2019-2026
+rw_type via CSCL street-name join: 87313/103721 segments mapped (84.2%)
+
+==============================================================================
+STEP A  ANCHOR REPRODUCTION (before any counterfactual work)
+==============================================================================
+A1 PAVING rows: 171199 | (oftcode x year) events: 50754 [manuscript anchor: 50,754]
+   match: PASS (diff +0)
+A2 matched events: 50656 / 50754 = 99.8% [manuscript: 99.8% matched]
+A3 pool rebuilt: n=300831 segment-years, treated=32301 [nyc_allocation.py: 300,831 / 32,301]
+   repair rate by pre-treatment percentile decile (pooled 2020-2025, %): d1:21.85 d2:19.04 d3:16.06 d4:13.63 d5:10.84 d6:8.44 d7:4.77 d8:5.62 d9:2.71 d10:3.02
+   worst decile 21.85% -> best decile 3.02% [anchor 21.9% -> 3.0%]
+   match: PASS
+   index-rate correlation (nyc_allocation.py convention, Pearson on deciles): -0.980 [anchor -0.980]
+   true Spearman(decile index, rate): -0.976 (p=1.5e-06)
+   logit pct only: n=300831 treated=32301 coef(pct/pp)=-0.02527 se=0.00023 p=0 OR per 10 pp=0.777 pseudo-R2=0.0692
+   logit pct + rw_type: n=300831 treated=32301 coef(pct/pp)=-0.02536 se=0.00023 p=0 OR per 10 pp=0.776 pseudo-R2=0.0696
+   OR anchor check: 0.776 [anchor 0.776] PASS
+   median pre-treatment percentile: 24.97 [anchor 25.0] PASS (n=44585)
+
+ANCHOR REPRODUCTION SUMMARY (case | reference | reproduced | status):
+              PAVING treatment events (oftcode x year) |       50,754 |         50,754 | PASS
+  spatially matched events (nyc_allocation.py artifact) | 50,656 (99.8%) | 50,656 (99.8%) | PASS
+   uptake worst decile -> best decile (2020-2025 pool) | 21.9% -> 3.0% | 21.85% -> 3.02% | PASS
+                                index-rate correlation |        -0.98 |         -0.980 | PASS
+                   logit OR per +10 pp (pct + rw_type) |        0.776 |          0.776 | PASS
+                       median pre-treatment percentile |         25.0 |          24.97 | PASS
+
+==============================================================================
+STEP B  SEGMENT STATE PANEL + MACHINE STOCK
+==============================================================================
+segment-year panel written: nyc_segment_year_panel.csv (rows=413516, segments=84451, years 2018-2026)
+observed annual flow series (inspection-year rows):
+  2018: n= 47460  mean rating=7.946  Gini(rating)=0.1272
+  2019: n= 58619  mean rating=7.832  Gini(rating)=0.1350
+  2020: n= 28904  mean rating=7.928  Gini(rating)=0.1311
+  2021: n= 54050  mean rating=8.103  Gini(rating)=0.1240
+  2022: n= 66431  mean rating=8.179  Gini(rating)=0.1224
+  2023: n= 60362  mean rating=8.083  Gini(rating)=0.1233
+  2024: n= 52573  mean rating=7.846  Gini(rating)=0.1372
+  2025: n= 45764  mean rating=7.825  Gini(rating)=0.1351
+  2026: n= 32161  mean rating=7.590  Gini(rating)=0.1404
+observed Gini slope 2018-2025 = +0.487e-3/yr [manuscript: +0.49e-3]
+observed Gini slope 2018-2026 = +1.073e-3/yr
+machine stock (2018 cross-section, dedup oftcode, max rating): n=43005
+  initial mean score = 79.72 (= rating 7.972) | Gini = 0.1261 | length-weighted Gini = 0.1301
+  share at top mass (rating 10 -> score 100): 11.1% | share >= 95: 27.1%
+treated segments per year (distinct): in-stock {2019: 249, 2020: 2584, 2021: 2919, 2022: 3081, 2023: 3010, 2024: 3253, 2025: 2956, 2026: 2368}
+                                   full network {2019: 652, 2020: 5872, 2021: 6658, 2022: 5961, 2023: 5852, 2024: 6388, 2025: 5715, 2026: 4555}
+budget module (count-based): primary Nt fill for 2018-2019 = 2967/yr (mean 2020-2025); observed 2020-2026 used as-is
+  Nt: 2018:2967 2019:2967 2020:2584 2021:2919 2022:3081 2023:3010 2024:3253 2025:2956 2026:2368
+  implied annual share on stock = 0.069 (SF machine 0.085; full-network unique-resurfacing share 10.2%)
+
+==============================================================================
+STEP C  DETERIORATION MODULE (NYC-fitted band shape, SF-style level calibration)
+==============================================================================
+consecutive inspection pairs (250-550 d, no PAVING event between): 222988
+gap days: median 397 | IQR [375, 440]
+NYC-fitted gross-loss shape (trimmed loss in [0,15] grid pts/yr, n=119846):
+  band :     0     1     2     3     4     5     6     7     8     9
+  loss :  4.45  4.45  4.05  5.28  5.61  5.57  6.24  6.58  6.52  3.30
+  se   :  0.01  0.01  0.20  0.13  0.08  0.05  0.04  0.04  0.04  0.02
+  n    :     0    42   222   985  2663  6878 12355 12643 11410 72648
+SF transfer shape (calibrated, c=0.4987) for comparison:
+  loss :  0.50  1.92  2.54  2.41  2.37  2.49  2.52  2.37  1.84  2.89
+pooled pair-weighted NYC gross loss (uncalibrated): 4.45 pts/yr
+  cap=30 variant:  7.49  7.49  4.10  6.06  7.22  7.22  8.33  9.80 11.00  6.30
+  gap 250-800d variant:  4.48  0.87  3.80  5.02  5.40  5.36  6.02  6.40  6.54  3.41
+
+==============================================================================
+STEP D  ALLOCATION MODULE
+==============================================================================
+current-rule logit (pct only): const=-1.0714  beta_pct=-0.02527/pp (OR per 10 pp = 0.777)
+pct+rw logit (sensitivity): const=-1.090 pct=-0.025 rw_0=+0.144 rw_2=-0.083 rw_3=+0.863 rw_6=-17.223 rw_7=+0.533 rw_9=-16.408
+empirical decile propensities (pooled 2020-2025 rates):
+  d1:21.85% d2:19.04% d3:16.06% d4:13.63% d5:10.84% d6:8.44% d7:4.77% d8:5.62% d9:2.71% d10:3.02%
+
+==============================================================================
+STEP E  COUNTERFACTUAL MACHINE (observed vs rules, 2018-2026)
+==============================================================================
+level calibration target: observed mean change 2018->2026 = -3.56 grid pts (7.946 -> 7.590 rating)
+CALIBRATION: c = 0.5776 on NYC-fitted shape (pooled calibrated gross loss = 2.57 pts/yr; uncalibrated 4.45)
+calibrated gross loss by band: 0: 2.57 1: 2.57 2: 2.34 3: 3.05 4: 3.24 5: 3.22 6: 3.60 7: 3.80 8: 3.77 9: 1.90
+
+simulated trajectories (primary spec: NYC shape, calibrated level, post=100, 3 seeds averaged):
+ year          current        empirical            worst             best           random   obsGini  obsMean
+ 2018           0.1261           0.1261           0.1261           0.1261           0.1261   0.1272  79.46
+ 2019           0.1303           0.1305           0.1107           0.1369           0.1339   0.1350  78.32
+ 2020           0.1351           0.1353           0.1054           0.1474           0.1424   0.1311  79.28
+ 2021           0.1392           0.1395           0.1010           0.1587           0.1509   0.1240  81.03
+ 2022           0.1423           0.1432           0.0970           0.1708           0.1594   0.1224  81.79
+ 2023           0.1452           0.1459           0.0935           0.1830           0.1676   0.1233  80.83
+ 2024           0.1470           0.1480           0.0894           0.1948           0.1751   0.1372  78.46
+ 2025           0.1491           0.1504           0.0858           0.2061           0.1828   0.1351  78.25
+ 2026           0.1529           0.1545           0.0843           0.2179           0.1912   0.1404  75.90
+
+simulated mean condition:
+ year          current        empirical            worst             best           random
+ 2018            79.72            79.72            79.72            79.72            79.72
+ 2019            79.12            79.12            81.14            76.96            78.44
+ 2020            78.16            78.18            81.30            73.97            76.87
+ 2021            77.66            77.70            81.76            71.02            75.73
+ 2022            77.47            77.45            82.37            68.13            74.84
+ 2023            77.29            77.31            82.90            65.22            74.02
+ 2024            77.27            77.27            83.49            62.15            73.37
+ 2025            76.99            76.95            83.69            59.01            72.53
+ 2026            76.21            76.14            83.29            55.90            71.34
+
+rule spectrum at 2026 (primary spec): Gini(condition) / mean condition / mean selected percentile:
+     current: Gini2026=0.1529  mean2026=76.21  sel_pct=32.4+/-0.1  slope2018-2025=+3.310e-3/yr
+   empirical: Gini2026=0.1545  mean2026=76.14  sel_pct=32.7+/-0.3  slope2018-2025=+3.488e-3/yr
+       worst: Gini2026=0.0843  mean2026=83.29  sel_pct=2.4+/-0.0  slope2018-2025=-5.101e-3/yr
+        best: Gini2026=0.2179  mean2026=55.90  sel_pct=93.1+/-0.0  slope2018-2025=+11.530e-3/yr
+      random: Gini2026=0.1912  mean2026=71.34  sel_pct=47.9+/-0.4  slope2018-2025=+8.179e-3/yr
+  headline: Gini(current)-Gini(worst-first) = +0.0686; Gini(best-first)-Gini(current) = +0.0651
+  current rule achieves 35.8% of the inequality reduction of worst-first (vs random baseline)
+validation: current-rule sim Gini vs observed flow Gini: r = 0.343, MAD = 0.0115
+per-segment 2026 scores written: nyc_machine_final_scores.csv
+length-weighted Gini at 2026 (primary spec, seed-42 vectors):
+     current: unweighted 0.1535  length-weighted 0.1578
+   empirical: unweighted 0.1550  length-weighted 0.1600
+       worst: unweighted 0.0843  length-weighted 0.0860
+        best: unweighted 0.2179  length-weighted 0.2211
+      random: unweighted 0.1917  length-weighted 0.1982
+
+seed bands (30 seeds; mean +/- sd of 2026 Gini):
+     current: 0.1527 +/- 0.0004
+   empirical: 0.1544 +/- 0.0004
+      random: 0.1914 +/- 0.0004
+
+==============================================================================
+STEP F  SENSITIVITIES
+==============================================================================
+F1 post-treatment reset: 100 (primary) vs 95 (rating 9.5)
+                                         post=95: current=0.1420  empirical=0.1439  worst=0.0737  best=0.2098  random=0.1794
+F2 SF-shape transfer (crosscity Spec B convention: re-anchored level)
+  SF-shape re-anchored c' = 1.1774 (crosscity value at share 8.45%: 1.3293)
+                           SF shape, re-anchored: current=0.1303  empirical=0.1328  worst=0.0617  best=0.2006  random=0.1676
+F3 uncalibrated NYC shape (c=1)
+                          NYC shape uncalibrated: current=0.2401  empirical=0.2416  worst=0.1568  best=0.3177  random=0.2881
+F4 shape +/-1 sigma
+                                      shape -1sd: current=0.1519  empirical=0.1531  worst=0.0834  best=0.2160  random=0.1896
+                                      shape +1sd: current=0.1542  empirical=0.1553  worst=0.0848  best=0.2200  random=0.1925
+F5 budget/share variants
+                             constant Nt=2967/yr: current=0.1513  empirical=0.1533  worst=0.0817  best=0.2171  random=0.1905
+               Nt x1.5 (all-network share 10.2%): current=0.1105  empirical=0.1124  worst=0.0418  best=0.2253  random=0.1622
+                       Nt x1.22 (SF share 8.45%): current=0.1335  empirical=0.1348  worst=0.0623  best=0.2213  random=0.1793
+F6 pct+rw logit (current rule with rw-type dummies)
+                            pct+rw logit current: Gini2026=0.1528
+
+==============================================================================
+STEP G  RATING-MAP SENSITIVITIES (x10 vs percentile-decile vs official bands)
+==============================================================================
+G1 percentile (midrank decile) map: monotone non-linear rescaling of the ordinal scale
+                                  map=percentile: c=1.244 target_dmean=-5.39  current=0.4393  empirical=0.4390  worst=0.3416  best=0.7887  random=0.5171
+                                                  shape:  2.31  5.89  7.15  6.99  6.54  6.36  4.66  4.92  3.67  4.21
+                         map=percentile post-alt: current=0.4508  empirical=0.4495  worst=0.3468  best=0.7794  random=0.5285
+G2 official 3-band map (Poor 1-4 / Fair 5-7 / Good 8-10; audit cut: <=7 eligible, 5-6 priority; band midpoints 25/60/90 = analyst completion)
+                              map=official bands: c=0.405 target_dmean=-3.88  current=0.1187  empirical=0.1221  worst=0.0480  best=0.1680  random=0.1446
+                                                  shape:  6.05  6.05  0.00  6.05  6.05  6.05  4.64  6.05  6.05  7.04
+                     map=official bands post-alt: current=0.1187  empirical=0.1221  worst=0.0480  best=0.1680  random=0.1446
+
+==============================================================================
+STEP H  OPEN-COHORT VARIANT (all 84,451 rated segments, staggered entry)
+==============================================================================
+open-cohort stock: 84451 segments; entry years {2018: 43005, 2019: 28926, 2020: 8554, 2021: 1128, 2022: 1612, 2023: 543, 2024: 325, 2025: 239, 2026: 119}
+open-cohort Nt: 2018:6074 2019:6074 2020:5872 2021:6658 2022:5961 2023:5852 2024:6388 2025:5715 2026:4555
+open-cohort calibrated c = 0.6108
+     current: Gini2026=0.1555  slope2018-2025=+2.860e-3/yr
+   empirical: Gini2026=0.1579  slope2018-2025=+3.170e-3/yr
+       worst: Gini2026=0.0819  slope2018-2025=-6.083e-3/yr
+        best: Gini2026=0.2364  slope2018-2025=+13.238e-3/yr
+      random: Gini2026=0.1979  slope2018-2025=+8.346e-3/yr
+  observed flow-series Gini slope 2018-2025 = +0.487e-3/yr (target direction)
+
+==============================================================================
+STEP I  CLUSTER BOOTSTRAP (segments; parameter uncertainty, not significance)
+==============================================================================
+  bootstrap rep 10/50
+  bootstrap rep 20/50
+  bootstrap rep 30/50
+  bootstrap rep 40/50
+  bootstrap rep 50/50
+bootstrap (50 reps) Gini2026(current): 2.5/50/97.5 = 0.1526 / 0.1531 / 0.1540
+bootstrap Gini(current)-Gini(worst-first): 2.5/50/97.5 = +0.0675 / +0.0684 / +0.0700
+bootstrap c: 2.5/50/97.5 = 0.576 / 0.581 / 0.586
+bootstrap beta_pct: 2.5/50/97.5 = -0.02564 / -0.02535 / -0.02499
+
+outputs written to data\processed\nyc_machine:
+  nyc_machine_out.txt
+  nyc_segment_year_panel.csv
+  nyc_machine_trajectories.csv
+  nyc_machine_rules_2026.csv
+  nyc_machine_sensitivities.csv
+  nyc_machine_bootstrap.csv
+  nyc_machine_final_scores.csv
+  nyc_machine_params.json

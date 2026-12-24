@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Curated Chinese -> English romanization for figure text (Paper 18).
+"""Curated Chinese -> English romanization for figure text.
 
 Convention (consistent with the SI tables): concatenated pinyin syllables
 with the first letter capitalized, plus an English generic term:

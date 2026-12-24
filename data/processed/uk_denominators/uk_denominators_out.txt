@@ -1,0 +1,228 @@
+##########################################################################################
+# SECTION 1 — RDC0120 A-road raw census
+##########################################################################################
+raw CSV rows (as read) = 160; rows after dedup+ONS-nonnull = 160; unique ONS codes = 160
+FYE columns = FYE 2008 .. FYE 2026 (n=19)
+England aggregate row present = True; LA-type rows = 159
+code-prefix census: E06=65, E08=36, E09=33, E10=25, E92=1
+n_recent uses ['FYE 2024', 'FYE 2025', 'FYE 2026'] (>=2 rule)
+n_recent>=2 all rows = 151  (England row has 3/3 recent values)
+n_recent>=2 LA-only = 150
+rows failing n_recent filter (n=9):
+   E10000004 | Cheshire [note 10] | 2024=nan | 2025=nan | 2026=nan
+   E10000006 | Cumbria [note 11] | 2024=nan | 2025=nan | 2026=nan
+   E10000021 | Northamptonshire [note 8, 13] | 2024=nan | 2025=nan | 2026=nan
+   E06000021 | Stoke-on-Trent UA | 2024=nan | 2025=nan | 2026=nan
+   E10000034 | Worcestershire | 2024=nan | 2025=nan | 2026=4.0
+   E10000001 | Bedfordshire [note 10] | 2024=nan | 2025=nan | 2026=nan
+   E06000028 | Bournemouth UA [note 15] | 2024=nan | 2025=nan | 2026=nan
+   E06000053 | Isles of Scilly UA [note 16] | 2024=nan | 2025=nan | 2026=nan
+   E06000029 | Poole UA [note 15] | 2024=nan | 2025=nan | 2026=nan
+
+per-FYE non-missing count (%red, A roads):
+          all_rows  la_only  among_n_recent_all  among_n_recent_la
+FYE 2008       149      148                 141                140
+FYE 2009       150      149                 142                141
+FYE 2010       151      150                 145                144
+FYE 2011       135      134                 129                128
+FYE 2012       148      147                 142                141
+FYE 2013       145      144                 140                139
+FYE 2014       151      150                 145                144
+FYE 2015       152      151                 146                145
+FYE 2016       151      150                 145                144
+FYE 2017       150      149                 144                143
+FYE 2018       150      149                 144                143
+FYE 2019       151      150                 145                144
+FYE 2020       130      129                 126                125
+FYE 2021       125      124                 121                120
+FYE 2022       120      119                 117                116
+FYE 2023       147      146                 145                144
+FYE 2024       150      149                 150                149
+FYE 2025       150      149                 150                149
+FYE 2026       150      149                 149                148
+
+##########################################################################################
+# SECTION 2 — IMD2019 join (uk_panel_v1.py replication)
+##########################################################################################
+IMD File 7: 32844 LSOA rows -> 317 LAD2019 units
+n_recent>=2 rows = 151 -> IMD inner join = 121
+unmatched in IMD join (n=30):
+   E06000063 | Cumberland [note 11]
+   E10000017 | Lancashire
+   E06000064 | Westmorland and Furness [note 11]
+   E08000038 | Barnsley
+   E06000065 | North Yorkshire [note 8]
+   E08000039 | Sheffield [note 8]
+   E10000007 | Derbyshire [note 8, 12]
+   E10000018 | Leicestershire
+   E10000019 | Lincolnshire
+   E06000061 | North Northamptonshire UA [note 8, 13]
+   E10000024 | Nottinghamshire [note 8]
+   E06000062 | West Northamptonshire UA [note 8, 13]
+   E10000028 | Staffordshire [note 8]
+   E10000031 | Warwickshire
+   E10000003 | Cambridgeshire [note 8]
+   E10000012 | Essex
+   E10000015 | Hertfordshire
+   E10000020 | Norfolk
+   E10000029 | Suffolk
+   E06000060 | Buckinghamshire
+   E10000011 | East Sussex
+   E10000014 | Hampshire
+   E10000016 | Kent
+   E10000025 | Oxfordshire
+   E10000030 | Surrey
+   E10000032 | West Sussex
+   E10000008 | Devon
+   E10000013 | Gloucestershire
+   E06000066 | Somerset
+   E92000001 | [z]
+England aggregate row in IMD-joined frame: False
+cross-section (FYE2025 non-missing, IMD matched) n = 120
+Spearman(%red FYE2025, income score) rho=-0.0196 p=0.8314 n=120
+FYE2022 non-missing among IMD-joined panel (121) = 93
+per-year Gini n on the IMD-joined panel (the 'divergence panel' series):
+   FYE 2008: Gini=0.2995 n=115
+   FYE 2009: Gini=0.3095 n=116
+   FYE 2010: Gini=0.3109 n=119
+   FYE 2011: Gini=0.2981 n=106
+   FYE 2012: Gini=0.2921 n=117
+   FYE 2013: Gini=0.3869 n=115
+   FYE 2014: Gini=0.4189 n=119
+   FYE 2015: Gini=0.3334 n=120
+   FYE 2016: Gini=0.3155 n=119
+   FYE 2017: Gini=0.3135 n=118
+   FYE 2018: Gini=0.3624 n=118
+   FYE 2019: Gini=0.3403 n=119
+   FYE 2020: Gini=0.4949 n=100
+   FYE 2021: Gini=0.3981 n=95
+   FYE 2022: Gini=0.4181 n=93
+   FYE 2023: Gini=0.3373 n=118
+   FYE 2024: Gini=0.3586 n=120
+   FYE 2025: Gini=0.3573 n=120
+   FYE 2026: Gini=0.3550 n=119
+>> 121-panel Gini trend = +4.2342e-3/yr; endpoints 0.2995 -> 0.3550
+
+##########################################################################################
+# SECTION 3 — cleaned condition panel (uk_ruc_v2_panel.csv, producer uk_ruc_v2.py)
+##########################################################################################
+panel rows = 2850; LAs = 150; FYE 2008-2026
+pivot: 150 LAs x 19 years
+condition-complete FYE2010-2026 (17 years) = 81
+condition-complete FYE2008-2026 (19 years) = 77
+Derbyshire E10000007 in panel = True
+per-year non-missing count on the 150-LA condition panel:
+FYEint
+2008    140
+2009    141
+2010    144
+2011    128
+2012    141
+2013    139
+2014    144
+2015    145
+2016    144
+2017    143
+2018    143
+2019    144
+2020    125
+2021    120
+2022    116
+2023    144
+2024    149
+2025    149
+2026    148
+coverage min = 116 (FYE 2022), max = 149 (FYE 2024)
+
+##########################################################################################
+# SECTION 4 — beta panel (uk_beta_panel.csv, producer uk_beta.py)
+##########################################################################################
+beta panel: 2571 rows; 163 authorities; FYE 2010-2026
+spending-complete FYE2010-2025 (S=rev+cap both present) = 139
+  of which also condition-complete FYE2010-2026 = 77
+  of which also condition-complete FYE2008-2026 = 73
+condition-complete-17 not spending-complete: ['E06000057', 'E06000060', 'E06000065', 'E08000037']
+all-19-year-complete not spending-complete: ['E06000057', 'E06000060', 'E06000065', 'E08000037']
+beta ONS prefix census: E06=974, E08=604, E09=561, E10=432
+
+##########################################################################################
+# SECTION 5 — machine universe (exact reproduction of uk_counterfactual.main)
+##########################################################################################
+condition pivot cols: 2008..2026
+universe = condition-complete FYE2010-2026 AND spending-complete FYE2010-2025 -> n = 77
+Derbyshire in universe: True
+Barnsley-family codes in universe: []
+
+##########################################################################################
+# SECTION 6 — Barnsley / Sheffield alias-code seam
+##########################################################################################
+RDC0120 A raw rows containing Barnsley/Sheffield:
+   E08000038 | Barnsley | n_recent=3
+   E08000039 | Sheffield [note 8] | n_recent=3
+uk_ruc_v2_A_classified rows:
+   E08000038 | Barnsley | ruc6=Urban with Minor Conurbation | years_with_red=17
+   E08000039 | Sheffield [note 8] | ruc6=Urban with Minor Conurbation | years_with_red=16
+condition-year coverage for the alias rows (FYE2010-2026 non-missing):
+   E08000038: 15/17 complete; missing years=[2022, 2023]
+   E08000039: 14/17 complete; missing years=[2011, 2012, 2013]
+beta panel presence:
+   E08000016 in uk_beta_panel: True
+   E08000019 in uk_beta_panel: True
+   E08000038 in uk_beta_panel: True
+   E08000039 in uk_beta_panel: True
+   RO multiyear LA_name=='Barnsley': ONS codes ['E08000016', 'E08000038'] (rows=9, statuses=['submitted'])
+   RO multiyear LA_name=='Sheffield': ONS codes ['E08000019', 'E08000039'] (rows=9, statuses=['submitted'])
+COR 2024-25 roads file codes for Barnsley/Sheffield:
+   E08000016 | Barnsley
+   E08000019 | Sheffield
+RDL0102a 2025 codes for Barnsley/Sheffield:
+   E08000038 | Barnsley
+   E08000039 | Sheffield
+IMD2019 LAD codes for Barnsley/Sheffield:
+   E08000016 | inc_mean=0.1700
+   E08000019 | inc_mean=0.1563
+
+##########################################################################################
+# SECTION 6b — alias code usage per RDL year source and per RO2/COR year
+##########################################################################################
+RDL0102a membership of the four codes, per year source:
+   2023: E08000016=yes, E08000019=yes, E08000038=no, E08000039=no
+   (2021/2022 zips exist; beta miles series for FYE2010-2024 implies 2009-2023 RDL years all carry E08000016/19)
+   2025: E08000016=no, E08000019=no, E08000038=yes, E08000039=yes
+RO2 multiyear: non-null net-current expenditure (lines 31+32+33, GBPk) by code-year:
+   E08000016: 8 non-null years; 201803:48.0, 201903:46.0, 202003:-69.0, 202103:-44.0 ...
+   E08000019: 8 non-null years; 201803:2224.0, 201903:2346.0, 202003:2370.0, 202103:2525.0 ...
+   E08000038: 1 non-null years; 202603:54.0
+   E08000039: 1 non-null years; 202603:2911.0
+COR year files: which of the four codes appear
+   COR FYE2010: codes present []
+   COR FYE2016: codes present ['E08000016', 'E08000019']
+   COR FYE2017: codes present ['E08000016', 'E08000019']
+   COR FYE2018: codes present ['E08000016', 'E08000019']
+   COR FYE2021: codes present ['E08000016', 'E08000019']
+   COR FYE2025: codes present ['E08000016', 'E08000019']
+
+##########################################################################################
+# SECTION 7 — RDL 2024 missing-year handling
+##########################################################################################
+RDL source inventories:
+   pre-2021 rdl0102.ods sheets: 5 entries (years via sheet names)
+   2021_extracted/.../RDL0102.ods exists: True
+   2022_extracted/.../RDL0102.ods exists: True
+   2023_extracted/.../RDL0102.ods exists: True
+   2024 extracted dir exists: False
+   top-level rdl010*.ods (2025 publication): rdl0101.ods, rdl0102.ods, rdl0103.ods
+   => year labels assembled in uk_beta.py: 2009-2020 (pre-2021 sheets) + 2021,2022,2023 + 2025
+   uk_beta.py line: length[2024] = (length[2023][k] + length[2025][k]) / 2 for k in both(2023,2025)
+RDL 2023 LAs = 153, 2025 LAs = 153, intersection = 151
+in 2023 only = 2 ['E08000016', 'E08000019']...; in 2025 only = 2 ['E08000038', 'E08000039']...
+England length (intersection set): 2023 = 181,140 mi, 2025 = 182,356 mi, interp 2024 = 181,748 mi
+per-LA |2025-2023| change: median 3.50 mi, p90 23.60 mi, max 56.30 mi
+LAs with zero change 2023->2025: 3/151
+Does rdl0102__RDL0102a.csv contain a 2024 column/label? False
+
+##########################################################################################
+# SECTION 8 — related auxiliary counts (B/C, U, UK panel v2; '113-121' range)
+##########################################################################################
+B/C roads: n_recent>=2 all=144 (LA-only=143); IMD join=113; FYE2025 n=111
+U roads: n_recent>=2 all=147 (LA-only=146); IMD join=117; FYE2025 n=116

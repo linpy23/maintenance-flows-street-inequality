@@ -3,7 +3,7 @@
 import csv
 import os
 
-BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                     "data", "raw", "cn", "beijing_budget")
 HDR = ["区", "年", "类型", "单位", "科目", "金额万元", "来源URL"]
 

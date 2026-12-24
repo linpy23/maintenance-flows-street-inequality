@@ -1,11 +1,11 @@
 # 深圳层（中国层道路等级轴）数据 manifest
 
-- 更新于：2026-10-25 20:45（Paper 18 中国层道路等级轴采集会话）
+- 更新于：2026-10-25 20:45（中国层道路等级轴采集会话）
 - 目录：`data/raw/cn/shenzhen/`
 
 ## 1. 深圳道路名录（opendata.sz.gov.cn）
 
-- **数据集**：城市道路信息（即前期侦察线索所称"分区道路名录"），resId=`29200/00403085`
+- **数据集**：城市道路信息（即"分区道路名录"），resId=`29200/00403085`
 - **详情页**：https://opendata.sz.gov.cn/data/dataSet/toDataDetails/29200_00403085
 - **来源单位**：深圳市交通运输局；更新日期 2026-08-28；数据量 **11,686 条**；开放方式：完全开放
 - **获取方式**：平台文件下载需登录实名（客户端校验），但 POST `/data/dataSet/singleFileDownload`（fileId+resId）匿名即可返回带 filekey 的下载 URL，且 filekey 与会话绑定（curl 无效），需浏览器会话内 fetch 取回。**注意正确 resId 是斜杠格式 `29200/00403085`**（下划线格式 getPreviewData 返回"数据异常"）
@@ -35,7 +35,7 @@
 - **金额**：详情页补采 73 行全部完成；**28/75 行有金额**（中标（成交）金额 15、预算金额 8、中标金额 3 + 列表页自带），47 行为更正/招标/无金额型（标记 已补采(无金额)）
 - **封禁事件**：0（全程导航间隔 10–14s，无退避触发）
 - **合规姿势**：专用 Chrome（--no-proxy-server 国内直连）真实浏览器导航 + 页面内纯 DOM 解析（无 fetch/XHR 循环）；与京沪采集器同口径
-- **脚本**：`scripts/ccgp_shenzhen.py`（断点续传，state 为事实源）
+- **脚本**：`scripts/acquire/ccgp_shenzhen.py`（断点续传，state 为事实源）
 
 ## 3. 严格道路名提取 × 名录 join（道路等级轴）
 
@@ -60,7 +60,7 @@
   | 宝安 | 4 | 0 |
   | （市级机构等） | 4 | 2 |
 - **产出**：`ccgp_shenzhen_grade_flow.csv`（行×路名匹配明细）、`join_report.txt`（完整报表）
-- **脚本**：`scripts/shenzhen_road_join.py`
+- **脚本**：`scripts/acquire/shenzhen_road_join.py`
 
 ## 4. 遗留动作
 

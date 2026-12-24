@@ -1,255 +1,356 @@
 # -*- coding: utf-8 -*-
-"""fig2_rq1_panel — income gradients in the stock, four regimes.
+"""fig_counterfactual, Fig_2: SF counterfactual allocation machine (4 panels).
 
 Contract (five points):
-1. Core conclusion: condition stocks show weak-to-zero income gradients in
-   three regimes (US six cities, England, China districts) but Japan adds a
-   fourth shape — a significant pro-affluent bridge-stock gradient that is
-   currently narrowing (ED Fig. 5).
-2. Evidence chain: a) six-city decile curves with uniform axes and uniform
-   rho/p corner annotations; b) England %red vs deprivation scatter
-   (rho = -0.020, p = 0.83); c) China district contract flow vs income
-   (rho = -0.480, p = 0.008, pro-poor; by-city primary; Guangzhou added
-   2026-10-26, n = 7, rho = -0.643, p = 0.119); d) Japan 47
-   prefectures: local-bridge judgment III/IV share vs per-capita
-   prefectural income (FY2023), extremes labelled (Niigata/Nagano vs
-   Shiga/Miyazaki).
-3. Archetype: quantitative grid.
-4. Backend: Python/matplotlib exclusively.
-5. Export: PDF only (fonttype 42), Arial 6.5/7.5/9, 183 mm, white bg.
+1. Core conclusion: the allocation rule alone spans the reachable space of
+ segment-level condition inequality (count machine, free-repair benchmark);
+ under equal dollar budgets, however, the current (observed) rule dominates
+ both allocation extremes on citywide mean PCI (+22.7 to +26.9 points) and
+ remains the least unequal rule, the free-token "double win" of worst-first
+ does not survive costing.
+2. Evidence chain: a) six Gini trajectories 1994-2025 with 2025 end values
+ annotated (hero); b) 2025 mean PCI under the six rules; c) validation
+ scatter, current-rule simulation vs observed annual Gini (r = 0.777 /
+ 0.615); d) NEW equal-dollar budgets: 2025 mean PCI (bars, left axis) and
+ Gini (points + line, right axis) under five rules, with the red note that
+ the observed rule dominates both extremes.
+3. Archetype: quantitative grid (2x2).
+4. Backend: Python/matplotlib exclusively (project rule).
+5. Export: PDF only (fonttype 42), Arial 6.5/7.5/9 pt, 183 mm,
+ white background; QA via fig_common.save_all.
 
-Japan data/expected values come from ED_Fig_4.py (single loader shared
-with ED_Fig_5); expected numbers are parsed from the precheck out.txt files.
-Layout: 2x2 (a top-left six mini panels, b top-right England, c bottom-left
-China, d bottom-right Japan).
+Data: data/processed/counterfactual_out.txt (count machine, panels a-c) and
+data/processed/counterfactual_cost_out.txt (equal-dollar, panel d), parsed
+here, never hardcoded; headline numbers are asserted against both files.
+
+Update 2026-10-25 (fourth panel, cost layer): the old green "double win"
+annotation ("worst-first: Gini -0.070 and +12.7 PCI points versus observed")
+is deleted, notes 16 section 8 overturns it under equal dollars, and panels
+a/b now carry the "free-repair benchmark (no cost)" qualifier. Panel d is the
+new dollar-budget main result. See analysis/16_counterfactual_notes.md sec. 8.
+
+Run with --preview to additionally write a QA preview PNG to the repository root
+(figures/ still receives PDF only).
 """
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-
 import numpy as np
-import pandas as pd
-from scipy.stats import spearmanr
-from fig_common import (BASE, PROC, RAW, PALETTE, C_BJ, C_SH, FS_BASE,
-                        W_MAIN, save_all, panel_label)
-from romanize_zh import CITY_EN
-from ED_Fig_4 import (load_jp_stock, load_income23, jp_expected_from_outtxt,
-                       JP_LABEL)
-import matplotlib.pyplot as plt
 
+sys.path.insert(0, str(Path(__file__).parent))
+from fig_common import (PROC, PALETTE, FS_TICK, FS_BASE, W_MAIN,
+                        save_all, panel_label)
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+C_GREEN = PALETTE["sig_green"]
+C_RED = PALETTE["sig_red"]
 C_BLUE = PALETTE["blue_dark"]
 C_BLUE2 = PALETTE["blue_mid"]
-C_VIOLET = PALETTE["violet"]
+C_SOFT = PALETTE["blue_soft"]
 C_DARK = PALETTE["n_dark"]
 C_MID = PALETTE["n_mid"]
+C_BLACK = PALETTE["n_black"]
+C_OBS = "#27496D"  # observed rule: dark slate blue, off the text colour #272727
 
-# ======================= panel a: six US cities =======================
-PANELS = [
-    ("Pittsburgh", "Pittsburgh"),
-    ("SF", "San Francisco"),
-    ("Denver", "Denver"),
-    ("Seattle", "Seattle"),
-    ("Austin", "Austin"),
-    ("NYC", "New York City"),
-]
-df = pd.read_csv(PROC / "rq1_all_cities.csv")
+# ------------------------------------------------------------------- data
+COLS = ["current", "empirical", "worst", "best", "random", "obs"]
 
-# ======================= panel b: England =======================
-uk_path = RAW / "uk" / "rdc" / "rdc0120__RDC0120_A_Road_and_Motorway.csv"
-r = pd.read_csv(uk_path, low_memory=False)
-r = r.loc[:, ~r.columns.duplicated()].copy()
-fy_cols = [c for c in r.columns if c.startswith("FYE")][:19]
-keep = ["ONS Area Code", "Region", "Local Authority"] + fy_cols
-r = r[keep].copy()
-for c in fy_cols:
-    r[c] = pd.to_numeric(r[c].astype(str).str.replace(r"[\[\]x-z]", "", regex=True),
-                         errors="coerce")
-r = r.dropna(subset=["ONS Area Code"])
-r["n_recent"] = r[fy_cols[-3:]].notna().sum(axis=1)
-r = r[r["n_recent"] >= 2].copy()
 
-imd = pd.read_csv(RAW / "uk" / "imd" /
-                  "File_7_-_All_IoD2019_Scores__Ranks__Deciles_and_Population_Denominators.csv",
-                  low_memory=False)
-lad_code = "Local Authority District code (2019)"
-la = imd.groupby(lad_code).agg(inc_mean=("Income Score (rate)", "mean")).reset_index()
-j = r.merge(la, left_on="ONS Area Code", right_on=lad_code, how="inner")
-j3 = j.dropna(subset=["FYE 2025", "inc_mean"])
-rho_uk, p_uk = spearmanr(j3["FYE 2025"], j3["inc_mean"])
-print(f"[UK] n={len(j3)} rho={rho_uk:.3f} p={p_uk:.3f}  (expect 120 / -0.020 / 0.831)")
+def load_rules(out_path):
+    """Parse a counterfactual out.txt: year + six rule columns for the Gini
+    and mean-PCI trajectory tables ('-' = missing observation year)."""
+    txt = out_path.read_text(encoding="utf-8")
 
-# ======================= panel c: China =======================
-cc = pd.read_csv(PROC / "ccgp_row_district_v2.csv", encoding="utf-8-sig")
-cc = cc[cc["区县_补全"] != "未识别"].copy()
-cc["count"] = 1
-cc_dist = cc.groupby(["城市", "区县_补全"], as_index=False)["count"].sum()
+    def parse_block(marker):
+        lines = txt.splitlines()
+        i = next(k for k, ln in enumerate(lines) if marker in ln)
+        rows = []
+        for ln in lines[i + 2:]:
+            parts = ln.split()
+            if not parts:
+                break
+            rows.append(parts)
+        return rows
 
-inc = pd.read_csv(RAW / "cn" / "income" / "beijing_shanghai_district_income.csv",
-                  encoding="utf-8-sig")
-inc["dist_norm"] = inc["区县"].str.replace("区$", "", regex=True)
-cc_dist["dist_norm"] = cc_dist["区县_补全"].str.replace("区$", "", regex=True)
-m = cc_dist.merge(inc[["城市", "dist_norm", "人均可支配收入_元"]],
-                  on=["城市", "dist_norm"], how="inner")
-rho_cn, p_cn = spearmanr(m["count"], m["人均可支配收入_元"])
-print(f"[CN pooled] n={len(m)} rho={rho_cn:.3f} p={p_cn:.3f}  (expect 29 / -0.480 / 0.008)")
-for city in ["北京", "上海"]:
-    sub = m[m["城市"] == city]
-    rr, pp = spearmanr(sub["count"], sub["人均可支配收入_元"])
-    print(f"[CN {CITY_EN[city]}] n={len(sub)} rho={rr:.3f} p={pp:.3f}")
-bjy = m[m["城市"] == "北京"]
-shy = m[m["城市"] == "上海"]
-rb, pb = spearmanr(bjy["count"], bjy["人均可支配收入_元"])
-rs, ps = spearmanr(shy["count"], shy["人均可支配收入_元"])
+    g_rows = parse_block("simulated Gini trajectories")
+    m_rows = parse_block("simulated mean PCI trajectories")
+    assert len(g_rows) == 32 and len(m_rows) == 32, \
+        f"{out_path.name}: expected 1994-2025 (32 rows)"
+    years = np.array([int(r[0]) for r in g_rows])
+    g = {c: np.array([np.nan if r[1 + i] == "-" else float(r[1 + i])
+                      for r in g_rows]) for i, c in enumerate(COLS)}
+    m = {c: np.array([np.nan if r[1 + i] == "-" else float(r[1 + i])
+                      for r in m_rows]) for i, c in enumerate(COLS)}
+    return years, g, m
 
-# Guangzhou (2024–2025 collection; main test n = 7 districts with flow)
-gzf = pd.read_csv(RAW / "cn" / "guangzhou" / "ccgp_guangzhou_district_flow.csv",
-                  encoding="utf-8-sig")
-gzi = pd.read_csv(RAW / "cn" / "income" / "guangzhou_district_income.csv",
-                  encoding="utf-8-sig")
-gzi24 = gzi[gzi["年份"] == 2024].copy()
-gzi24["dist_norm"] = gzi24["区"].str.replace("区$", "", regex=True)
-gzf["dist_norm"] = gzf["采购人区"].str.replace("区$", "", regex=True)
-gz = gzf.merge(gzi24[["dist_norm", "人均可支配收入_元"]], on="dist_norm")
-gz = gz[gz["合同公告数"] > 0].copy()
-rgz, pgz = spearmanr(gz["合同公告数"], gz["人均可支配收入_元"])
-print(f"[CN Guangzhou] n={len(gz)} rho={rgz:.3f} p={pgz:.3f}  "
-      f"(expect 7 / -0.643 / 0.119)")
 
-# ======================= panel d: Japan =======================
-jp_exp = jp_expected_from_outtxt()          # authoritative numbers, out.txt
-jp_stock = load_jp_stock()
-jp_inc = load_income23()
-m_jp = jp_stock[jp_stock["report"] == "r07"].merge(jp_inc, on="prefecture")
-rho_jp, p_jp = spearmanr(m_jp["poor_share"], m_jp["income_pc"])
-assert abs(rho_jp - jp_exp["rho07"]) < 1e-3, (rho_jp, jp_exp["rho07"])
-assert p_jp < 0.05
-print(f"[JP Fig_2d] n={len(m_jp)} rho={rho_jp:+.3f} p={p_jp:.3f}  "
-      f"(expect {jp_exp['rho07']:+.3f} / {jp_exp['p07']:.3f} "
-      f"from jp_precheck_out.txt)")
-JP_ANNOT = [("長野県", 1.048, 0.00, "left"),   # max r07 (14.0%) and min r07
-            ("新潟県", 0.842, 0.19, "left"),   # (2.2%), the two historical
-            ("滋賀県", 1.026, -1.05, "left"),  # extremes
-            ("宮崎県", 1.016, -1.14, "left")]  # (x multiplier, dy, ha)
+YEARS, G, M = load_rules(PROC / "counterfactual_out.txt")
+CYEARS, GD, MD = load_rules(PROC / "counterfactual_cost_out.txt")
+assert np.array_equal(YEARS, CYEARS), "the two machines must share years"
+y25 = YEARS == 2025
 
-# ================================ figure =================================
-fig = plt.figure(figsize=(W_MAIN, 5.1))
-gs = fig.add_gridspec(2, 2, left=0.075, right=0.985, top=0.93, bottom=0.09,
-                      wspace=0.34, hspace=0.46)
+# headline expectations (notes 16; used for hard assertions only, every
+# number drawn on the figure is parsed from the two out.txt files)
+EXP_G = dict(worst=0.0453, empirical=0.0914, obs=0.1150,
+             current=0.1566, random=0.1566, best=0.6663)
+EXP_M = dict(worst=86.92, empirical=82.02, obs=74.27,
+             current=75.11, random=75.85, best=20.62)
+EXP_DG = dict(current=0.1555, empirical=0.1212, worst=0.3277,
+              best=0.4595, random=0.1018)
+EXP_DM = dict(current=75.35, empirical=78.59, worst=48.45,
+              best=52.64, random=83.86)
 
-# ---- panel a: six-city inner grid (uniform axes + uniform annotations) ----
-inner = gs[0, 0].subgridspec(2, 3, wspace=0.30, hspace=0.44)
-letters = ["i", "ii", "iii", "iv", "v", "vi"]
-for i, (city, title) in enumerate(PANELS):
-    ax = fig.add_subplot(inner[i // 3, i % 3])
-    g = df[df.city == city]
-    rho, p = g.rho.iloc[0], g.p.iloc[0]
-    ax.plot(g.decile, g.mean_pct, "-", color=C_BLUE, lw=1.2, zorder=1)
-    ax.plot(g.decile, g.mean_pct, "o", mfc="white", mec=C_BLUE,
-            mew=0.8, ms=3, zorder=2)
-    ax.set_xlim(0.85, 10.15)  # margin so decile 1/10 markers are not half-clipped
-    ax.set_xticks([2, 4, 6, 8, 10])
-    ax.set_ylim(40, 60)
-    ax.set_yticks([40, 45, 50, 55, 60])
-    if i >= 3:
-        ax.set_xlabel("Income decile")
-    if i % 3 == 0:
-        ax.set_ylabel("Mean condition\npercentile")
-    # uniform annotation scheme: title above panel, rho/p top-left
-    ax.set_title(title, fontsize=FS_BASE,
-                 fontweight="bold", loc="left", pad=2)
-    ax.text(0.03, 0.965, f"ρ = {format(rho, '+.3f').replace('-', '\u2212')}\np = {p:.3f}",
-            transform=ax.transAxes, fontsize=6.5, ha="left", va="top",
-            color=C_DARK)
-pa = gs[0, 0].get_position(fig)
-# "a" uses the same x as the panel_label() letters of the lower panels
-# (left edge - 0.16 * column width), so it lines up vertically with "c";
-# anchored slightly ABOVE the cell top so the text clears the inner
-# mini-panel titles (the earlier placement overlapped "Pittsburgh")
-lab_x = pa.x0 - 0.16 * pa.width
-fig.text(lab_x, pa.y1 + 0.030, "a", fontsize=9, fontweight="bold",
-         ha="left", va="bottom")
-fig.text(lab_x + 0.03, pa.y1 + 0.030, "Six US cities", fontsize=8,
-         fontweight="bold", ha="left", va="bottom")
 
-# ---- panel b: England scatter ----
+def check(label, actual, expect, tol):
+    ok = abs(actual - expect) <= tol
+    print(f"[{label}] {actual:.4f} (expect {expect:.4f}) "
+          f"{'OK' if ok else 'MISMATCH'}")
+    assert ok, f"{label}: {actual:.4f} != {expect:.4f}"
+
+
+for k in COLS:
+    check(f"2025 Gini count {k:>9}", G[k][y25][0], EXP_G[k], 1e-4)
+for k in COLS:
+    check(f"2025 mean count {k:>9}", M[k][y25][0], EXP_M[k], 0.01)
+for k in EXP_DG:
+    check(f"2025 Gini dollar {k:>9}", GD[k][y25][0], EXP_DG[k], 1e-4)
+for k in EXP_DM:
+    check(f"2025 mean dollar {k:>9}", MD[k][y25][0], EXP_DM[k], 0.01)
+
+# equal-dollar dominance diffs (red annotation in panel d)
+d_cur, d_worst, d_best = (MD["current"][y25][0], MD["worst"][y25][0],
+                          MD["best"][y25][0])
+check("dollar cur - best", d_cur - d_best, 22.71, 0.01)
+check("dollar cur - worst", d_cur - d_worst, 26.90, 0.01)
+
+# annual dollar budget (subtitle note in panel d)
+import re
+_cost_txt = (PROC / "counterfactual_cost_out.txt").read_text(encoding="utf-8")
+budget = re.search(r"annual budget: mean \$([\d.]+)M", _cost_txt)
+assert budget, "annual budget line not found in counterfactual_cost_out.txt"
+budget = budget.group(1)
+assert budget == "175.7", f"budget parsed as ${budget}M, expected 175.7"
+print(f"[budget] mean annual budget ${budget}M (parsed)")
+
+# authoritative headline displays parsed from the out.txt (its rounding is
+# the single source of truth: random mean = 75.9, not the trajectory
+# table's 75.85; pre-bond r = 0.615, not the trajectory recompute 0.6144)
+_out = (PROC / "counterfactual_out.txt").read_text(encoding="utf-8")
+_head = re.search(r"mean PCI at 2025:\s*(.*)", _out)
+assert _head, "headline mean line not found in counterfactual_out.txt"
+HEAD_M = {}
+for tok in _head.group(1).split():
+    k, v = tok.split("=")
+    HEAD_M[k] = float(v)
+assert HEAD_M["random"] == 75.9 and HEAD_M["worst-first"] == 86.9, HEAD_M
+_rp = re.search(r"pre-bond window, n=\d+\): Pearson r = ([\d.]+), MAD = ([\d.]+)",
+                _out)
+assert _rp, "pre-bond r line not found in counterfactual_out.txt"
+r_pre_disp, mad_pre_disp = float(_rp.group(1)), float(_rp.group(2))
+assert r_pre_disp == 0.615 and abs(mad_pre_disp - 0.0213) < 1e-3, \
+    (r_pre_disp, mad_pre_disp)
+HEAD_KEY = {"worst": "worst-first", "empirical": "empirical",
+            "random": "random", "current": "current", "obs": "obs",
+            "best": "best-first"}
+print(f"[headline] random mean {HEAD_M['random']} (parsed), "
+      f"pre-bond r {r_pre_disp} (parsed)")
+
+# validation statistics recomputed from the trajectory table (obs years only)
+obs_mask = ~np.isnan(G["obs"])
+sc, so, sy = G["current"][obs_mask], G["obs"][obs_mask], YEARS[obs_mask]
+r_full = np.corrcoef(sc, so)[0, 1]
+mad_full = np.mean(np.abs(sc - so))
+pre = sy <= 2013
+r_pre = np.corrcoef(sc[pre], so[pre])[0, 1]
+mad_pre = np.mean(np.abs(sc[pre] - so[pre]))
+check("valid full r", r_full, 0.7768, 0.001)
+check("valid pre-bond r", r_pre, 0.6144, 0.001)
+print(f"[valid full n={len(sc)}] MAD={mad_full:.4f} (expect 0.0293)")
+
+# name, colour, linestyle per rule (observed: thick black + point markers)
+STYLE = {
+    "worst": ("worst-first", C_GREEN, "-"),
+    "empirical": ("empirical decile rule", C_BLUE2, "-"),
+    "obs": ("observed", C_OBS, "-"),
+    "current": ("current logit rule", C_BLUE, "-"),
+    "random": ("random", C_SOFT, (0, (4, 2))),
+    "best": ("best-first", C_RED, "-"),
+}
+ORDER = ["worst", "empirical", "obs", "current", "random", "best"]
+
+CHIP = dict(boxstyle="square,pad=0.15", fc="white", ec="none", alpha=0.9)
+CHIP_SEP = 0.041 # min vertical separation of the 2025 end chips (Gini units)
+
+# ==================================================================== figure
+fig = plt.figure(figsize=(W_MAIN, 5.15))
+gs = fig.add_gridspec(2, 2, height_ratios=[1.3, 1.0],
+                      wspace=0.30, hspace=0.43,
+                      left=0.10, right=0.955, top=0.955, bottom=0.095)
+
+# ------------------------------------------------------------------ panel a
+ax = fig.add_subplot(gs[0, 0])
+handles = {}
+for k in ["best", "random", "current", "empirical", "worst"]:
+    (handles[k],) = ax.plot(YEARS, G[k], color=STYLE[k][1], lw=1.2,
+                            ls=STYLE[k][2], zorder=3)
+(handles["obs"],) = ax.plot(YEARS, G["obs"], color=C_OBS, lw=2.0, zorder=4)
+ax.plot(YEARS, G["obs"], "o", ms=3, mfc="white", mec=C_OBS, mew=0.9,
+        zorder=5)
+
+# 2025 reference line + end-value chips (random omitted: its 2025 Gini
+# coincides with current at 0.157). The chip column sits right of the data
+# (x = CHIP_X) so no chip covers a curve; chips keep the CHIP_SEP minimum
+# vertical separation and are joined to their true 2025 line ends by
+# same-colour leaders so the mapping stays explicit.
+ax.axvline(2025.0, color=C_MID, ls=(0, (3, 2)), lw=0.8, zorder=1)
+CHIP_X = 2027.3
+v25 = {k: G[k][y25][0] for k in ("worst", "empirical", "obs", "current")}
+chip_y, prev = {}, -np.inf
+for k in ("worst", "empirical", "obs", "current"):
+    y = max(v25[k], prev + CHIP_SEP)
+    chip_y[k] = y
+    prev = y
+for k, y in chip_y.items():
+    ax.plot([2025.0, CHIP_X], [v25[k], y], color=STYLE[k][1], lw=0.5,
+            zorder=5)
+    ax.text(CHIP_X, y, f"{v25[k]:.3f}", fontsize=FS_TICK, ha="left",
+            va="center", color=STYLE[k][1], fontweight="bold", zorder=6,
+            bbox=CHIP)
+ax.plot([2025.0, CHIP_X], [G["best"][y25][0], G["best"][y25][0]],
+        color=STYLE["best"][1], lw=0.5, zorder=5)
+ax.text(CHIP_X, G["best"][y25][0], f"{G['best'][y25][0]:.3f}",
+        fontsize=FS_TICK, ha="left", va="bottom", color=STYLE["best"][1],
+        fontweight="bold", zorder=6, bbox=CHIP)
+
+ax.set_xlim(1993.5, 2032.5)
+ax.set_ylim(0, 0.72)
+ax.set_xticks(range(1995, 2026, 10))
+ax.set_yticks(np.arange(0, 0.8, 0.2))
+ax.set_ylabel("Gini of segment PCI")
+panel_label(ax, "a")
+ax.text(0.03, 1.04, "Reachable inequality space", transform=ax.transAxes,
+        fontsize=FS_BASE, fontweight="bold", ha="left", va="bottom")
+
+# ------------------------------------------------------------------ panel b
 axb = fig.add_subplot(gs[0, 1])
-axb.scatter(j3["inc_mean"], j3["FYE 2025"], s=25, color=C_BLUE2,
-            edgecolor="white", linewidth=0.4, zorder=3)
-axb.set_xlim(0, 0.32)
-axb.set_ylim(0, 21)
-axb.set_xticks([0, 0.1, 0.2, 0.3])
-axb.set_xlabel("local-authority income deprivation score")
-axb.set_ylabel("%red, A roads (FYE2025)")
+ORDER_B = ["worst", "empirical", "random", "current", "obs", "best"]
+vals = [M[k][y25][0] for k in ORDER_B]
+cols = [STYLE[k][1] for k in ORDER_B]
+labs = ["worst-first", "decile rule", "random", "logit rule",
+        "observed", "best-first"]
+xs = np.arange(6)
+axb.bar(xs, vals, width=0.62, color=cols, edgecolor="none")
+disp = [HEAD_M[HEAD_KEY[k]] for k in ORDER_B]
+LABEL_B = {"worst", "obs", "best"}  # load-bearing ends only (86.9/74.3/20.6)
+for x, v, dv, k in zip(xs, vals, disp, ORDER_B):
+    if k in LABEL_B:
+        axb.text(x, v + 2.2, f"{dv:.1f}", ha="center", va="bottom",
+                 fontsize=FS_BASE, color=C_DARK)
+axb.set_xticks(xs)
+axb.set_xticklabels(labs)
+axb.set_ylim(0, 97)
+axb.set_yticks(np.arange(0, 81, 20))
 panel_label(axb, "b")
-axb.text(0.03, 1.04, "England", transform=axb.transAxes, fontsize=8,
-         fontweight="bold", ha="left", va="bottom")
-axb.text(0.03, 0.885, f"n = {len(j3)}\nρ = {format(rho_uk, '.3f').replace('-', '\u2212')}, p = {p_uk:.2f}",
-         transform=axb.transAxes, fontsize=FS_BASE, ha="left", va="top",
-         color=C_DARK, bbox=dict(facecolor="white", edgecolor="none", pad=1))
+axb.text(0.03, 1.04, "Mean PCI in 2025", transform=axb.transAxes,
+         fontsize=FS_BASE, fontweight="bold", ha="left", va="bottom")
 
-# ---- panel c: China scatter ----
+# ------------------------------------------------------------------ panel c
 axc = fig.add_subplot(gs[1, 0])
-axc.scatter(bjy["人均可支配收入_元"] / 1e4, bjy["count"], s=25,
-            color=C_BJ, marker="o", edgecolor="white", linewidth=0.4,
-            label=CITY_EN["北京"], zorder=3)
-axc.scatter(shy["人均可支配收入_元"] / 1e4, shy["count"], s=25,
-            color=C_SH, marker="s", edgecolor="white", linewidth=0.4,
-            label=CITY_EN["上海"], zorder=3)
-axc.scatter(gz["人均可支配收入_元"] / 1e4, gz["合同公告数"], s=25,
-            color=C_VIOLET, marker="^", edgecolor="white", linewidth=0.4,
-            label="Guangzhou", zorder=3)
-axc.set_yscale("log")
-axc.set_yticks([1, 3, 10, 30, 100, 300])
-axc.set_yticklabels(["1", "3", "10", "30", "100", "300"])
-axc.set_ylim(0.8, 300)
-axc.set_xlim(4, 12)
-axc.set_xticks([4, 6, 8, 10, 12])
-axc.set_xlabel("District income (10$^{4}$ CNY yr$^{-1}$)")
-axc.set_ylabel("Contracts per district")
-axc.legend(loc="upper right", fontsize=6.5, bbox_to_anchor=(1.029, 1.0))
-panel_label(axc, "c")
-axc.text(0.03, 1.04, "China (Beijing, Shanghai & Guangzhou)",
-         transform=axc.transAxes, fontsize=8, fontweight="bold", ha="left",
-         va="bottom")
-axc.text(0.07, 0.994,
-         f"pooled n = {len(m)} (Beijing + Shanghai)\nρ = {format(rho_cn, '.3f').replace('-', '\u2212')}, p = {p_cn:.3f}\n"
-         "pro-poor direction; by-city primary",
-         transform=axc.transAxes, fontsize=FS_BASE, ha="left", va="top",
-         color=C_DARK, bbox=dict(facecolor="white", edgecolor="none", pad=1))
-axc.text(0.03, 0.05,
-         f"Beijing ρ = {format(rb, '.3f').replace('-', '\u2212')} (p = {pb:.2f})\nShanghai ρ = {format(rs, '.3f').replace('-', '\u2212')} (p = {ps:.2f})\n"
-         f"Guangzhou ρ = {format(rgz, '.3f').replace('-', '\u2212')} (p = {pgz:.3f}, n = {len(gz)})",
-         transform=axc.transAxes, fontsize=6.5, ha="left", va="bottom",
-         color=C_MID)
-
-# ---- panel d: Japan scatter ----
-axd = fig.add_subplot(gs[1, 1])
-axd.scatter(m_jp["income_pc"], m_jp["poor_share"] * 100, s=25, color=C_BLUE2,
-            edgecolor="white", linewidth=0.4, zorder=3)
-for name, xmult, dy, ha in JP_ANNOT:
-    row = m_jp[m_jp["prefecture"] == name].iloc[0]
-    x, y = row["income_pc"], row["poor_share"] * 100
-    axd.scatter([x], [y], s=40, facecolor="none", edgecolor=C_DARK,
-                linewidth=0.8, zorder=4)
-    axd.text(x * xmult, y + dy, JP_LABEL[name], fontsize=6.5, ha=ha,
-             va="center", color=C_DARK)
-axd.set_xscale("log")
-axd.set_xlim(2000, 7000)
-axd.set_xticks([2000, 3000, 4000, 6000])
-axd.set_xticklabels(["2000", "3000", "4000", "6000"])
-axd.set_ylim(0, 16)
-axd.set_yticks([0, 5, 10, 15])
-axd.set_xlabel("Per-capita income (10$^{3}$ JPY yr$^{-1}$)")
-axd.set_ylabel("Local bridges judged III/IV (%)")
-panel_label(axd, "d")
-# title above the axes: the Nagano outlier (max poor share) sits right under
-# the inside top-left corner, so the title goes outside the data area
-axd.text(0.03, 1.04, "Japan: bridges, pro-affluent gradient",
-         transform=axd.transAxes, fontsize=8, fontweight="bold", ha="left",
-         va="bottom")
-axd.text(0.97, 0.965, f"n = {len(m_jp)}\nρ = {format(rho_jp, '.3f').replace('-', '\u2212')}, p = {p_jp:.3f}",
-         transform=axd.transAxes, fontsize=FS_BASE, ha="right", va="top",
+axc.plot([0.10, 0.215], [0.10, 0.215], color=C_MID, ls=(0, (3, 2)), lw=0.8,
+         zorder=1)
+b1, b0 = np.polyfit(sc, so, 1)  # full-window fit (r = 0.777) drawn as evidence
+axc.plot([0.10, 0.215], np.polyval([b1, b0], [0.10, 0.215]),
+         color=C_DARK, lw=0.8, zorder=2)
+axc.plot(sc[pre], so[pre], "o", ms=5, mfc=C_SOFT, mec=C_SOFT, zorder=3)
+axc.plot(sc[~pre], so[~pre], "o", ms=5, mfc=C_BLUE, mec=C_BLUE, zorder=3)
+axc.legend(handles=[Line2D([], [], marker="o", ms=4, ls="none",
+                           mfc=C_SOFT, mec=C_SOFT),
+                    Line2D([], [], marker="o", ms=4, ls="none",
+                           mfc=C_BLUE, mec=C_BLUE),
+                    Line2D([], [], color=C_DARK, lw=0.8)],
+           labels=["pre-bond", "post-bond", "fit"],
+           loc="upper left", bbox_to_anchor=(0, 0.734),
+           bbox_transform=axc.transAxes, fontsize=FS_TICK, frameon=True,
+           facecolor="white", edgecolor="none", framealpha=0.9,
+           borderpad=0.3, handletextpad=0.4, columnspacing=0.8,
+           borderaxespad=0.4)
+axc.text(0.02, 0.89, f"1994–2025: r = {r_full:.3f}, MAD = {mad_full:.3f}",
+         transform=axc.transAxes, fontsize=FS_TICK, ha="left", va="top",
          color=C_DARK)
+axc.text(0.02, 0.812, f"1994–2013 (pre-bond): r = {r_pre_disp:.3f}, "
+         f"MAD = {mad_pre_disp:.3f}", transform=axc.transAxes, fontsize=FS_TICK,
+         ha="left", va="top", color=C_BLUE2)
+panel_label(axc, "c")
+axc.text(0.03, 1.04, "Validation: current-rule simulation vs observed",
+         transform=axc.transAxes, fontsize=FS_BASE, fontweight="bold",
+         ha="left", va="bottom")
+axc.text(0.03, 0.975, f"annual Gini, n = {len(sc)} observed years; "
+         "dashed = 1:1", transform=axc.transAxes, fontsize=FS_TICK,
+         ha="left", va="top", color=C_MID)
+axc.set_xlim(0.10, 0.215)
+axc.set_ylim(0.10, 0.215)
+axc.set_xticks(np.arange(0.10, 0.22, 0.03))
+axc.set_yticks(np.arange(0.10, 0.22, 0.03))
+axc.set_xlabel("Simulated current-rule Gini")
+axc.set_ylabel("Observed Gini")
+
+# ------------------------------------------------- panel d: equal-dollar main
+axd = fig.add_subplot(gs[1, 1])
+DRULES = ["current", "empirical", "worst", "best", "random"]
+dlabs = ["logit rule", "decile rule", "worst-first", "best-first", "random"]
+dv = [MD[k][y25][0] for k in DRULES] # mean PCI, left axis
+dg = [GD[k][y25][0] for k in DRULES] # Gini, right axis
+dcols = [STYLE[k][1] for k in DRULES]
+xs = np.arange(5)
+axd.bar(xs, dv, width=0.62, color=dcols, edgecolor="none")
+for x, k, v in zip(xs, DRULES, dv):
+    if k == "worst":  # lowest bar: the Gini point and polyline cross the
+        # above-bar zone, so the value sits inside the bar in white
+        axd.text(x, v - 9.8, f"{v:.2f}", ha="center", va="center",
+                 fontsize=FS_BASE, color="white")
+    else:
+        axd.text(x, v + 1.8, f"{v:.2f}", ha="center", va="bottom",
+                 fontsize=FS_BASE, color=C_DARK)
+axd.set_xticks(xs)
+axd.set_xticklabels(dlabs)
+axd.set_ylim(0, 105)
+axd.set_yticks(np.arange(0, 101, 25))
+axd.set_ylabel("Mean PCI (bars)")
+
+axd2 = axd.twinx()
+axd2.spines["right"].set_visible(True)
+axd2.spines["right"].set_color(C_DARK)
+axd2.spines["right"].set_linewidth(0.8)
+axd2.tick_params(right=True, labelright=True)
+axd2.plot(xs, dg, color=C_BLACK, lw=1.2, zorder=4)
+axd2.plot(xs, dg, "o", ms=3, mfc="white", mec=C_BLACK, mew=0.9, zorder=5)
+# chip offsets (Gini units): above-point chips need >= 0.055 to clear the
+# marker and the white pad; empirical/random sit below their points, best sits just above its point
+# (6 mm up, 1 mm down).
+CHIP_OFF = {"current": 0.06, "worst": 0.06, "best": 0.037,
+            "empirical": -0.05, "random": -0.05}
+for x, k, v in zip(xs, DRULES, dg):
+    axd2.text(x, v + CHIP_OFF[k], f"{v:.4f}", ha="center", va="center",
+              fontsize=FS_TICK, color=C_BLACK, zorder=3, bbox=CHIP)
+axd2.set_ylim(0, 0.65)
+axd2.set_yticks(np.arange(0, 0.7, 0.2))
+axd2.set_ylabel("Gini")
+
+panel_label(axd, "d")
+axd.text(0.03, 1.04, "Equal-dollar budgets", transform=axd.transAxes,
+         fontsize=FS_BASE, fontweight="bold", ha="left", va="bottom")
+
+# rule legend inside panel a (upper-left; colours identical in a/b/d)
+ax.legend([handles[k] for k in ORDER], [STYLE[k][0] for k in ORDER],
+          loc="upper left", ncol=2, fontsize=FS_TICK, handlelength=1.2,
+          columnspacing=0.9, handletextpad=0.4, borderaxespad=0.3,
+          frameon=False)
+
+if "--preview" in sys.argv:
+    fig.savefig(str(BASE / "fig1_preview.png"), dpi=150, bbox_inches="tight")
+    print(" preview written to fig1_preview.png (repository root)")
 
 save_all(fig, "Fig_2")
+print("Fig_2: four-panel contract done "
+      "(a trajectories / b mean PCI / c validation / d equal-dollar).")

@@ -33,9 +33,9 @@ All files downloaded 2026-10-25 by direct connection (no proxy/VPN), per PI inst
 
 ## 3. Processing outputs
 
-- `data/processed/hk_works_completed_en.csv` — works list English columns (written from raw xlsx by scripts/hk_roads.py)
+- `data/processed/hk_works_completed_en.csv` — works list English columns (written from raw xlsx by scripts/acquire/hk_roads.py)
 - `data/processed/hk_ltpug_2021_income.csv`, `hk_dcd_2021_income.csv` — income tables
 - `data/processed/hk_works_by_district.csv` — per-district works aggregation
 - `data/processed/hk_precheck_out.txt` — full precheck report
-- `scripts/hk_roads.py` — single script: extraction, street→district keyword mapping, Spearman comparison
+- `scripts/acquire/hk_roads.py` — single script: extraction, street→district keyword mapping, Spearman comparison
 - `analysis/19_hongkong_note.md` — analysis note

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """M2.1 决定性检验：SF 红线 C-D 边界的流量断点（维修率 + 事故率 + 平衡）"""
+import os
 import pandas as pd
 import numpy as np
 import geopandas as gpd
@@ -9,7 +10,7 @@ from scipy.stats import ttest_ind
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(BASE), "processed")
 out = []
 
 geo_files = glob.glob(BASE + r"\holc\**\*.geojson", recursive=True)

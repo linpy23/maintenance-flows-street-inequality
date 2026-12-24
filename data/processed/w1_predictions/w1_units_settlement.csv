@@ -1,0 +1,11 @@
+rule,space,trt_per_yr,spend_per_yr_musd,dollar_per_trt_k,share_of_common_envelope,beta_eff_pct
+current,"count (Nt=1,100.9/yr)",1100.9,175.7,159.6,1.0,8.451
+empirical,"count (Nt=1,100.9/yr)",1100.9,167.7,152.3,0.954,8.451
+worst,"count (Nt=1,100.9/yr)",1100.9,141.6,128.6,0.806,8.451
+best,"count (Nt=1,100.9/yr)",1100.9,40.2,36.5,0.229,8.451
+random,"count (Nt=1,100.9/yr)",1100.9,164.7,149.6,0.937,8.451
+current,dollar (common B_y),1103.0,175.5,159.1,0.999,8.467
+empirical,dollar (common B_y),889.4,175.5,197.4,0.999,6.827
+worst,dollar (common B_y),266.8,175.4,657.5,0.998,2.048
+best,dollar (common B_y),5181.3,175.6,33.9,0.999,39.773
+random,dollar (common B_y),1426.9,175.5,123.0,0.999,10.953

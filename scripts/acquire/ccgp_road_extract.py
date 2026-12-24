@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """ccgp 严格道路专名提取：专名前缀>=2 字 + 泛称停用表 + 多路名保留"""
+import os
 import pandas as pd
 import re
 
-D = r"the project root"
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+D = os.path.join(BASE, 'data', 'raw', 'cn', 'ccgp')
 out_path = D + r"\ccgp_road_names_strict.csv"
 
 STOP = {

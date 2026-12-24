@@ -1,7 +1,7 @@
 # San Diego 铺路数据与公平政策 — 下载清单 (manifest)
 
 - 下载时间（本次生成）：2026-10-17 22:05
-- 下载方式：经本机代理 http://127.0.0.1:7897；脚本 `scripts/sandiego_download.py`
+- 下载方式：经本机代理 http://127.0.0.1:7897；脚本 `scripts/acquire/sandiego_download.py`
 - 平台说明：data.sandiego.gov 已由 Socrata 迁移为 Hugo 静态目录 + seshat.datasd.org 文件托管（2026-10 观察）；文件清单以各数据集页为准，无 Socrata rows API。
 
 ## 1. Pavement Condition Assessment（路面状况，PCI）

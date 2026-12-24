@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """
 shenzhen_road_join.py — 深圳 ccgp 合同 × 深圳道路名录 join（道路等级轴）
-Paper 18 / 中国层道路等级轴（2026-10-25）
 
 输入：
   data/raw/cn/shenzhen/ccgp_shenzhen.csv          （ccgp_shenzhen.py 采集，17 列）
@@ -22,7 +21,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import pandas as pd
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE / "scripts"))
 from strict_road_v2 import strict_names, amount_wan  # noqa: E402
 

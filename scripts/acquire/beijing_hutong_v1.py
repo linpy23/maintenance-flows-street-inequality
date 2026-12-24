@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""M3 北京背街小巷名单 v1 分析：得分分布、区县集中度、跨季持续性"""
+"""北京背街小巷名单 v1 分析：得分分布、区县集中度、跨季持续性"""
+import os
 import pandas as pd
 import numpy as np
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'data//raw//cn//beijing_hutong'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(BASE))), "processed")
 out = []
 
 j = pd.read_csv(BASE + r"\beijing_2025_q1_q2_q3_jiangdang.csv")

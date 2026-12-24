@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-JP road data free-layer precheck (Paper 18 extension scoping).
+JP road data free-layer precheck (extension scoping).
 Sources: MLIT 道路メンテナンス年報 (R01-R07), 内閣府 県民経済計算 (FY2011-2023).
 Outputs: parsed CSVs + data/processed/jp_precheck_out.txt
 """
@@ -354,7 +354,7 @@ def main():
         print(s)
 
     P('='*100)
-    P('JAPAN ROAD DATA FREE-LAYER PRECHECK  (Paper 18 extension scoping)')
+    P('JAPAN ROAD DATA FREE-LAYER PRECHECK  (extension scoping)')
     P('='*100)
 
     # ---- build condition panel (long -> wide) ----

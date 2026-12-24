@@ -5,6 +5,7 @@
 3) 族裔替代收入（ACS B02001/B03002 原始 .dat 重解析 → 非白人占比），六城重算 ρ
 对照基准：质心法管线（复刻 rq1_decile_{city}.csv
 """
+import os
 import pandas as pd
 import numpy as np
 import geopandas as gpd
@@ -12,7 +13,7 @@ from scipy.stats import spearmanr
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(BASE), "processed")
 TMP = r"data/raw/acs"
 
 out = []

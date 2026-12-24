@@ -7,7 +7,7 @@ from scipy.stats import spearmanr
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data//raw'))
 
-PROC = r"the project root"
+PROC = os.path.join(os.path.dirname(BASE), "processed")
 import os
 os.makedirs(PROC, exist_ok=True)
 out = []

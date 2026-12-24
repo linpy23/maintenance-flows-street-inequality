@@ -39,9 +39,9 @@
 
 ## 脚本
 
-- `scripts/ccgp_guangzhou.py`（CDP websocket 直连，断点续传；与京沪 ccgp_full_collector.py / 深圳 ccgp_shenzhen.py 同口径）
+- `scripts/acquire/ccgp_guangzhou.py`（CDP websocket 直连，断点续传；与京沪 ccgp_full_collector.py / 深圳 ccgp_shenzhen.py 同口径）
 
-## 3. 严格道路名提取 × 采购人区流量（后处理，scripts/ccgp_guangzhou_post.py）
+## 3. 严格道路名提取 × 采购人区流量（后处理，scripts/acquire/ccgp_guangzhou_post.py）
 
 - **严格道路名 v2 命中（仅标题，京沪终口径 strict_road_v2.strict_names）**：77/252 = 30.6%（对照：北京 37.2% / 上海 13.4% / 深圳 1.3%）
 - 标题∪摘要通道：85/252 = 33.7%（深圳 8.0%）

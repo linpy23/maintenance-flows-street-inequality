@@ -34,7 +34,7 @@
 | RUC2011_lookup_LA_areas.ods | https://assets.publishing.service.gov.uk/media/611bc08b8fa8f53dc88ae8c7/Rural_Urban_Classification_2011_lookup_tables_for_local_authority_areas.ods | e357d5945559dc4f |
 | RUC2011_lookup_higher_level.ods | https://assets.publishing.service.gov.uk/media/652d4f8c697260000dccf8e6/17_10_2023_-_Rural-Urban_Classification_2011_lookup_tables_for_higher_level_geographies.ods | a443a8b7fcbef1e8 |
 
-## 与 RDC 面板 join 的映射口径（scripts/uk_ruc_v2.py 内实现）
+## 与 RDC 面板 join 的映射口径（scripts/analysis/uk/uk_ruc_v2.py 内实现）
 
 - RDC 表为高速公路当局层面（郡+UA+met+London），故主 join 用 **UpperTierLA(2021)**，而非区级主表
 - 2023 新 UA → 前身郡（RDC0120 note 11 等）：E06000063 Cumberland / E06000064 Westmorland and Furness ← Cumbria（Largely Rural）；E06000065 North Yorkshire ← E10000023（Largely Rural）；E06000066 Somerset ← E10000027（Largely Rural）

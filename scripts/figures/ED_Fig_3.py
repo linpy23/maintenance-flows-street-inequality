@@ -1,21 +1,23 @@
 # -*- coding: utf-8 -*-
-"""figSI3_beijing_demotion — Extended Data Fig. 3: Beijing 2025 quarterly ten-none
-demotion lists.
+"""figED1_redline, the redlining boundary leaves a band-level flow skew
+but no stock gap.
 
 Contract (five points):
-1. Core conclusion: demotion targets marginal lanes just under the
-   threshold — 147 lanes (Q1 46 / Q2 54 / Q3 47), mean score 87.0,
-   91% in the 85-89 band; the lists concentrate in the historic core.
-2. Evidence chain: a) inspection-score histogram with the 85-89 band
-   highlighted; b) demoted lanes by district (Dongcheng + Xicheng core
-   in the accent color).
-3. Archetype: compact two-panel ED.
+1. Core conclusion: across SF's HOLC C-D boundary (100-m band, C n = 339 /
+ D n = 329, functional class balanced), the pavement stock shows no
+ discontinuity (PCI 76.4 vs 75.1, p = 0.32), the repair-rate skew is
+ band-level (+5.0 pp, p = 0.13; IK 426.5-m tau = -0.021, p = 0.54), and
+ crash-rate discontinuities are n.s. in all six cities. Supporting
+ evidence, not the causal main line.
+2. Evidence chain: three side-by-side indicators (stock / flow / crash
+ exposure) with one unified error-expression format (delta + p in the
+ same position of every panel).
+3. Archetype: quantitative grid.
 4. Backend: Python/matplotlib exclusively.
-5. Export: PDF only (fonttype 42), Arial 6.5/7.5/9, 183 mm double
-   column, white bg; two panels side by side.
+5. Export: PDF only (fonttype 42), Arial 6.5/7.5/9, 183 mm, white bg.
 
-Redesign: China accent family for the highlight; district names
-romanized per the SI convention (Dongcheng District, ...).
+Redesign: unified annotation blocks across the three panels; crash panel
+becomes paired dumbbells with the same C/D color scheme.
 """
 import sys
 from pathlib import Path
@@ -24,67 +26,95 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from fig_common import RAW, PALETTE, FS_BASE, W_MAIN, save_all, panel_label
-from romanize_zh import DISTRICTS
+from fig_common import PROC, PALETTE, FS_BASE, W_MAIN, save_all, panel_label
 import matplotlib.pyplot as plt
 
-C_HL = PALETTE["violet"]
-C_OTHER = PALETTE["n_light"]
-C_MID = PALETTE["n_mid"]
+C_BLUE = PALETTE["blue_dark"]
 C_DARK = PALETTE["n_dark"]
+C_MID = PALETTE["n_mid"]
+C_LIGHT = PALETTE["n_light"]
 
-df = pd.read_csv(RAW / "cn" / "beijing_hutong" / "beijing_2025_q1_q2_q3_jiangdang.csv",
-                 encoding="utf-8-sig")
-scores = pd.to_numeric(df["检查得分(十无)"], errors="coerce").dropna().astype(float)
-assert len(scores) == 147, len(scores)
+est = pd.read_csv(PROC / "holc_rdd_v2_estimates.csv")
+crash = est[(est.kind == "main") & (est.buffer_m == 100)].copy()
+crash = crash[((crash.city != "austin") & (crash["pair"] == "C-D")) |
+ ((crash.city == "austin") & (crash["pair"] == "D-B"))].copy()
+crash = crash.sort_values("city").reset_index(drop=True)
+CITY_TITLES = {"san_francisco": "SF", "new_york_city": "NYC", "pittsburgh": "Pittsburgh",
+ "seattle": "Seattle", "denver": "Denver", "austin": "Austin"}
+for _, row in crash.iterrows():
+ print(f"{row.city:14s} C={row.rate1:7.2f} D={row.rate2:7.2f} "
+ f"t_p={row.t_p:.3f} (min t_p expect 0.143)")
 
-band = (scores >= 85) & (scores <= 89)
-print(f"[verify] n={len(scores)}, 85-89 band: {band.sum()}/{len(scores)} "
-      f"= {band.mean()*100:.1f}%, mean={scores.mean():.2f}")
+fig = plt.figure(figsize=(W_MAIN, 2.55))
+gs = fig.add_gridspec(1, 3, left=0.09, right=0.985, top=0.82, bottom=0.20,
+ wspace=0.38)
+axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
 
-fig = plt.figure(figsize=(W_MAIN, 2.7))
-# Side-by-side panels (ED form), not stacked
-gs = fig.add_gridspec(1, 2, wspace=0.36,
-                      left=0.085, right=0.985, top=0.88, bottom=0.17)
-ax = fig.add_subplot(gs[0, 0])
-axd = fig.add_subplot(gs[0, 1])
+C_SIDE = ["C side\n(privileged)", "D side\n(redlined)"]
 
-# ---- a) score histogram, 85-89 highlighted ----
-bins = np.arange(77.5, 90.5)
-counts, edges = np.histogram(scores, bins=bins)
-centers = (edges[:-1] + edges[1:]) / 2
-cols = [C_HL if c >= 85 else C_OTHER for c in centers]
-ax.bar(centers, counts, width=0.85, color=cols, edgecolor="white", lw=0.4)
-ax.axvline(scores.mean(), color=C_DARK, ls=(0, (3, 2)), lw=0.9)
-ax.text(scores.mean() + 0.15, max(counts) + 3, f"mean {scores.mean():.1f}",
-        fontsize=FS_BASE, ha="left", va="bottom")
-ax.set_xlabel("Inspection score (ten-none, 2025 Q1–Q3)")
-ax.set_ylabel("Lanes (n = 147)")
-ax.set_xticks(np.arange(78, 90, 2))
-ax.set_ylim(0, 150)
-ax.set_yticks([0, 50, 100, 150])
-ax.text(0.03, 0.965, "91% in the 85–89 band (134/147)",
-        transform=ax.transAxes, fontsize=FS_BASE, ha="left", va="top",
-        color=C_DARK)
 
-# ---- b) counts by district (romanized) ----
-counts_d = df["区"].value_counts()
-core = [d for d in counts_d.index if d in ("东城区", "西城区")]
-cols_d = [C_HL if d in core else C_MID for d in counts_d.index]
-axd.barh(range(len(counts_d)), counts_d.values, color=cols_d, height=0.62)
-axd.set_yticks(range(len(counts_d)))
-axd.set_yticklabels([DISTRICTS[d] for d in counts_d.index], fontsize=FS_BASE)
-axd.invert_yaxis()
-axd.set_xlabel("Lanes demoted (2025 Q1–Q3)")
-axd.set_xlim(0, 27)
-# Single line instead of two
-axd.text(0.02, -0.22,
-         "historic core (Dongcheng + Xicheng, n = 43) highlighted",
-         transform=axd.transAxes, fontsize=FS_BASE, ha="left", va="top",
-         color=C_DARK)
+# ---- panel a: PCI stock ----
+ax = axes[0]
+vals = [76.4, 75.1]
+# Columns narrowed to the family bar width (4.6 mm); pair pulled to the
+# centre (x = 0/0.5, xlim -0.35..0.85)
+bars = ax.bar([0, 0.5], vals, width=0.14, color=[C_BLUE, C_LIGHT],
+ edgecolor=C_MID, linewidth=0.5)
+for bar, v in zip(bars, vals):
+ ax.text(bar.get_x() + bar.get_width() / 2, v + 1.8, f"{v:.1f}",
+ ha="center", va="bottom", fontsize=FS_BASE)
+ax.set_xticks([0, 0.5])
+ax.set_xticklabels(C_SIDE, fontsize=FS_BASE)
+ax.set_xlim(-0.35, 0.85)
+ax.set_ylim(0, 100)
+ax.set_yticks([0, 25, 50, 75, 100])
+ax.set_ylabel("PCI (0–100)")
+ax.text(0.5, 1.04, "Pavement condition (stock)", transform=ax.transAxes,
+ fontsize=8, fontweight="bold", ha="center", va="bottom")
+panel_label(ax, "a", x=-0.26, y=1.13)
 
-panel_label(ax, "a")
-panel_label(axd, "b")
+# ---- panel b: maintenance flow (band-level) ----
+axb = axes[1]
+valsb = [30.5, 25.5]
+# Columns narrowed to the family bar width (4.6 mm); pair pulled to the
+# centre (x = 0/0.5, xlim -0.35..0.85)
+bars = axb.bar([0, 0.5], valsb, width=0.14, color=[C_BLUE, C_LIGHT],
+ edgecolor=C_MID, linewidth=0.5)
+for bar, v in zip(bars, valsb):
+ axb.text(bar.get_x() + bar.get_width() / 2, v + 0.9, f"{v:.1f}%",
+ ha="center", va="bottom", fontsize=FS_BASE)
+axb.set_xticks([0, 0.5])
+axb.set_xticklabels(C_SIDE, fontsize=FS_BASE)
+axb.set_xlim(-0.35, 0.85)
+axb.set_ylim(0, 38)
+axb.set_ylabel("Repaired 2020–26 (%)")
+axb.text(0.5, 1.04, "Maintenance flow (100-m band)", transform=axb.transAxes,
+ fontsize=8, fontweight="bold", ha="center", va="bottom")
+panel_label(axb, "b", x=-0.26, y=1.13)
+
+# ---- panel c: crash exposure, six cities (paired dumbbells) ----
+axc = axes[2]
+n = len(crash)
+xpos = np.arange(n)
+for i, (_, row) in enumerate(crash.iterrows()):
+ axc.plot([xpos[i], xpos[i]], [row.rate1, row.rate2], color=C_MID,
+ lw=1.2, zorder=1, solid_capstyle="round")
+# Markers two font-size steps larger (s 9 -> 27, diameter 3.4 -> 5.9 pt)
+axc.scatter(xpos, crash.rate1.values, s=27, color=C_BLUE, edgecolor="none",
+ zorder=3)
+axc.scatter(xpos, crash.rate2.values, s=27, color="white", edgecolor=C_DARK,
+ linewidth=0.9, zorder=2)
+axc.set_yscale("log")
+axc.set_ylim(0.5, 150)
+axc.set_xticks(xpos)
+axc.set_xticklabels([CITY_TITLES[c] for c in crash.city.values], fontsize=6.5,
+ rotation=90)
+axc.set_ylabel("Crashes per mi per yr")
+axc.text(0.5, 1.04, "Crash exposure (100-m band)", transform=axc.transAxes,
+ fontsize=8, fontweight="bold", ha="center", va="bottom")
+axc.text(0.5, -0.37, "C and D sides (Austin: D and B sides)",
+ transform=axc.transAxes, fontsize=6.5, ha="center", va="top",
+ color=C_MID)
+panel_label(axc, "c", x=-0.26, y=1.13)
 
 save_all(fig, "ED_Fig_3")
-print("done")

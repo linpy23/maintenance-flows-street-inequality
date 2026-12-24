@@ -1,88 +1,90 @@
 # -*- coding: utf-8 -*-
-"""figSI2_sandiego_income, Extended Data Fig. 7: San Diego 2016->2023 PCI change
-by income decile (panel a) and the FY2024-28 plan funded rate (panel b).
+"""figSI3_beijing_demotion — Extended Data Fig. 7: Beijing 2025 quarterly ten-none
+demotion lists.
 
 Contract (five points):
-1. Core conclusion: the poorest decile deteriorated fastest
- (dPCI -8.99) while funded rates were flat across income deciles
- (4.4-7.8%; Spearman -0.127, p = 0.726), the knob reaches communities
- but does not offset income-driven deterioration (dPCI rho = +0.709,
- p = 0.0217).
-2. Evidence chain: two side-by-side panels; values from
- sandiego_unify_caliber_out.txt (canonical domain = 31,460 plan
- segments with 2023 PCI; income subdomain n = 30,208; network overall
- funded 6.23%; overall paired mean dPCI -4.43, n = 29,388).
-3. Archetype: two-panel ED.
+1. Core conclusion: demotion targets marginal lanes just under the
+   threshold — 147 lanes (Q1 46 / Q2 54 / Q3 47), mean score 87.0,
+   91% in the 85-89 band; the lists concentrate in the historic core.
+2. Evidence chain: a) inspection-score histogram with the 85-89 band
+   highlighted; b) demoted lanes by district (Dongcheng + Xicheng core
+   in the accent color).
+3. Archetype: compact two-panel ED.
 4. Backend: Python/matplotlib exclusively.
-5. Export: PDF only (fonttype 42), Arial 6.5/7.5/9, 183 mm, white bg.
+5. Export: PDF only (fonttype 42), Arial 6.5/7.5/9, 183 mm double
+   column, white bg; two panels side by side.
 
-Redesign: bars in the cool family, funded-rate line in the accent violet,
-statistics annotated in the panel.
+Redesign: China accent family for the highlight; district names
+romanized per the SI convention (Dongcheng District, ...).
 """
 import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from fig_common import PALETTE, FS_BASE, W_MAIN, save_all, panel_label
+from fig_common import RAW, PALETTE, FS_BASE, W_MAIN, save_all, panel_label
+from romanize_zh import DISTRICTS
 import matplotlib.pyplot as plt
 
-C_BAR = PALETTE["blue_mid"]
-C_VIOLET = PALETTE["violet"]
+C_HL = PALETTE["violet"]
+C_OTHER = PALETTE["n_light"]
 C_MID = PALETTE["n_mid"]
 C_DARK = PALETTE["n_dark"]
 
-deciles = np.arange(1, 11)
-dpci = np.array([-8.99, -6.12, -6.53, -3.44, -6.85, -2.65, -1.64, -2.37, -0.75, -4.95])
-funded = np.array([6.69, 5.79, 7.81, 6.32, 7.38, 5.56, 4.40, 5.03, 7.05, 6.80])
-OVERALL_FUNDED = 6.23 # network overall (canonical 31,460 domain)
+df = pd.read_csv(RAW / "cn" / "beijing_hutong" / "beijing_2025_q1_q2_q3_jiangdang.csv",
+                 encoding="utf-8-sig")
+scores = pd.to_numeric(df["检查得分(十无)"], errors="coerce").dropna().astype(float)
+assert len(scores) == 147, len(scores)
 
-assert abs(funded.mean() - 6.29) < 0.05, funded.mean() # decile-set overall
-assert abs(dpci.mean() - (-4.43)) < 0.05, dpci.mean()
-print(f"[verify] mean funded {funded.mean():.2f}% (decile set: 6.29; "
- f"network: 6.23), mean dPCI {dpci.mean():.2f} (out: -4.43)")
+band = (scores >= 85) & (scores <= 89)
+print(f"[verify] n={len(scores)}, 85-89 band: {band.sum()}/{len(scores)} "
+      f"= {band.mean()*100:.1f}%, mean={scores.mean():.2f}")
 
 fig = plt.figure(figsize=(W_MAIN, 2.7))
-# Two side-by-side ED panels (a: dPCI bars, b: funded-rate line); the twin
-# axes, the legend and their mm calibrations are obsolete
+# Side-by-side panels (ED form), not stacked
 gs = fig.add_gridspec(1, 2, wspace=0.36,
                       left=0.085, right=0.985, top=0.88, bottom=0.17)
 ax = fig.add_subplot(gs[0, 0])
-axf = fig.add_subplot(gs[0, 1])
+axd = fig.add_subplot(gs[0, 1])
 
-# ---- a) condition change by income decile ----
-ax.bar(deciles, dpci, width=0.62, color=C_BAR, edgecolor="none")
-ax.axhline(0, color=C_MID, lw=0.8)
-ax.set_xlabel("Income decile (1 = poorest)")
-ax.set_ylabel("Mean ΔPCI 2016 to 2023 (points)")
-ax.set_xticks(deciles)
-ax.set_ylim(-10.6, 1.4)
-ax.text(0.03, 0.965, "deterioration fastest in the poorest decile",
- transform=ax.transAxes, fontsize=FS_BASE, ha="left", va="top",
- color=C_DARK)
-ax.text(0.02, 0.055, "ΔPCI: ρ = +0.709 (p = 0.0217)",
- transform=ax.transAxes, fontsize=FS_BASE, ha="left", va="bottom",
- color=C_DARK)
+# ---- a) score histogram, 85-89 highlighted ----
+bins = np.arange(77.5, 90.5)
+counts, edges = np.histogram(scores, bins=bins)
+centers = (edges[:-1] + edges[1:]) / 2
+cols = [C_HL if c >= 85 else C_OTHER for c in centers]
+ax.bar(centers, counts, width=0.85, color=cols, edgecolor="white", lw=0.4)
+ax.axvline(scores.mean(), color=C_DARK, ls=(0, (3, 2)), lw=0.9)
+ax.text(scores.mean() + 0.15, max(counts) + 3, f"mean {scores.mean():.1f}",
+        fontsize=FS_BASE, ha="left", va="bottom")
+ax.set_xlabel("Inspection score (ten-none, 2025 Q1–Q3)")
+ax.set_ylabel("Lanes (n = 147)")
+ax.set_xticks(np.arange(78, 90, 2))
+ax.set_ylim(0, 150)
+ax.set_yticks([0, 50, 100, 150])
+ax.text(0.03, 0.965, "91% in the 85–89 band (134/147)",
+        transform=ax.transAxes, fontsize=FS_BASE, ha="left", va="top",
+        color=C_DARK)
+
+# ---- b) counts by district (romanized) ----
+counts_d = df["区"].value_counts()
+core = [d for d in counts_d.index if d in ("东城区", "西城区")]
+cols_d = [C_HL if d in core else C_MID for d in counts_d.index]
+axd.barh(range(len(counts_d)), counts_d.values, color=cols_d, height=0.62)
+axd.set_yticks(range(len(counts_d)))
+axd.set_yticklabels([DISTRICTS[d] for d in counts_d.index], fontsize=FS_BASE)
+axd.invert_yaxis()
+axd.set_xlabel("Lanes demoted (2025 Q1–Q3)")
+axd.set_xlim(0, 27)
+# Single line instead of two
+axd.text(0.02, -0.22,
+         "historic core (Dongcheng + Xicheng, n = 43) highlighted",
+         transform=axd.transAxes, fontsize=FS_BASE, ha="left", va="top",
+         color=C_DARK)
+
 panel_label(ax, "a")
-
-# ---- b) funded rate by income decile ----
-axf.plot(deciles, funded, color=C_VIOLET, lw=1.2, marker="o", ms=5.5,
- mfc="white", mec=C_VIOLET, mew=0.8)
-axf.axhline(OVERALL_FUNDED, color=C_VIOLET, lw=0.8, ls=(0, (3, 2)), alpha=0.7)
-# "overall 6.23%" 8 mm left (panel 197.8 pt, xlim
-# span 9.9 units -> 19.98 pt/unit, 8 mm = 1.135 units, x 10.15 -> 9.015);
-# A further 5 mm left (0.709 units, x 9.015 -> 8.306)
-axf.text(8.306, OVERALL_FUNDED + 0.15, "overall 6.23%", color=C_VIOLET,
- fontsize=FS_BASE, ha="right")
-axf.set_xlabel("Income decile (1 = poorest)")
-axf.set_ylabel("Funded rate, FY2024–28 plan (%)")
-axf.set_xticks(deciles)
-axf.set_ylim(0, 12.5)
-axf.text(0.98, 0.055, "funded: ρ = −0.127 (p = 0.726)",
- transform=axf.transAxes, fontsize=FS_BASE, ha="right", va="bottom",
- color=C_VIOLET)
-panel_label(axf, "b")
+panel_label(axd, "b")
 
 save_all(fig, "ED_Fig_7")
 print("done")

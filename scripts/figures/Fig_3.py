@@ -5,7 +5,7 @@ Contract (five points):
 1. Core conclusion: condition stocks show weak-to-zero income gradients in
    three regimes (US six cities, England, China districts) but Japan adds a
    fourth shape — a significant pro-affluent bridge-stock gradient that is
-   currently narrowing (ED Fig. 5).
+   currently narrowing (ED Fig. 8).
 2. Evidence chain: a) six-city decile curves with uniform axes and uniform
    rho/p corner annotations; b) England %red vs deprivation scatter
    (rho = -0.020, p = 0.83); c) China district contract flow vs income
@@ -18,8 +18,8 @@ Contract (five points):
 4. Backend: Python/matplotlib exclusively.
 5. Export: PDF only (fonttype 42), Arial 6.5/7.5/9, 183 mm, white bg.
 
-Japan data/expected values come from ED_Fig_4.py (single loader shared
-with ED_Fig_5); expected numbers are parsed from the precheck out.txt files.
+Japan data/expected values come from ED_Fig_6.py (single loader shared
+with ED_Fig_8); expected numbers are parsed from the precheck out.txt files.
 Layout: 2x2 (a top-left six mini panels, b top-right England, c bottom-left
 China, d bottom-right Japan).
 """
@@ -34,7 +34,7 @@ from scipy.stats import spearmanr
 from fig_common import (BASE, PROC, RAW, PALETTE, C_BJ, C_SH, FS_BASE,
                         W_MAIN, save_all, panel_label)
 from romanize_zh import CITY_EN
-from ED_Fig_4 import (load_jp_stock, load_income23, jp_expected_from_outtxt,
+from ED_Fig_6 import (load_jp_stock, load_income23, jp_expected_from_outtxt,
                        JP_LABEL)
 import matplotlib.pyplot as plt
 
